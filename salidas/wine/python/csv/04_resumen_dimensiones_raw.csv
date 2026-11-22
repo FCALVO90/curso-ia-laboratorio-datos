@@ -1,0 +1,4 @@
+dataset,filas,columnas_originales,nulos,duplicados
+wine_red,1599,12,0,240
+wine_white,4898,12,0,937
+wine_combinado,6497,12,0,1177

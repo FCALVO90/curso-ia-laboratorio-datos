@@ -1,0 +1,11 @@
+comprobacion,esperado,obtenido,valido
+peliculas,9742,9742,True
+ratings,100836,100836,True
+tags,3683,3683,True
+links,9742,9742,True
+generos,20,20,True
+relaciones_genero,22084,22084,True
+usuarios,610,610,True
+peliculas_valoradas,9724,9724,True
+peliculas_sin_ratings,18,18,True
+suma_distribucion_ratings,100836,100836,True

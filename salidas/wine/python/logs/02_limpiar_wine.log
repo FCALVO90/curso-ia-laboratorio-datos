@@ -1,0 +1,36 @@
+========================================================================
+LIMPIEZA Y PREPARACION DATASET WINE QUALITY
+========================================================================
+Inicio: 2026-11-18T21:37:56
+Repositorio: /home/fcqdevadmin/curso_ia
+
+CONTROL DE NULOS
+Nulos encontrados: 0
+Accion: no es necesaria imputacion.
+
+CONTROL DE DUPLICADOS
+Duplicados encontrados: 1177
+Porcentaje: 18.12%
+Accion: conservar.
+Motivo: una coincidencia completa de variables fisicoquimicas no identifica inequivocamente el mismo vino y su eliminacion afectaria de forma relevante a la distribucion de quality.
+
+VALIDACION DE RANGOS
+Incidencias detectadas: 0
+
+CONTROL DE VALORES ATIPICOS
+Variables/tipos evaluados: 22
+Observaciones IQR contabilizadas: 1636
+Accion: conservar.
+IQR se utiliza como indicador exploratorio, no como prueba automatica de error.
+
+DATASET PROCESADO GENERADO
+datos/processed/wine/winequality_procesado.csv
+
+Filas entrada: 6497
+Filas salida:  6497
+Nulos salida:  0
+Duplicados conservados: 1177
+
+RAW NO MODIFICADO.
+Fin: 2026-11-18T21:37:56
+========================================================================

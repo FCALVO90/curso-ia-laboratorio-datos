@@ -1,0 +1,126 @@
+Pager usage is off.
+Timing is on.
+
+============================================================
+TALLER POSTGRESQL - WINE QUALITY
+============================================================
+
+W01. Inventario general
+ registros | tintos | blancos | quality_min | quality_max | quality_media 
+-----------+--------+---------+-------------+-------------+---------------
+      6497 |   1599 |    4898 |           3 |           9 |        5.8184
+(1 row)
+
+Time: 1.464 ms
+
+W02. Resumen por tipo de vino
+ tipo_vino | registros | quality_media | alcohol_medio | density_media 
+-----------+-----------+---------------+---------------+---------------
+ red       |      1599 |        5.6360 |       10.4230 |      0.996747
+ white     |      4898 |        5.8779 |       10.5143 |      0.994027
+(2 rows)
+
+Time: 1.650 ms
+
+W03. Distribucion de quality por tipo
+ tipo_vino | quality | registros | porcentaje_tipo 
+-----------+---------+-----------+-----------------
+ red       |       3 |        10 |            0.63
+ red       |       4 |        53 |            3.31
+ red       |       5 |       681 |           42.59
+ red       |       6 |       638 |           39.90
+ red       |       7 |       199 |           12.45
+ red       |       8 |        18 |            1.13
+ white     |       3 |        20 |            0.41
+ white     |       4 |       163 |            3.33
+ white     |       5 |      1457 |           29.75
+ white     |       6 |      2198 |           44.88
+ white     |       7 |       880 |           17.97
+ white     |       8 |       175 |            3.57
+ white     |       9 |         5 |            0.10
+(13 rows)
+
+Time: 1.003 ms
+
+W04. Vinos con calidad alta
+ tipo_vino | vinos_quality_7_o_mas | alcohol_medio | sulphates_medio 
+-----------+-----------------------+---------------+-----------------
+ red       |                   217 |       11.5180 |          0.7435
+ white     |                  1060 |       11.4160 |          0.5001
+(2 rows)
+
+Time: 0.519 ms
+
+W05. Comparacion calidad baja, media y alta
+ tipo_vino | nivel_calidad | registros | alcohol_medio | volatile_acidity_media 
+-----------+---------------+-----------+---------------+------------------------
+ red       | alta          |       217 |       11.5180 |                 0.4055
+ red       | baja          |        63 |       10.2159 |                 0.7242
+ red       | media         |      1319 |       10.2527 |                 0.5386
+ white     | alta          |      1060 |       11.4160 |                 0.2653
+ white     | baja          |       183 |       10.1735 |                 0.3760
+ white     | media         |      3655 |       10.2698 |                 0.2771
+(6 rows)
+
+Time: 1.537 ms
+
+W06. Correlaciones por tipo de vino
+ tipo_vino | corr_alcohol_quality | corr_volatile_acidity_quality | corr_density_quality | corr_sulphates_quality 
+-----------+----------------------+-------------------------------+----------------------+------------------------
+ red       |             0.476166 |                     -0.390558 |            -0.174919 |               0.251397
+ white     |             0.435575 |                     -0.194723 |            -0.307123 |               0.053678
+(2 rows)
+
+Time: 1.519 ms
+
+W07. Top 10 observaciones por quality y alcohol
+ wine_id | tipo_vino | quality | alcohol | volatile_acidity | density | sulphates 
+---------+-----------+---------+---------+------------------+---------+-----------
+    3205 | white     |       9 |    12.9 |             0.26 |  0.9903 |      0.42
+    2476 | white     |       9 |    12.7 |             0.36 |  0.9898 |      0.36
+    2427 | white     |       9 |    12.5 |             0.24 | 0.99055 |      0.48
+    2420 | white     |       9 |    12.4 |             0.36 | 0.98965 |      0.61
+    2374 | white     |       9 |    10.4 |             0.27 |   0.997 |      0.46
+     589 | red       |       8 |      14 |             0.42 |  0.9917 |      0.74
+    1270 | red       |       8 |      14 |             0.49 |  0.9908 |      0.82
+    4545 | white     |       8 |      14 |             0.33 | 0.98713 |      0.59
+     456 | red       |       8 |    13.4 |             0.62 |  0.9988 |      0.69
+    5076 | white     |       8 |    13.4 |             0.37 | 0.98934 |      0.26
+(10 rows)
+
+Time: 0.319 ms
+
+W08. Duplicados fisicoquimicos conservados
+ duplicados_conservados 
+------------------------
+                   1177
+(1 row)
+
+Time: 3.278 ms
+
+W09. Consulta de vista BI
+ tipo_vino | registros |   quality_media    |   alcohol_medio    |   density_media    | volatile_acidity_media |  sulphates_media   
+-----------+-----------+--------------------+--------------------+--------------------+------------------------+--------------------
+ red       |      1599 | 5.6360225140712946 | 10.422983114446502 | 0.9967466791744831 |     0.5278205128205131 | 0.6581488430268921
+ white     |      4898 | 5.8779093507554104 | 10.514267047774638 | 0.9940273764801896 |    0.27824111882401087 | 0.4898468762760325
+(2 rows)
+
+Time: 1.463 ms
+
+W10. Plan de ejecucion
+                                                                       QUERY PLAN                                                                       
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+ GroupAggregate  (cost=0.28..190.60 rows=14 width=17) (actual time=0.009..0.620 rows=13.00 loops=1)
+   Group Key: tipo_vino, quality
+   Buffers: shared hit=11
+   ->  Index Only Scan using idx_wine_tipo_quality on mediciones  (cost=0.28..141.74 rows=6497 width=9) (actual time=0.005..0.286 rows=6497.00 loops=1)
+         Heap Fetches: 0
+         Index Searches: 1
+         Buffers: shared hit=11
+ Planning Time: 0.030 ms
+ Execution Time: 0.631 ms
+(9 rows)
+
+Time: 0.859 ms
+
+FIN TALLER WINE POSTGRESQL

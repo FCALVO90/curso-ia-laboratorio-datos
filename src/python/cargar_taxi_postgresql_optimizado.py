@@ -42,6 +42,7 @@ Ejemplos:
 """
 
 from __future__ import annotations
+import os
 
 import argparse
 import gc
@@ -84,7 +85,7 @@ POSTGRES_CONFIG = {
     "port": 5432,
     "dbname": "curso_ia",
     "user": "postgres",
-    "password": "CursoIA_2026",
+    "password": os.getenv("PGPASSWORD", ""),
 }
 
 SCHEMA = "nyc_taxi"

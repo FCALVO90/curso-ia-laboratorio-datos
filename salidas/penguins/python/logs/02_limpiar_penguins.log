@@ -1,0 +1,29 @@
+========================================================================
+LIMPIEZA Y PREPARACION DATASET PENGUINS
+========================================================================
+Inicio: 2026-11-18T21:54:10
+Repositorio: /home/fcqdevadmin/curso_ia
+
+SITUACION INICIAL
+Filas: 344
+Columnas: 8
+Nulos: 19
+Duplicados completos: 0
+
+RESULTADO
+Dataset procesado: datos/processed/penguins/penguins_procesado.csv
+Filas entrada: 344
+Filas salida:  344
+Nulos conservados: 19
+Registros completos: 333
+Registros incompletos: 11
+Registros sin biometria: 2
+Sex no informado: 11
+Atipicos IQR documentados: 6
+Incidencias de categorias: 0
+Incidencias de rangos: 0
+
+RAW NO MODIFICADO.
+No se ha realizado ninguna imputacion.
+Fin: 2026-11-18T21:54:10
+========================================================================

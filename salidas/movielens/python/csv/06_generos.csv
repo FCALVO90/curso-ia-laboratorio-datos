@@ -1,0 +1,21 @@
+genre,peliculas,numero_ratings,rating_medio
+Drama,4361,41928,3.6562
+Comedy,3756,39053,3.3847
+Action,1828,30635,3.4480
+Thriller,1894,26452,3.4937
+Adventure,1263,24161,3.5086
+Romance,1596,18124,3.5065
+Sci-Fi,980,17243,3.4557
+Crime,1199,16681,3.6583
+Fantasy,779,11834,3.4910
+Children,664,9208,3.4130
+Mystery,573,7674,3.6325
+Horror,978,7291,3.2582
+Animation,611,6988,3.6299
+War,382,4859,3.8083
+IMAX,158,4145,3.6183
+Musical,334,4138,3.5637
+Western,167,1930,3.5839
+Documentary,440,1219,3.7978
+Film-Noir,87,870,3.9201
+(no genres listed),34,47,3.4894

@@ -1,0 +1,49 @@
+======================================================================
+INSPECCION DATASET WINE QUALITY
+======================================================================
+Inicio: 2026-11-18T21:35:04
+Repositorio: /home/fcqdevadmin/curso_ia
+
+Wine red:   1599 filas x 13 columnas
+Wine white: 4898 filas x 13 columnas
+Combinado:  6497 filas x 13 columnas
+Mismo esquema red/white: True
+
+NULOS
+Red:       0
+White:     0
+Combinado: 0
+
+DUPLICADOS
+Red: 240
+White: 937
+Combinado considerando tipo_vino: 1177
+Combinado ignorando tipo_vino: 1179
+
+DISTRIBUCION DE QUALITY
+tipo_vino  quality  registros
+      red        3         10
+      red        4         53
+      red        5        681
+      red        6        638
+      red        7        199
+      red        8         18
+    white        3         20
+    white        4        163
+    white        5       1457
+    white        6       2198
+    white        7        880
+    white        8        175
+    white        9          5
+
+ARCHIVOS GENERADOS
+CSV:  /home/fcqdevadmin/curso_ia/salidas/wine/python/csv
+JSON: /home/fcqdevadmin/curso_ia/salidas/wine/python/json
+LOG:  /home/fcqdevadmin/curso_ia/salidas/wine/python/logs/01_inspeccionar_wine.log
+
+IMPORTANTE:
+Los ficheros originales no han sido modificados.
+Los duplicados solo han sido identificados y documentados.
+
+Fin: 2026-11-18T21:35:04
+======================================================================

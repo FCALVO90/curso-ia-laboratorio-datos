@@ -1,0 +1,13 @@
+species,variable,q1,q3,iqr,limite_inferior,limite_superior,n_atipicos,porcentaje_atipicos,accion
+Adelie,bill_length_mm,36.75,40.75,4.0,30.75,46.75,0,0.0,conservar
+Adelie,bill_depth_mm,17.5,19.0,1.5,15.25,21.25,1,0.6579,conservar
+Adelie,flipper_length_mm,186.0,195.0,9.0,172.5,208.5,2,1.3158,conservar
+Adelie,body_mass_g,3350.0,4000.0,650.0,2375.0,4975.0,0,0.0,conservar
+Chinstrap,bill_length_mm,46.35,51.075,4.725000000000001,39.2625,58.16250000000001,0,0.0,conservar
+Chinstrap,bill_depth_mm,17.5,19.4,1.8999999999999986,14.650000000000002,22.249999999999996,0,0.0,conservar
+Chinstrap,flipper_length_mm,191.0,201.0,10.0,176.0,216.0,0,0.0,conservar
+Chinstrap,body_mass_g,3487.5,3950.0,462.5,2793.75,4643.75,2,2.9412,conservar
+Gentoo,bill_length_mm,45.3,49.55,4.25,38.925,55.925,1,0.8065,conservar
+Gentoo,bill_depth_mm,14.2,15.7,1.5,11.95,17.95,0,0.0,conservar
+Gentoo,flipper_length_mm,212.0,221.0,9.0,198.5,234.5,0,0.0,conservar
+Gentoo,body_mass_g,4700.0,5500.0,800.0,3500.0,6700.0,0,0.0,conservar

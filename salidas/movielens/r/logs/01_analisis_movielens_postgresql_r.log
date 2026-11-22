@@ -1,0 +1,81 @@
+======================================================================== 
+ANALISIS MOVIELENS DESDE POSTGRESQL - R 
+======================================================================== 
+Inicio: 2026-11-18T23:02:56 
+ 
+Ejecutando: 01_resumen_general 
+Filas: 1 | /home/fcqdevadmin/curso_ia/salidas/movielens/r/csv/01_resumen_general_r.csv 
+ 
+Ejecutando: 02_distribucion_ratings 
+Filas: 10 | /home/fcqdevadmin/curso_ia/salidas/movielens/r/csv/02_distribucion_ratings_r.csv 
+ 
+Ejecutando: 03_top_peliculas_valoraciones 
+Filas: 30 | /home/fcqdevadmin/curso_ia/salidas/movielens/r/csv/03_top_peliculas_valoraciones_r.csv 
+ 
+Ejecutando: 04_mejores_peliculas_50_votos 
+Filas: 30 | /home/fcqdevadmin/curso_ia/salidas/movielens/r/csv/04_mejores_peliculas_50_votos_r.csv 
+ 
+Ejecutando: 05_usuarios_mas_activos 
+Filas: 30 | /home/fcqdevadmin/curso_ia/salidas/movielens/r/csv/05_usuarios_mas_activos_r.csv 
+ 
+Ejecutando: 06_generos 
+Filas: 20 | /home/fcqdevadmin/curso_ia/salidas/movielens/r/csv/06_generos_r.csv 
+ 
+Ejecutando: 07_actividad_mensual 
+Filas: 267 | /home/fcqdevadmin/curso_ia/salidas/movielens/r/csv/07_actividad_mensual_r.csv 
+ 
+Ejecutando: 08_top_tags 
+Filas: 50 | /home/fcqdevadmin/curso_ia/salidas/movielens/r/csv/08_top_tags_r.csv 
+ 
+Ejecutando: 09_peliculas_mas_etiquetadas 
+Filas: 30 | /home/fcqdevadmin/curso_ia/salidas/movielens/r/csv/09_peliculas_mas_etiquetadas_r.csv 
+ 
+Ejecutando: 10_peliculas_sin_ratings 
+Filas: 18 | /home/fcqdevadmin/curso_ia/salidas/movielens/r/csv/10_peliculas_sin_ratings_r.csv 
+ 
+Ejecutando: 11_ranking_ponderado 
+Filas: 50 | /home/fcqdevadmin/curso_ia/salidas/movielens/r/csv/11_ranking_ponderado_r.csv 
+ 
+Ejecutando: 12_ratings_por_pelicula 
+Filas: 9742 | /home/fcqdevadmin/curso_ia/salidas/movielens/r/csv/12_ratings_por_pelicula_r.csv 
+ 
+======================================================================== 
+RESUMEN GENERAL 
+======================================================================== 
+ peliculas ratings tags links generos relaciones_genero usuarios 
+      9742  100836 3683  9742      20             22084      610 
+ peliculas_valoradas rating_min rating_max rating_medio 
+                9724        0.5          5     3.501557 
+ 
+VALIDACIONES 
+              comprobacion esperado obtenido valido 
+                 peliculas     9742     9742   TRUE 
+                   ratings   100836   100836   TRUE 
+                      tags     3683     3683   TRUE 
+                     links     9742     9742   TRUE 
+                   generos       20       20   TRUE 
+         relaciones_genero    22084    22084   TRUE 
+                  usuarios      610      610   TRUE 
+       peliculas_valoradas     9724     9724   TRUE 
+     peliculas_sin_ratings       18       18   TRUE 
+ suma_distribucion_ratings   100836   100836   TRUE 
+ 
+CONTRASTE PYTHON <-> R 
+             metrica       python            r coincide 
+           peliculas 9.742000e+03 9.742000e+03     TRUE 
+             ratings 1.008360e+05 1.008360e+05     TRUE 
+                tags 3.683000e+03 3.683000e+03     TRUE 
+               links 9.742000e+03 9.742000e+03     TRUE 
+             generos 2.000000e+01 2.000000e+01     TRUE 
+   relaciones_genero 2.208400e+04 2.208400e+04     TRUE 
+            usuarios 6.100000e+02 6.100000e+02     TRUE 
+ peliculas_valoradas 9.724000e+03 9.724000e+03     TRUE 
+        rating_medio 3.501557e+00 3.501557e+00     TRUE 
+ 
+VALIDACION COMPLETA: TRUE 
+ 
+ANALISIS R COMPLETADO 
+CSV: /home/fcqdevadmin/curso_ia/salidas/movielens/r/csv 
+JSON: /home/fcqdevadmin/curso_ia/salidas/movielens/r/json 
+Fin: 2026-11-18T23:02:57 
+======================================================================== 

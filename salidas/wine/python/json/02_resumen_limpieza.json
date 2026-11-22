@@ -1,0 +1,32 @@
+{
+  "dataset": "Wine Quality",
+  "fecha_ejecucion": "2026-11-18T21:37:56",
+  "entrada": {
+    "red": "datos/raw/wine/winequality-red.csv",
+    "white": "datos/raw/wine/winequality-white.csv"
+  },
+  "salida": "datos/processed/wine/winequality_procesado.csv",
+  "filas": {
+    "entrada": 6497,
+    "salida": 6497
+  },
+  "decisiones": {
+    "nulos": "No se requiere imputacion.",
+    "duplicados": "Conservados y documentados.",
+    "atipicos": "Conservados y documentados mediante IQR.",
+    "raw": "Los datasets originales permanecen intactos."
+  },
+  "validaciones": {
+    "filas_originales": 6497,
+    "filas_procesadas": 6497,
+    "filas_conservadas": true,
+    "nulos_procesado": 0,
+    "duplicados_conservados": 1177,
+    "tipos_vino": [
+      "red",
+      "white"
+    ],
+    "quality_min": 3,
+    "quality_max": 9
+  }
+}

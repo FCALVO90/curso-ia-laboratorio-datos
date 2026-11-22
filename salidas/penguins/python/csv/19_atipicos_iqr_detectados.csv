@@ -1,0 +1,7 @@
+indice,species,island,sex,variable,valor,limite_inferior,limite_superior,accion
+19,Adelie,Torgersen,male,bill_depth_mm,21.5,15.25,21.25,conservar
+28,Adelie,Biscoe,female,flipper_length_mm,172.0,172.5,208.5,conservar
+129,Adelie,Torgersen,male,flipper_length_mm,210.0,172.5,208.5,conservar
+313,Chinstrap,Dream,male,body_mass_g,4800.0,2793.75,4643.75,conservar
+314,Chinstrap,Dream,female,body_mass_g,2700.0,2793.75,4643.75,conservar
+185,Gentoo,Biscoe,male,bill_length_mm,59.6,38.925,55.925,conservar

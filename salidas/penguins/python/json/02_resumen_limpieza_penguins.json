@@ -1,0 +1,32 @@
+{
+  "dataset": "Palmer Penguins",
+  "fecha_ejecucion": "2026-11-18T21:54:10",
+  "entrada": "datos/raw/penguins/penguins.csv",
+  "salida": "datos/processed/penguins/penguins_procesado.csv",
+  "filas": {
+    "entrada": 344,
+    "salida": 344
+  },
+  "calidad": {
+    "nulos_originales": 19,
+    "nulos_procesado": 19,
+    "duplicados_originales": 0,
+    "duplicados_procesado": 0,
+    "registros_completos": 333,
+    "registros_incompletos": 11,
+    "registros_sin_biometria": 2,
+    "sex_no_informado": 11
+  },
+  "incidencias": {
+    "categorias": 0,
+    "rangos": 0,
+    "atipicos_iqr": 6
+  },
+  "decisiones": {
+    "nulos": "Conservados sin imputar.",
+    "filas_incompletas": "Conservadas y documentadas.",
+    "atipicos": "Conservados y documentados.",
+    "raw": "El fichero original permanece intacto.",
+    "modelado": "La imputacion se realizará dentro del pipeline y despues de dividir train/test."
+  }
+}

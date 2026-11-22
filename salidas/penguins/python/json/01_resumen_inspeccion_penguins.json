@@ -1,0 +1,34 @@
+{
+  "dataset": "Palmer Penguins",
+  "fecha_ejecucion": "2026-11-18T21:48:31",
+  "archivos": {
+    "simplificado": "datos/raw/penguins/penguins.csv",
+    "raw": "datos/raw/penguins/penguins_raw.csv"
+  },
+  "dimensiones": {
+    "penguins": {
+      "filas": 344,
+      "columnas": 8
+    },
+    "penguins_raw": {
+      "filas": 344,
+      "columnas": 17
+    }
+  },
+  "calidad": {
+    "nulos_penguins": 19,
+    "nulos_penguins_raw": 336,
+    "duplicados_penguins": 0,
+    "duplicados_penguins_raw": 0,
+    "individual_id_duplicados": 154,
+    "fechas_no_validas": 0
+  },
+  "comparacion": {
+    "mismo_numero_filas": true,
+    "diferencias_totales": 0,
+    "nulos_analizados": 19,
+    "nulos_recuperables_desde_raw": 0,
+    "nulos_no_recuperables_desde_raw": 19
+  },
+  "decision_actual": "Inspeccion completada. Todavia no se ha imputado, eliminado ni modificado ningun dato."
+}

@@ -1,0 +1,15 @@
+dataset,columna,tipo,registros,nulos,porcentaje_nulos,valores_unicos
+movies,movieId,int64,9742,0,0.0,9742
+movies,title,str,9742,0,0.0,9737
+movies,genres,str,9742,0,0.0,951
+ratings,userId,int64,100836,0,0.0,610
+ratings,movieId,int64,100836,0,0.0,9724
+ratings,rating,float64,100836,0,0.0,10
+ratings,timestamp,int64,100836,0,0.0,85043
+tags,userId,int64,3683,0,0.0,58
+tags,movieId,int64,3683,0,0.0,1572
+tags,tag,str,3683,0,0.0,1589
+tags,timestamp,int64,3683,0,0.0,3411
+links,movieId,int64,9742,0,0.0,9742
+links,imdbId,int64,9742,0,0.0,9742
+links,tmdbId,float64,9742,8,0.0821,9733

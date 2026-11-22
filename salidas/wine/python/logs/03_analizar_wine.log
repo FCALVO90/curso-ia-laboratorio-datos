@@ -1,0 +1,51 @@
+========================================================================
+ANALISIS EXPLORATORIO WINE QUALITY
+========================================================================
+Inicio: 2026-11-18T21:39:59
+Dataset: datos/processed/wine/winequality_procesado.csv
+Dimensiones: 6497 x 13
+
+RESUMEN POR TIPO
+tipo_vino  registros  quality_media  quality_mediana  alcohol_medio variable_mayor_relacion_quality  correlacion
+      red       1599       5.636023              6.0      10.422983                         alcohol     0.476166
+    white       4898       5.877909              6.0      10.514267                         alcohol     0.435575
+
+TOP CORRELACIONES CON QUALITY
+
+RED
+            variable  correlacion_quality
+             alcohol             0.476166
+    volatile acidity            -0.390558
+           sulphates             0.251397
+         citric acid             0.226373
+total sulfur dioxide            -0.185100
+
+WHITE
+            variable  correlacion_quality
+             alcohol             0.435575
+             density            -0.307123
+           chlorides            -0.209934
+    volatile acidity            -0.194723
+total sulfur dioxide            -0.174737
+
+Grafico: salidas/wine/python/graficos/01_distribucion_quality.png
+Grafico: salidas/wine/python/graficos/01_distribucion_quality.pdf
+Grafico: salidas/wine/python/graficos/02_alcohol_vs_quality.png
+Grafico: salidas/wine/python/graficos/02_alcohol_vs_quality.pdf
+Grafico: salidas/wine/python/graficos/03_boxplot_alcohol_quality.png
+Grafico: salidas/wine/python/graficos/03_boxplot_alcohol_quality.pdf
+Grafico: salidas/wine/python/graficos/04_matriz_correlacion.png
+Grafico: salidas/wine/python/graficos/04_matriz_correlacion.pdf
+Grafico: salidas/wine/python/graficos/05_correlaciones_quality.png
+Grafico: salidas/wine/python/graficos/05_correlaciones_quality.pdf
+Grafico: salidas/wine/python/graficos/06_distribucion_variables.png
+Grafico: salidas/wine/python/graficos/06_distribucion_variables.pdf
+Grafico: salidas/wine/python/graficos/07_panel_eda_wine.png
+Grafico: salidas/wine/python/graficos/07_panel_eda_wine.pdf
+
+ANALISIS COMPLETADO
+CSV:      salidas/wine/python/csv
+Graficos: salidas/wine/python/graficos
+JSON:     salidas/wine/python/json
+Fin: 2026-11-18T21:40:05
+========================================================================

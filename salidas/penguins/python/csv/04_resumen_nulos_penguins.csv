@@ -1,0 +1,26 @@
+dataset,columna,nulos,porcentaje_nulos
+penguins,species,0,0.0
+penguins,island,0,0.0
+penguins,bill_length_mm,2,0.5814
+penguins,bill_depth_mm,2,0.5814
+penguins,flipper_length_mm,2,0.5814
+penguins,body_mass_g,2,0.5814
+penguins,sex,11,3.1977
+penguins,year,0,0.0
+penguins_raw,studyName,0,0.0
+penguins_raw,Sample Number,0,0.0
+penguins_raw,Species,0,0.0
+penguins_raw,Region,0,0.0
+penguins_raw,Island,0,0.0
+penguins_raw,Stage,0,0.0
+penguins_raw,Individual ID,0,0.0
+penguins_raw,Clutch Completion,0,0.0
+penguins_raw,Date Egg,0,0.0
+penguins_raw,Culmen Length (mm),2,0.5814
+penguins_raw,Culmen Depth (mm),2,0.5814
+penguins_raw,Flipper Length (mm),2,0.5814
+penguins_raw,Body Mass (g),2,0.5814
+penguins_raw,Sex,11,3.1977
+penguins_raw,Delta 15 N (o/oo),14,4.0698
+penguins_raw,Delta 13 C (o/oo),13,3.7791
+penguins_raw,Comments,290,84.3023

@@ -1,0 +1,34 @@
+{
+  "dataset": "Wine Quality",
+  "fecha_ejecucion": "2026-11-18T21:35:04",
+  "archivos": {
+    "red": "datos/raw/wine/winequality-red.csv",
+    "white": "datos/raw/wine/winequality-white.csv"
+  },
+  "dimensiones": {
+    "red": {
+      "filas": 1599,
+      "columnas_originales": 12
+    },
+    "white": {
+      "filas": 4898,
+      "columnas_originales": 12
+    },
+    "combinado": {
+      "filas": 6497,
+      "columnas_originales": 12,
+      "columnas_con_tipo_vino": 13
+    }
+  },
+  "calidad": {
+    "nulos_red": 0,
+    "nulos_white": 0,
+    "nulos_total": 0,
+    "duplicados_red": 240,
+    "duplicados_white": 937,
+    "duplicados_combinado_con_tipo": 1177,
+    "duplicados_combinado_sin_tipo": 1179
+  },
+  "mismo_esquema_red_white": true,
+  "decision_duplicados": "Detectados y documentados. No eliminados durante la inspeccion."
+}

@@ -1,0 +1,69 @@
+======================================================================== 
+ANALISIS EXPLORATORIO WINE QUALITY - R 
+======================================================================== 
+Inicio: 2026-11-18T21:45:27 
+Repositorio: /home/fcqdevadmin/curso_ia 
+Dataset: /home/fcqdevadmin/curso_ia/datos/processed/wine/winequality_procesado.csv 
+ 
+Dimensiones: 6497 x 13 
+Nulos: 0 
+Duplicados completos: 1177 
+ 
+Grafico: salidas/wine/r/graficos/01_distribucion_quality_r.png 
+Grafico: salidas/wine/r/graficos/01_distribucion_quality_r.pdf 
+Grafico: salidas/wine/r/graficos/02_alcohol_vs_quality_r.png 
+Grafico: salidas/wine/r/graficos/02_alcohol_vs_quality_r.pdf 
+Grafico: salidas/wine/r/graficos/03_boxplot_alcohol_quality_r.png 
+Grafico: salidas/wine/r/graficos/03_boxplot_alcohol_quality_r.pdf 
+Grafico: salidas/wine/r/graficos/04_correlaciones_quality_r.png 
+Grafico: salidas/wine/r/graficos/04_correlaciones_quality_r.pdf 
+Grafico: salidas/wine/r/graficos/05_acidez_volatil_quality_r.png 
+Grafico: salidas/wine/r/graficos/05_acidez_volatil_quality_r.pdf 
+Grafico: salidas/wine/r/graficos/06_densidad_quality_r.png 
+Grafico: salidas/wine/r/graficos/06_densidad_quality_r.pdf 
+Grafico: salidas/wine/r/graficos/07_panel_eda_wine_r.png 
+Grafico: salidas/wine/r/graficos/07_panel_eda_wine_r.pdf 
+ 
+RESUMEN POR TIPO 
+ 
+ tipo_vino registros quality_media quality_mediana alcohol_medio 
+       red      1599      5.636023               6      10.42298 
+     white      4898      5.877909               6      10.51427 
+ variable_mayor_relacion_quality correlacion 
+                         alcohol   0.4761663 
+                         alcohol   0.4355747 
+ 
+TOP CORRELACIONES CON QUALITY 
+ 
+RED 
+             variable correlacion_quality 
+              alcohol           0.4761663 
+     volatile acidity          -0.3905578 
+            sulphates           0.2513971 
+          citric acid           0.2263725 
+ total sulfur dioxide          -0.1851003 
+ 
+WHITE 
+             variable correlacion_quality 
+              alcohol           0.4355747 
+              density          -0.3071233 
+            chlorides          -0.2099344 
+     volatile acidity          -0.1947230 
+ total sulfur dioxide          -0.1747372 
+ 
+VALIDACIONES 
+          comprobacion resultado 
+                 filas      6497 
+              columnas        13 
+                 nulos         0 
+            duplicados      1177 
+   top_correlacion_red   alcohol 
+ top_correlacion_white   alcohol 
+       mediana_quality         6 
+ 
+ANALISIS R COMPLETADO 
+CSV: salidas/wine/r/csv 
+Graficos: salidas/wine/r/graficos 
+JSON: salidas/wine/r/json 
+Fin: 2026-11-18T21:45:30 
+======================================================================== 

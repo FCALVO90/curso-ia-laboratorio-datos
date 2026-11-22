@@ -1,0 +1,8 @@
+control,detectados,accion,justificacion
+filas,344,conservar,Se conservan las 344 observaciones.
+nulos,19,conservar,"Los valores no pueden recuperarse desde penguins_raw.csv. Una imputacion se realizara, si procede, dentro del pipeline de modelado."
+filas_sin_biometria,2,conservar,Se documentan y conservan para mantener la fidelidad del dataset original.
+duplicados,0,ninguna,No existen duplicados completos.
+atipicos_iqr,6,conservar,Los atipicos se calculan por especie. Una observacion extrema no implica un error de medida.
+normalizacion_texto,3,normalizar,Species e island se normalizan con capitalizacion estable; sex se normaliza a minusculas.
+indicadores_completitud,4,crear,Se crean indicadores sin modificar los valores originales.

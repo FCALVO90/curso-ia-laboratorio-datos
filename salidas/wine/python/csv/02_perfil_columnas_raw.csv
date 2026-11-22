@@ -1,0 +1,14 @@
+columna,tipo,registros,no_nulos,nulos,porcentaje_nulos,valores_unicos
+tipo_vino,str,6497,6497,0,0.0,2
+fixed acidity,float64,6497,6497,0,0.0,106
+volatile acidity,float64,6497,6497,0,0.0,187
+citric acid,float64,6497,6497,0,0.0,89
+residual sugar,float64,6497,6497,0,0.0,316
+chlorides,float64,6497,6497,0,0.0,214
+free sulfur dioxide,float64,6497,6497,0,0.0,135
+total sulfur dioxide,float64,6497,6497,0,0.0,276
+density,float64,6497,6497,0,0.0,998
+pH,float64,6497,6497,0,0.0,108
+sulphates,float64,6497,6497,0,0.0,111
+alcohol,float64,6497,6497,0,0.0,111
+quality,int64,6497,6497,0,0.0,7

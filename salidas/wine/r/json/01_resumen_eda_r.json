@@ -1,0 +1,29 @@
+{
+  "dataset": "Wine Quality",
+  "lenguaje": "R",
+  "fecha_ejecucion": "2026-11-18T21:45:30",
+  "filas": 6497,
+  "columnas": 13,
+  "nulos": 0,
+  "duplicados_conservados": 1177,
+  "tipos_vino": ["red", "white"],
+  "quality": {
+    "minimo": 3,
+    "maximo": 9,
+    "media": 5.8184,
+    "mediana": 6
+  },
+  "correlaciones_quality_globales": {
+    "alcohol": 0.4443,
+    "density": -0.3059,
+    "volatile acidity": -0.2657,
+    "chlorides": -0.2007,
+    "citric acid": 0.0855,
+    "fixed acidity": -0.0767,
+    "free sulfur dioxide": 0.0555,
+    "total sulfur dioxide": -0.0414,
+    "sulphates": 0.0385,
+    "residual sugar": -0.037,
+    "pH": 0.0195
+  }
+}

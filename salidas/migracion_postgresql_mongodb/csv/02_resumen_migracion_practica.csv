@@ -1,0 +1,9 @@
+coleccion,postgresql,mongodb,insertados,valido
+wine,6497,6497,6497,True
+penguins,344,344,344,True
+movielens_movies,9742,9742,9742,True
+movielens_ratings,100836,100836,100836,True
+movielens_tags,3683,3683,3683,True
+movielens_links,9742,9742,9742,True
+movielens_genres,20,20,20,True
+movielens_movie_genres,22084,22084,22084,True

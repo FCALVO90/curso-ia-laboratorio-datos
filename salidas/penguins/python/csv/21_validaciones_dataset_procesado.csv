@@ -1,0 +1,12 @@
+comprobacion,resultado
+filas_originales,344
+filas_procesadas,344
+filas_conservadas,True
+nulos_dataset,19
+duplicados_completos,0
+registros_completos,333
+registros_incompletos,11
+registros_sin_biometria,2
+sex_no_informado,11
+incidencias_categorias,0
+incidencias_rangos,0

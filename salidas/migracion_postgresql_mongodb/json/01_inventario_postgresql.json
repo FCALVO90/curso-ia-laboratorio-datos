@@ -1,0 +1,111 @@
+{
+    "fecha": "2026-11-17T16:29:01.354886",
+    "base_postgresql": "curso_ia",
+    "objetos": [
+        {
+            "esquema": "aire_madrid",
+            "objeto": "mediciones_diarias",
+            "codigo_tipo": "r",
+            "tipo": "tabla",
+            "comentario": null
+        },
+        {
+            "esquema": "aire_madrid",
+            "objeto": "vw_atipicos",
+            "codigo_tipo": "v",
+            "tipo": "vista",
+            "comentario": null
+        },
+        {
+            "esquema": "aire_madrid",
+            "objeto": "vw_calidad_datos",
+            "codigo_tipo": "v",
+            "tipo": "vista",
+            "comentario": null
+        },
+        {
+            "esquema": "aire_madrid",
+            "objeto": "vw_evolucion_mensual",
+            "codigo_tipo": "v",
+            "tipo": "vista",
+            "comentario": null
+        },
+        {
+            "esquema": "aire_madrid",
+            "objeto": "vw_ranking_estaciones",
+            "codigo_tipo": "v",
+            "tipo": "vista",
+            "comentario": null
+        },
+        {
+            "esquema": "aire_madrid",
+            "objeto": "vw_resumen_magnitudes",
+            "codigo_tipo": "v",
+            "tipo": "vista",
+            "comentario": null
+        },
+        {
+            "esquema": "nyc_taxi",
+            "objeto": "viajes_limpios",
+            "codigo_tipo": "r",
+            "tipo": "tabla",
+            "comentario": null
+        },
+        {
+            "esquema": "nyc_taxi",
+            "objeto": "zonas_taxi",
+            "codigo_tipo": "r",
+            "tipo": "tabla",
+            "comentario": null
+        },
+        {
+            "esquema": "nyc_taxi",
+            "objeto": "mv_dashboard_ejecutivo_2024",
+            "codigo_tipo": "m",
+            "tipo": "vista_materializada",
+            "comentario": null
+        },
+        {
+            "esquema": "retail",
+            "objeto": "online_retail_ii",
+            "codigo_tipo": "r",
+            "tipo": "tabla",
+            "comentario": null
+        },
+        {
+            "esquema": "retail",
+            "objeto": "vw_cancelaciones",
+            "codigo_tipo": "v",
+            "tipo": "vista",
+            "comentario": null
+        },
+        {
+            "esquema": "retail",
+            "objeto": "vw_clientes_recurrentes",
+            "codigo_tipo": "v",
+            "tipo": "vista",
+            "comentario": null
+        },
+        {
+            "esquema": "retail",
+            "objeto": "vw_top_productos",
+            "codigo_tipo": "v",
+            "tipo": "vista",
+            "comentario": null
+        },
+        {
+            "esquema": "retail",
+            "objeto": "vw_ventas_mensuales",
+            "codigo_tipo": "v",
+            "tipo": "vista",
+            "comentario": null
+        },
+        {
+            "esquema": "retail",
+            "objeto": "vw_ventas_pais",
+            "codigo_tipo": "v",
+            "tipo": "vista",
+            "comentario": null
+        }
+    ]
+}

@@ -1,0 +1,42 @@
+========================================================================
+INSPECCION MOVIELENS
+========================================================================
+Inicio: 2026-11-18T22:03:05
+
+movies: 9742 filas, 3 columnas, 0 nulos, 0 duplicados
+ratings: 100836 filas, 4 columnas, 0 nulos, 0 duplicados
+tags: 3683 filas, 4 columnas, 0 nulos, 0 duplicados
+links: 9742 filas, 3 columnas, 8 nulos, 0 duplicados
+
+CONTROL DE INTEGRIDAD
+                      control  valor  esperado  valido
+         movies_movieId_unico   9742      9742    True
+          links_movieId_unico   9742      9742    True
+    ratings_movieId_huerfanos      0         0    True
+       tags_movieId_huerfanos      0         0    True
+      links_movieId_huerfanos      0         0    True
+ratings_user_movie_duplicados      0         0    True
+
+CARDINALIDADES
+             metrica  valor
+           peliculas   9742
+             ratings 100836
+    usuarios_ratings    610
+peliculas_con_rating   9724
+                tags   3683
+       usuarios_tags     58
+  peliculas_con_tags   1572
+      tags_distintos   1589
+   generos_distintos     20
+
+LINKS
+                   control  valor
+              imdbId_nulos      0
+              tmdbId_nulos      8
+imdbId_duplicados_no_nulos      0
+tmdbId_duplicados_no_nulos      1
+
+INSPECCION COMPLETADA.
+Ningun fichero RAW ha sido modificado.
+Fin: 2026-11-18T22:03:06
+========================================================================

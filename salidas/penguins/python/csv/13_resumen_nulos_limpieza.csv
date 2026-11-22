@@ -1,0 +1,13 @@
+columna,nulos,porcentaje_nulos,accion
+species,0,0.0,ninguna
+island,0,0.0,ninguna
+bill_length_mm,2,0.5814,conservar
+bill_depth_mm,2,0.5814,conservar
+flipper_length_mm,2,0.5814,conservar
+body_mass_g,2,0.5814,conservar
+sex,11,3.1977,conservar
+year,0,0.0,ninguna
+n_biometricas_disponibles,0,0.0,ninguna
+biometria_completa,0,0.0,ninguna
+sex_informado,0,0.0,ninguna
+registro_completo,0,0.0,ninguna

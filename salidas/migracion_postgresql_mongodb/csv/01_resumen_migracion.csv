@@ -1,0 +1,16 @@
+esquema_postgresql,objeto_postgresql,tipo,base_mongodb,coleccion_mongodb,filas_postgresql,documentos_mongodb,diferencia,estado,duracion_segundos
+aire_madrid,mediciones_diarias,tabla,aire_madrid,mediciones_diarias,42273,42273,0,OK,3.806
+aire_madrid,vw_atipicos,vista,aire_madrid,vw_atipicos,11,11,0,OK,0.064
+aire_madrid,vw_calidad_datos,vista,aire_madrid,vw_calidad_datos,1,1,0,OK,0.044
+aire_madrid,vw_evolucion_mensual,vista,aire_madrid,vw_evolucion_mensual,121,121,0,OK,0.11
+aire_madrid,vw_ranking_estaciones,vista,aire_madrid,vw_ranking_estaciones,131,131,0,OK,0.119
+aire_madrid,vw_resumen_magnitudes,vista,aire_madrid,vw_resumen_magnitudes,11,11,0,OK,0.118
+nyc_taxi,viajes_limpios,tabla,nyc_taxi,viajes_limpios,39692181,39692181,0,OK,3473.775
+nyc_taxi,zonas_taxi,tabla,nyc_taxi,zonas_taxi,265,265,0,OK,0.27
+nyc_taxi,mv_dashboard_ejecutivo_2024,vista_materializada,nyc_taxi,mv_dashboard_ejecutivo_2024,908,908,0,OK,0.375
+retail,online_retail_ii,tabla,retail,online_retail_ii,1067371,1067371,0,OK,48.389
+retail,vw_cancelaciones,vista,retail,vw_cancelaciones,22951,22951,0,OK,1.126
+retail,vw_clientes_recurrentes,vista,retail,vw_clientes_recurrentes,4255,4255,0,OK,3.48
+retail,vw_top_productos,vista,retail,vw_top_productos,6861,6861,0,OK,3.008
+retail,vw_ventas_mensuales,vista,retail,vw_ventas_mensuales,25,25,0,OK,2.247
+retail,vw_ventas_pais,vista,retail,vw_ventas_pais,43,43,0,OK,2.304

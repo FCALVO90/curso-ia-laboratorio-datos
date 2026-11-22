@@ -1,0 +1,290 @@
+
+============================================================
+TALLER MONGODB - WINE QUALITY
+============================================================
+
+============================================================
+W01. Inventario general
+============================================================
+{
+  registros: 6497,
+  tintos: 1599,
+  blancos: 4898
+}
+
+============================================================
+W02. Resumen por tipo de vino
+============================================================
+{
+  _id: 'red',
+  registros: 1599,
+  quality_media: 5.6360225140712945,
+  alcohol_medio: 10.422983114446529,
+  density_media: 0.996746679174484
+}
+{
+  _id: 'white',
+  registros: 4898,
+  quality_media: 5.87790935075541,
+  alcohol_medio: 10.5142670477746,
+  density_media: 0.9940273764801959
+}
+
+============================================================
+W03. Distribucion de quality por tipo
+============================================================
+{
+  registros: 10,
+  tipo_vino: 'red',
+  quality: 3,
+  porcentaje_tipo: 0.63
+}
+{
+  registros: 53,
+  tipo_vino: 'red',
+  quality: 4,
+  porcentaje_tipo: 3.31
+}
+{
+  registros: 681,
+  tipo_vino: 'red',
+  quality: 5,
+  porcentaje_tipo: 42.59
+}
+{
+  registros: 638,
+  tipo_vino: 'red',
+  quality: 6,
+  porcentaje_tipo: 39.9
+}
+{
+  registros: 199,
+  tipo_vino: 'red',
+  quality: 7,
+  porcentaje_tipo: 12.45
+}
+{
+  registros: 18,
+  tipo_vino: 'red',
+  quality: 8,
+  porcentaje_tipo: 1.13
+}
+{
+  registros: 20,
+  tipo_vino: 'white',
+  quality: 3,
+  porcentaje_tipo: 0.41
+}
+{
+  registros: 163,
+  tipo_vino: 'white',
+  quality: 4,
+  porcentaje_tipo: 3.33
+}
+{
+  registros: 1457,
+  tipo_vino: 'white',
+  quality: 5,
+  porcentaje_tipo: 29.75
+}
+{
+  registros: 2198,
+  tipo_vino: 'white',
+  quality: 6,
+  porcentaje_tipo: 44.88
+}
+{
+  registros: 880,
+  tipo_vino: 'white',
+  quality: 7,
+  porcentaje_tipo: 17.97
+}
+{
+  registros: 175,
+  tipo_vino: 'white',
+  quality: 8,
+  porcentaje_tipo: 3.57
+}
+{
+  registros: 5,
+  tipo_vino: 'white',
+  quality: 9,
+  porcentaje_tipo: 0.1
+}
+
+============================================================
+W04. Vinos con quality >= 7
+============================================================
+{
+  _id: 'red',
+  registros: 217,
+  alcohol_medio: 11.51804915514593,
+  sulphates_medio: 0.7434562211981567
+}
+{
+  _id: 'white',
+  registros: 1060,
+  alcohol_medio: 11.416022012578617,
+  sulphates_medio: 0.5001415094339623
+}
+
+============================================================
+W05. Calidad baja, media y alta
+============================================================
+{
+  _id: {
+    tipo_vino: 'red',
+    nivel_calidad: 'alta'
+  },
+  registros: 217,
+  alcohol_medio: 11.51804915514593,
+  volatile_acidity_media: 0.4055299539170507
+}
+{
+  _id: {
+    tipo_vino: 'red',
+    nivel_calidad: 'baja'
+  },
+  registros: 63,
+  alcohol_medio: 10.215873015873017,
+  volatile_acidity_media: 0.7242063492063492
+}
+{
+  _id: {
+    tipo_vino: 'red',
+    nivel_calidad: 'media'
+  },
+  registros: 1319,
+  alcohol_medio: 10.252716704574173,
+  volatile_acidity_media: 0.5385595147839273
+}
+{
+  _id: {
+    tipo_vino: 'white',
+    nivel_calidad: 'alta'
+  },
+  registros: 1060,
+  alcohol_medio: 11.416022012578617,
+  volatile_acidity_media: 0.26534905660377356
+}
+{
+  _id: {
+    tipo_vino: 'white',
+    nivel_calidad: 'baja'
+  },
+  registros: 183,
+  alcohol_medio: 10.173497267759563,
+  volatile_acidity_media: 0.37598360655737706
+}
+{
+  _id: {
+    tipo_vino: 'white',
+    nivel_calidad: 'media'
+  },
+  registros: 3655,
+  alcohol_medio: 10.269807569539443,
+  volatile_acidity_media: 0.27708618331053353
+}
+
+============================================================
+W06. Top 10 por quality y alcohol
+============================================================
+{
+  wine_id: 3205,
+  tipo_vino: 'white',
+  volatile_acidity: 0.26,
+  density: 0.9903,
+  sulphates: 0.42,
+  alcohol: 12.9,
+  quality: 9
+}
+{
+  wine_id: 2476,
+  tipo_vino: 'white',
+  volatile_acidity: 0.36,
+  density: 0.9898,
+  sulphates: 0.36,
+  alcohol: 12.7,
+  quality: 9
+}
+{
+  wine_id: 2427,
+  tipo_vino: 'white',
+  volatile_acidity: 0.24,
+  density: 0.99055,
+  sulphates: 0.48,
+  alcohol: 12.5,
+  quality: 9
+}
+{
+  wine_id: 2420,
+  tipo_vino: 'white',
+  volatile_acidity: 0.36,
+  density: 0.98965,
+  sulphates: 0.61,
+  alcohol: 12.4,
+  quality: 9
+}
+{
+  wine_id: 2374,
+  tipo_vino: 'white',
+  volatile_acidity: 0.27,
+  density: 0.997,
+  sulphates: 0.46,
+  alcohol: 10.4,
+  quality: 9
+}
+{
+  wine_id: 589,
+  tipo_vino: 'red',
+  volatile_acidity: 0.42,
+  density: 0.9917,
+  sulphates: 0.74,
+  alcohol: 14,
+  quality: 8
+}
+{
+  wine_id: 1270,
+  tipo_vino: 'red',
+  volatile_acidity: 0.49,
+  density: 0.9908,
+  sulphates: 0.82,
+  alcohol: 14,
+  quality: 8
+}
+{
+  wine_id: 4545,
+  tipo_vino: 'white',
+  volatile_acidity: 0.33,
+  density: 0.98713,
+  sulphates: 0.59,
+  alcohol: 14,
+  quality: 8
+}
+{
+  wine_id: 456,
+  tipo_vino: 'red',
+  volatile_acidity: 0.62,
+  density: 0.9988,
+  sulphates: 0.69,
+  alcohol: 13.4,
+  quality: 8
+}
+{
+  wine_id: 5076,
+  tipo_vino: 'white',
+  volatile_acidity: 0.37,
+  density: 0.98934,
+  sulphates: 0.26,
+  alcohol: 13.4,
+  quality: 8
+}
+
+============================================================
+W07. Duplicados fisicoquimicos conservados
+============================================================
+{
+  duplicados_conservados: 1177
+}
+
+FIN TALLER WINE MONGODB

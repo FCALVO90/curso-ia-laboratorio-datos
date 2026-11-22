@@ -1,0 +1,3 @@
+indice_original,species,island,bill_length_mm,bill_depth_mm,flipper_length_mm,body_mass_g,sex,year,n_biometricas_disponibles,biometria_completa,sex_informado,registro_completo
+3,Adelie,Torgersen,,,,,,2007,0,False,False,False
+271,Gentoo,Biscoe,,,,,,2009,0,False,False,False

@@ -1,0 +1,26 @@
+dataset,columna,valor,registros
+penguins,species,Adelie,152
+penguins,species,Gentoo,124
+penguins,species,Chinstrap,68
+penguins,island,Biscoe,168
+penguins,island,Dream,124
+penguins,island,Torgersen,52
+penguins,sex,male,168
+penguins,sex,female,165
+penguins,sex,<NA>,11
+penguins,year,2009,120
+penguins,year,2008,114
+penguins,year,2007,110
+penguins_raw,Species,Adelie Penguin (Pygoscelis adeliae),152
+penguins_raw,Species,Gentoo penguin (Pygoscelis papua),124
+penguins_raw,Species,Chinstrap penguin (Pygoscelis antarctica),68
+penguins_raw,Region,Anvers,344
+penguins_raw,Island,Biscoe,168
+penguins_raw,Island,Dream,124
+penguins_raw,Island,Torgersen,52
+penguins_raw,Stage,"Adult, 1 Egg Stage",344
+penguins_raw,Clutch Completion,Yes,308
+penguins_raw,Clutch Completion,No,36
+penguins_raw,Sex,MALE,168
+penguins_raw,Sex,FEMALE,165
+penguins_raw,Sex,<NA>,11

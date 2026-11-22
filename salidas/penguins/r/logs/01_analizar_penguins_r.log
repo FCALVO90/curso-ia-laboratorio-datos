@@ -1,0 +1,59 @@
+======================================================================== 
+ANALISIS EXPLORATORIO PALMER PENGUINS - R 
+======================================================================== 
+Inicio: 2026-11-18T22:00:06 
+Repositorio: /home/fcqdevadmin/curso_ia 
+Dataset: /home/fcqdevadmin/curso_ia/datos/processed/penguins/penguins_procesado.csv 
+ 
+Dimensiones: 344 x 12 
+Nulos: 19 
+Duplicados completos: 0 
+ 
+Grafico: salidas/penguins/r/graficos/01_registros_por_especie_r.png 
+Grafico: salidas/penguins/r/graficos/01_registros_por_especie_r.pdf 
+Grafico: salidas/penguins/r/graficos/02_masa_corporal_por_especie_r.png 
+Grafico: salidas/penguins/r/graficos/02_masa_corporal_por_especie_r.pdf 
+Grafico: salidas/penguins/r/graficos/03_aleta_vs_masa_r.png 
+Grafico: salidas/penguins/r/graficos/03_aleta_vs_masa_r.pdf 
+Grafico: salidas/penguins/r/graficos/04_morfologia_pico_r.png 
+Grafico: salidas/penguins/r/graficos/04_morfologia_pico_r.pdf 
+Grafico: salidas/penguins/r/graficos/05_matriz_correlacion_r.png 
+Grafico: salidas/penguins/r/graficos/05_matriz_correlacion_r.pdf 
+Grafico: salidas/penguins/r/graficos/06_valores_ausentes_r.png 
+Grafico: salidas/penguins/r/graficos/06_valores_ausentes_r.pdf 
+Grafico: salidas/penguins/r/graficos/07_panel_eda_penguins_r.png 
+Grafico: salidas/penguins/r/graficos/07_panel_eda_penguins_r.pdf 
+ 
+RESUMEN POR ESPECIE 
+ 
+   species registros sex_no_informado masa_media_g aleta_media_mm 
+    Adelie       152                6     3700.662       189.9536 
+ Chinstrap        68                0     3733.088       195.8235 
+    Gentoo       124                5     5076.016       217.1870 
+ pico_largo_medio_mm pico_profundo_medio_mm 
+            38.79139               18.34636 
+            48.83382               18.42059 
+            47.50488               14.98211 
+ 
+Mayor correlacion biometrica: body_mass_g <-> flipper_length_mm 0.871202 
+ 
+VALIDACIONES 
+ 
+            comprobacion         resultado 
+                   filas               344 
+                columnas                12 
+                   nulos                19 
+              duplicados                 0 
+     registros_completos               333 
+ registros_sin_biometria                 2 
+        registros_adelie               152 
+     registros_chinstrap                68 
+        registros_gentoo               124 
+  correlacion_aleta_masa 0.871201767306012 
+ 
+ANALISIS R COMPLETADO 
+CSV: salidas/penguins/r/csv 
+Graficos: salidas/penguins/r/graficos 
+JSON: salidas/penguins/r/json 
+Fin: 2026-11-18T22:00:09 
+======================================================================== 

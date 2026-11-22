@@ -1,0 +1,446 @@
+
+============================================================
+TALLER MONGODB - PALMER PENGUINS
+============================================================
+
+============================================================
+P01. Inventario y calidad
+============================================================
+{
+  registros: 344,
+  completos: 333,
+  incompletos: 11,
+  sin_biometria: 2,
+  sex_nulos: 11
+}
+
+============================================================
+P02. Distribucion por especie
+============================================================
+{
+  registros: 152,
+  species: 'Adelie',
+  porcentaje: 44.19
+}
+{
+  registros: 124,
+  species: 'Gentoo',
+  porcentaje: 36.05
+}
+{
+  registros: 68,
+  species: 'Chinstrap',
+  porcentaje: 19.77
+}
+
+============================================================
+P03. Resumen biometrico por especie
+============================================================
+{
+  _id: 'Adelie',
+  registros: 152,
+  masa_media_g: 3700.662251655629,
+  aleta_media_mm: 189.95364238410596,
+  pico_largo_medio_mm: 38.79139072847682,
+  pico_profundo_medio_mm: 18.346357615894043
+}
+{
+  _id: 'Chinstrap',
+  registros: 68,
+  masa_media_g: 3733.0882352941176,
+  aleta_media_mm: 195.8235294117647,
+  pico_largo_medio_mm: 48.83382352941176,
+  pico_profundo_medio_mm: 18.420588235294115
+}
+{
+  _id: 'Gentoo',
+  registros: 124,
+  masa_media_g: 5076.016260162602,
+  aleta_media_mm: 217.1869918699187,
+  pico_largo_medio_mm: 47.50487804878049,
+  pico_profundo_medio_mm: 14.982113821138212
+}
+
+============================================================
+P04. Distribucion por especie y sexo
+============================================================
+{
+  _id: {
+    species: 'Adelie',
+    sex: 'female'
+  },
+  registros: 73,
+  masa_media_g: 3368.8356164383563
+}
+{
+  _id: {
+    species: 'Adelie',
+    sex: 'male'
+  },
+  registros: 73,
+  masa_media_g: 4043.4931506849316
+}
+{
+  _id: {
+    species: 'Adelie',
+    sex: 'no_informado'
+  },
+  registros: 6,
+  masa_media_g: 3540
+}
+{
+  _id: {
+    species: 'Chinstrap',
+    sex: 'female'
+  },
+  registros: 34,
+  masa_media_g: 3527.205882352941
+}
+{
+  _id: {
+    species: 'Chinstrap',
+    sex: 'male'
+  },
+  registros: 34,
+  masa_media_g: 3938.970588235294
+}
+{
+  _id: {
+    species: 'Gentoo',
+    sex: 'female'
+  },
+  registros: 58,
+  masa_media_g: 4679.741379310345
+}
+{
+  _id: {
+    species: 'Gentoo',
+    sex: 'male'
+  },
+  registros: 61,
+  masa_media_g: 5484.836065573771
+}
+{
+  _id: {
+    species: 'Gentoo',
+    sex: 'no_informado'
+  },
+  registros: 5,
+  masa_media_g: 4587.5
+}
+
+============================================================
+P05. Registros incompletos
+============================================================
+{
+  penguin_id: 4,
+  species: 'Adelie',
+  island: 'Torgersen',
+  sex: null,
+  year: 2007,
+  n_biometricas_disponibles: 0,
+  registro_completo: false
+}
+{
+  penguin_id: 9,
+  species: 'Adelie',
+  island: 'Torgersen',
+  sex: null,
+  year: 2007,
+  n_biometricas_disponibles: 4,
+  registro_completo: false
+}
+{
+  penguin_id: 10,
+  species: 'Adelie',
+  island: 'Torgersen',
+  sex: null,
+  year: 2007,
+  n_biometricas_disponibles: 4,
+  registro_completo: false
+}
+{
+  penguin_id: 11,
+  species: 'Adelie',
+  island: 'Torgersen',
+  sex: null,
+  year: 2007,
+  n_biometricas_disponibles: 4,
+  registro_completo: false
+}
+{
+  penguin_id: 12,
+  species: 'Adelie',
+  island: 'Torgersen',
+  sex: null,
+  year: 2007,
+  n_biometricas_disponibles: 4,
+  registro_completo: false
+}
+{
+  penguin_id: 48,
+  species: 'Adelie',
+  island: 'Dream',
+  sex: null,
+  year: 2007,
+  n_biometricas_disponibles: 4,
+  registro_completo: false
+}
+{
+  penguin_id: 179,
+  species: 'Gentoo',
+  island: 'Biscoe',
+  sex: null,
+  year: 2007,
+  n_biometricas_disponibles: 4,
+  registro_completo: false
+}
+{
+  penguin_id: 219,
+  species: 'Gentoo',
+  island: 'Biscoe',
+  sex: null,
+  year: 2008,
+  n_biometricas_disponibles: 4,
+  registro_completo: false
+}
+{
+  penguin_id: 257,
+  species: 'Gentoo',
+  island: 'Biscoe',
+  sex: null,
+  year: 2009,
+  n_biometricas_disponibles: 4,
+  registro_completo: false
+}
+{
+  penguin_id: 269,
+  species: 'Gentoo',
+  island: 'Biscoe',
+  sex: null,
+  year: 2009,
+  n_biometricas_disponibles: 4,
+  registro_completo: false
+}
+{
+  penguin_id: 272,
+  species: 'Gentoo',
+  island: 'Biscoe',
+  sex: null,
+  year: 2009,
+  n_biometricas_disponibles: 0,
+  registro_completo: false
+}
+
+============================================================
+P06. Nulos por variable
+============================================================
+{
+  bill_length_nulos: 2,
+  bill_depth_nulos: 2,
+  flipper_nulos: 2,
+  body_mass_nulos: 2,
+  sex_nulos: 11
+}
+
+============================================================
+P07. Ejemplares mas pesados por especie
+============================================================
+{
+  species: 'Adelie',
+  top_5: [
+    {
+      penguin_id: 110,
+      island: 'Biscoe',
+      sex: 'male',
+      body_mass_g: 4775,
+      flipper_length_mm: 197
+    },
+    {
+      penguin_id: 102,
+      island: 'Biscoe',
+      sex: 'male',
+      body_mass_g: 4725,
+      flipper_length_mm: 203
+    },
+    {
+      penguin_id: 82,
+      island: 'Torgersen',
+      sex: 'male',
+      body_mass_g: 4700,
+      flipper_length_mm: 196
+    },
+    {
+      penguin_id: 8,
+      island: 'Torgersen',
+      sex: 'male',
+      body_mass_g: 4675,
+      flipper_length_mm: 195
+    },
+    {
+      penguin_id: 40,
+      island: 'Dream',
+      sex: 'male',
+      body_mass_g: 4650,
+      flipper_length_mm: 184
+    }
+  ]
+}
+{
+  species: 'Chinstrap',
+  top_5: [
+    {
+      penguin_id: 314,
+      island: 'Dream',
+      sex: 'male',
+      body_mass_g: 4800,
+      flipper_length_mm: 210
+    },
+    {
+      penguin_id: 306,
+      island: 'Dream',
+      sex: 'male',
+      body_mass_g: 4550,
+      flipper_length_mm: 205
+    },
+    {
+      penguin_id: 316,
+      island: 'Dream',
+      sex: 'male',
+      body_mass_g: 4500,
+      flipper_length_mm: 205
+    },
+    {
+      penguin_id: 322,
+      island: 'Dream',
+      sex: 'male',
+      body_mass_g: 4450,
+      flipper_length_mm: 201
+    },
+    {
+      penguin_id: 296,
+      island: 'Dream',
+      sex: 'male',
+      body_mass_g: 4400,
+      flipper_length_mm: 195
+    }
+  ]
+}
+{
+  species: 'Gentoo',
+  top_5: [
+    {
+      penguin_id: 170,
+      island: 'Biscoe',
+      sex: 'male',
+      body_mass_g: 6300,
+      flipper_length_mm: 221
+    },
+    {
+      penguin_id: 186,
+      island: 'Biscoe',
+      sex: 'male',
+      body_mass_g: 6050,
+      flipper_length_mm: 230
+    },
+    {
+      penguin_id: 270,
+      island: 'Biscoe',
+      sex: 'male',
+      body_mass_g: 6000,
+      flipper_length_mm: 222
+    },
+    {
+      penguin_id: 230,
+      island: 'Biscoe',
+      sex: 'male',
+      body_mass_g: 6000,
+      flipper_length_mm: 220
+    },
+    {
+      penguin_id: 264,
+      island: 'Biscoe',
+      sex: 'male',
+      body_mass_g: 5950,
+      flipper_length_mm: 229
+    }
+  ]
+}
+
+============================================================
+P08. Evolucion por año y especie
+============================================================
+{
+  _id: {
+    year: 2007,
+    species: 'Adelie'
+  },
+  registros: 50,
+  masa_media_g: 3696.4285714285716
+}
+{
+  _id: {
+    year: 2007,
+    species: 'Chinstrap'
+  },
+  registros: 26,
+  masa_media_g: 3694.230769230769
+}
+{
+  _id: {
+    year: 2007,
+    species: 'Gentoo'
+  },
+  registros: 34,
+  masa_media_g: 5070.588235294118
+}
+{
+  _id: {
+    year: 2008,
+    species: 'Adelie'
+  },
+  registros: 50,
+  masa_media_g: 3742
+}
+{
+  _id: {
+    year: 2008,
+    species: 'Chinstrap'
+  },
+  registros: 18,
+  masa_media_g: 3800
+}
+{
+  _id: {
+    year: 2008,
+    species: 'Gentoo'
+  },
+  registros: 46,
+  masa_media_g: 5019.565217391304
+}
+{
+  _id: {
+    year: 2009,
+    species: 'Adelie'
+  },
+  registros: 52,
+  masa_media_g: 3664.903846153846
+}
+{
+  _id: {
+    year: 2009,
+    species: 'Chinstrap'
+  },
+  registros: 24,
+  masa_media_g: 3725
+}
+{
+  _id: {
+    year: 2009,
+    species: 'Gentoo'
+  },
+  registros: 44,
+  masa_media_g: 5140.697674418605
+}
+
+FIN TALLER PENGUINS MONGODB

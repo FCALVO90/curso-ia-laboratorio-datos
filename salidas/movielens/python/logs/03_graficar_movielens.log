@@ -1,0 +1,32 @@
+========================================================================
+GENERACION DE GRAFICOS MOVIELENS
+========================================================================
+Inicio: 2026-11-18T22:45:46
+PNG: salidas/movielens/python/graficos/01_distribucion_ratings.png
+PDF: salidas/movielens/python/graficos/01_distribucion_ratings.pdf
+PNG: salidas/movielens/python/graficos/02_top_peliculas_valoraciones.png
+PDF: salidas/movielens/python/graficos/02_top_peliculas_valoraciones.pdf
+PNG: salidas/movielens/python/graficos/03_mejores_peliculas_50_votos.png
+PDF: salidas/movielens/python/graficos/03_mejores_peliculas_50_votos.pdf
+PNG: salidas/movielens/python/graficos/04_usuarios_mas_activos.png
+PDF: salidas/movielens/python/graficos/04_usuarios_mas_activos.pdf
+PNG: salidas/movielens/python/graficos/05_generos_populares.png
+PDF: salidas/movielens/python/graficos/05_generos_populares.pdf
+PNG: salidas/movielens/python/graficos/06_rating_medio_por_genero.png
+PDF: salidas/movielens/python/graficos/06_rating_medio_por_genero.pdf
+PNG: salidas/movielens/python/graficos/07_actividad_temporal.png
+PDF: salidas/movielens/python/graficos/07_actividad_temporal.pdf
+PNG: salidas/movielens/python/graficos/08_top_tags.png
+PDF: salidas/movielens/python/graficos/08_top_tags.pdf
+PNG: salidas/movielens/python/graficos/09_popularidad_vs_rating.png
+PDF: salidas/movielens/python/graficos/09_popularidad_vs_rating.pdf
+PNG: salidas/movielens/python/graficos/10_panel_eda_movielens.png
+PDF: salidas/movielens/python/graficos/10_panel_eda_movielens.pdf
+
+RESULTADO
+PNG: 10
+PDF: 10
+TOTAL: 20
+
+VALIDACION GRAFICOS: True
+Fin: 2026-11-18T22:45:52

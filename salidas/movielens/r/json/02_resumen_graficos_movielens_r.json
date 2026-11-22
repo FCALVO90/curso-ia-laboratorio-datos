@@ -1,0 +1,8 @@
+{
+  "fecha_ejecucion": "2026-11-18T23:03:33",
+  "png": 10,
+  "pdf": 10,
+  "total": 20,
+  "archivos_png": ["01_distribucion_ratings_r.png", "02_top_peliculas_r.png", "03_mejores_50_votos_r.png", "04_usuarios_activos_r.png", "05_generos_populares_r.png", "06_rating_genero_r.png", "07_actividad_temporal_r.png", "08_top_tags_r.png", "09_popularidad_rating_r.png", "10_panel_eda_movielens_r.png"],
+  "archivos_pdf": ["01_distribucion_ratings_r.pdf", "02_top_peliculas_r.pdf", "03_mejores_50_votos_r.pdf", "04_usuarios_activos_r.pdf", "05_generos_populares_r.pdf", "06_rating_genero_r.pdf", "07_actividad_temporal_r.pdf", "08_top_tags_r.pdf", "09_popularidad_rating_r.pdf", "10_panel_eda_movielens_r.pdf"]
+}

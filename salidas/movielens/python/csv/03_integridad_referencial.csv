@@ -1,0 +1,7 @@
+control,valor,esperado,valido
+movies_movieId_unico,9742,9742,True
+links_movieId_unico,9742,9742,True
+ratings_movieId_huerfanos,0,0,True
+tags_movieId_huerfanos,0,0,True
+links_movieId_huerfanos,0,0,True
+ratings_user_movie_duplicados,0,0,True

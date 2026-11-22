@@ -1,0 +1,33 @@
+======================================================================== 
+GRAFICOS MOVIELENS - R 
+======================================================================== 
+Inicio: 2026-11-18T23:03:28 
+PNG: 01_distribucion_ratings_r.png 
+PDF: 01_distribucion_ratings_r.pdf 
+PNG: 02_top_peliculas_r.png 
+PDF: 02_top_peliculas_r.pdf 
+PNG: 03_mejores_50_votos_r.png 
+PDF: 03_mejores_50_votos_r.pdf 
+PNG: 04_usuarios_activos_r.png 
+PDF: 04_usuarios_activos_r.pdf 
+PNG: 05_generos_populares_r.png 
+PDF: 05_generos_populares_r.pdf 
+PNG: 06_rating_genero_r.png 
+PDF: 06_rating_genero_r.pdf 
+PNG: 07_actividad_temporal_r.png 
+PDF: 07_actividad_temporal_r.pdf 
+PNG: 08_top_tags_r.png 
+PDF: 08_top_tags_r.pdf 
+PNG: 09_popularidad_rating_r.png 
+PDF: 09_popularidad_rating_r.pdf 
+PNG: 10_panel_eda_movielens_r.png 
+PDF: 10_panel_eda_movielens_r.pdf 
+ 
+RESULTADO 
+PNG: 10 
+PDF: 10 
+TOTAL: 20 
+ 
+VALIDACION GRAFICOS R: TRUE 
+Fin: 2026-11-18T23:03:33 
+======================================================================== 

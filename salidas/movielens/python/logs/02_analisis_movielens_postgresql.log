@@ -1,0 +1,100 @@
+========================================================================
+ANALISIS MOVIELENS DESDE POSTGRESQL
+========================================================================
+Inicio: 2026-11-18T22:38:28
+Base: curso_ia
+Conexion PostgreSQL: OK
+
+Ejecutando: 01_resumen_general
+Filas: 1 | salidas/movielens/python/csv/01_resumen_general.csv
+
+Ejecutando: 02_distribucion_ratings
+Filas: 10 | salidas/movielens/python/csv/02_distribucion_ratings.csv
+
+Ejecutando: 03_top_peliculas_valoraciones
+Filas: 30 | salidas/movielens/python/csv/03_top_peliculas_valoraciones.csv
+
+Ejecutando: 04_mejores_peliculas_50_votos
+Filas: 30 | salidas/movielens/python/csv/04_mejores_peliculas_50_votos.csv
+
+Ejecutando: 05_usuarios_mas_activos
+Filas: 30 | salidas/movielens/python/csv/05_usuarios_mas_activos.csv
+
+Ejecutando: 06_generos
+Filas: 20 | salidas/movielens/python/csv/06_generos.csv
+
+Ejecutando: 07_actividad_mensual
+Filas: 267 | salidas/movielens/python/csv/07_actividad_mensual.csv
+
+Ejecutando: 08_top_tags
+Filas: 50 | salidas/movielens/python/csv/08_top_tags.csv
+
+Ejecutando: 09_peliculas_mas_etiquetadas
+Filas: 30 | salidas/movielens/python/csv/09_peliculas_mas_etiquetadas.csv
+
+Ejecutando: 10_peliculas_sin_ratings
+Filas: 18 | salidas/movielens/python/csv/10_peliculas_sin_ratings.csv
+
+Ejecutando: 11_ranking_ponderado
+Filas: 50 | salidas/movielens/python/csv/11_ranking_ponderado.csv
+
+Ejecutando: 12_ratings_por_pelicula
+Filas: 9742 | salidas/movielens/python/csv/12_ratings_por_pelicula.csv
+
+========================================================================
+RESUMEN GENERAL
+========================================================================
+ peliculas  ratings  tags  links  generos  relaciones_genero  usuarios  peliculas_valoradas rating_min rating_max       rating_medio
+      9742   100836  3683   9742       20              22084       610                 9724        0.5        5.0 3.5015569836169622
+
+========================================================================
+TOP 10 PELICULAS POR NUMERO DE RATINGS
+========================================================================
+ movie_id                                     title  numero_ratings rating_medio
+      356                       Forrest Gump (1994)             329       4.1641
+      318          Shawshank Redemption, The (1994)             317       4.4290
+      296                       Pulp Fiction (1994)             307       4.1971
+      593          Silence of the Lambs, The (1991)             279       4.1613
+     2571                        Matrix, The (1999)             278       4.1924
+      260 Star Wars: Episode IV - A New Hope (1977)             251       4.2311
+      480                      Jurassic Park (1993)             238       3.7500
+      110                         Braveheart (1995)             237       4.0316
+      589         Terminator 2: Judgment Day (1991)             224       3.9710
+      527                   Schindler's List (1993)             220       4.2250
+
+========================================================================
+TOP 10 RANKING PONDERADO
+========================================================================
+ movie_id                                                 title  votos rating_medio rating_ponderado
+      318                      Shawshank Redemption, The (1994)    317       4.4290           4.3740
+      858                                 Godfather, The (1972)    192       4.2891           4.2148
+     2959                                     Fight Club (1999)    218       4.2729           4.2081
+      260             Star Wars: Episode IV - A New Hope (1977)    251       4.2311           4.1772
+       50                            Usual Suspects, The (1995)    204       4.2377           4.1720
+      527                               Schindler's List (1993)    220       4.2250           4.1647
+     1221                        Godfather: Part II, The (1974)    129       4.2597           4.1579
+      296                                   Pulp Fiction (1994)    307       4.1971           4.1545
+     1196 Star Wars: Episode V - The Empire Strikes Back (1980)    211       4.2156           4.1538
+    58559                               Dark Knight, The (2008)    149       4.2383           4.1511
+
+========================================================================
+VALIDACIONES
+========================================================================
+             comprobacion  esperado  obtenido  valido
+                peliculas      9742      9742    True
+                  ratings    100836    100836    True
+                     tags      3683      3683    True
+                    links      9742      9742    True
+                  generos        20        20    True
+        relaciones_genero     22084     22084    True
+                 usuarios       610       610    True
+      peliculas_valoradas      9724      9724    True
+    peliculas_sin_ratings        18        18    True
+suma_distribucion_ratings    100836    100836    True
+
+VALIDACION COMPLETA: True
+
+ANALISIS COMPLETADO
+CSV: salidas/movielens/python/csv
+JSON: salidas/movielens/python/json
+Fin: 2026-11-18T22:38:28

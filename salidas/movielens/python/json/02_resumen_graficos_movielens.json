@@ -1,0 +1,30 @@
+{
+  "fecha_ejecucion": "2026-11-18T22:45:52",
+  "png": 10,
+  "pdf": 10,
+  "total": 20,
+  "archivos_png": [
+    "01_distribucion_ratings.png",
+    "02_top_peliculas_valoraciones.png",
+    "03_mejores_peliculas_50_votos.png",
+    "04_usuarios_mas_activos.png",
+    "05_generos_populares.png",
+    "06_rating_medio_por_genero.png",
+    "07_actividad_temporal.png",
+    "08_top_tags.png",
+    "09_popularidad_vs_rating.png",
+    "10_panel_eda_movielens.png"
+  ],
+  "archivos_pdf": [
+    "01_distribucion_ratings.pdf",
+    "02_top_peliculas_valoraciones.pdf",
+    "03_mejores_peliculas_50_votos.pdf",
+    "04_usuarios_mas_activos.pdf",
+    "05_generos_populares.pdf",
+    "06_rating_medio_por_genero.pdf",
+    "07_actividad_temporal.pdf",
+    "08_top_tags.pdf",
+    "09_popularidad_vs_rating.pdf",
+    "10_panel_eda_movielens.pdf"
+  ]
+}

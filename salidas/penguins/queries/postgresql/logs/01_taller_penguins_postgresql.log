@@ -1,0 +1,133 @@
+Pager usage is off.
+Timing is on.
+
+============================================================
+TALLER POSTGRESQL - PALMER PENGUINS
+============================================================
+
+P01. Inventario y calidad
+ registros | completos | incompletos | sin_biometria | sex_nulos 
+-----------+-----------+-------------+---------------+-----------
+       344 |       333 |          11 |             2 |        11
+(1 row)
+
+Time: 0.825 ms
+
+P02. Distribucion por especie
+  species  | registros | porcentaje 
+-----------+-----------+------------
+ Adelie    |       152 |      44.19
+ Gentoo    |       124 |      36.05
+ Chinstrap |        68 |      19.77
+(3 rows)
+
+Time: 0.729 ms
+
+P03. Resumen biometrico por especie
+  species  | registros | masa_media_g | aleta_media_mm | pico_largo_medio_mm | pico_profundo_medio_mm 
+-----------+-----------+--------------+----------------+---------------------+------------------------
+ Adelie    |       152 |      3700.66 |         189.95 |               38.79 |                  18.35
+ Chinstrap |        68 |      3733.09 |         195.82 |               48.83 |                  18.42
+ Gentoo    |       124 |      5076.02 |         217.19 |               47.50 |                  14.98
+(3 rows)
+
+Time: 0.329 ms
+
+P04. Distribucion por especie y sexo
+  species  |     sex      | registros | masa_media_g 
+-----------+--------------+-----------+--------------
+ Adelie    | female       |        73 |      3368.84
+ Adelie    | male         |        73 |      4043.49
+ Adelie    | no_informado |         6 |      3540.00
+ Chinstrap | female       |        34 |      3527.21
+ Chinstrap | male         |        34 |      3938.97
+ Gentoo    | female       |        58 |      4679.74
+ Gentoo    | male         |        61 |      5484.84
+ Gentoo    | no_informado |         5 |      4587.50
+(8 rows)
+
+Time: 0.269 ms
+
+P05. Registros incompletos
+ penguin_id | species |  island   | year | sex | n_biometricas_disponibles | registro_completo 
+------------+---------+-----------+------+-----+---------------------------+-------------------
+          4 | Adelie  | Torgersen | 2007 |     |                         0 | f
+          9 | Adelie  | Torgersen | 2007 |     |                         4 | f
+         10 | Adelie  | Torgersen | 2007 |     |                         4 | f
+         11 | Adelie  | Torgersen | 2007 |     |                         4 | f
+         12 | Adelie  | Torgersen | 2007 |     |                         4 | f
+         48 | Adelie  | Dream     | 2007 |     |                         4 | f
+        179 | Gentoo  | Biscoe    | 2007 |     |                         4 | f
+        219 | Gentoo  | Biscoe    | 2008 |     |                         4 | f
+        257 | Gentoo  | Biscoe    | 2009 |     |                         4 | f
+        269 | Gentoo  | Biscoe    | 2009 |     |                         4 | f
+        272 | Gentoo  | Biscoe    | 2009 |     |                         0 | f
+(11 rows)
+
+Time: 0.166 ms
+
+P06. Nulos por variable
+ bill_length_nulos | bill_depth_nulos | flipper_nulos | body_mass_nulos | sex_nulos 
+-------------------+------------------+---------------+-----------------+-----------
+                 2 |                2 |             2 |               2 |        11
+(1 row)
+
+Time: 0.143 ms
+
+P07. Correlaciones biometricas
+ corr_aleta_masa | corr_largo_profundidad_pico | corr_pico_masa 
+-----------------+-----------------------------+----------------
+        0.871202 |                   -0.235053 |       0.595110
+(1 row)
+
+Time: 0.176 ms
+
+P08. Ejemplares mas pesados por especie
+ penguin_id |  species  |  island   | sex  | body_mass_g | flipper_length_mm | posicion 
+------------+-----------+-----------+------+-------------+-------------------+----------
+        110 | Adelie    | Biscoe    | male |        4775 |               197 |        1
+        102 | Adelie    | Biscoe    | male |        4725 |               203 |        2
+         82 | Adelie    | Torgersen | male |        4700 |               196 |        3
+          8 | Adelie    | Torgersen | male |        4675 |               195 |        4
+         40 | Adelie    | Dream     | male |        4650 |               184 |        5
+        314 | Chinstrap | Dream     | male |        4800 |               210 |        1
+        306 | Chinstrap | Dream     | male |        4550 |               205 |        2
+        316 | Chinstrap | Dream     | male |        4500 |               205 |        3
+        322 | Chinstrap | Dream     | male |        4450 |               201 |        4
+        296 | Chinstrap | Dream     | male |        4400 |               195 |        5
+        170 | Gentoo    | Biscoe    | male |        6300 |               221 |        1
+        186 | Gentoo    | Biscoe    | male |        6050 |               230 |        2
+        270 | Gentoo    | Biscoe    | male |        6000 |               222 |        3
+        230 | Gentoo    | Biscoe    | male |        6000 |               220 |        4
+        232 | Gentoo    | Biscoe    | male |        5950 |               223 |        5
+(15 rows)
+
+Time: 0.428 ms
+
+P09. Evolucion por año y especie
+ year |  species  | registros | masa_media_g 
+------+-----------+-----------+--------------
+ 2007 | Adelie    |        50 |      3696.43
+ 2007 | Chinstrap |        26 |      3694.23
+ 2007 | Gentoo    |        34 |      5070.59
+ 2008 | Adelie    |        50 |      3742.00
+ 2008 | Chinstrap |        18 |      3800.00
+ 2008 | Gentoo    |        46 |      5019.57
+ 2009 | Adelie    |        52 |      3664.90
+ 2009 | Chinstrap |        24 |      3725.00
+ 2009 | Gentoo    |        44 |      5140.70
+(9 rows)
+
+Time: 0.339 ms
+
+P10. Consulta de vista BI
+  species  | registros | registros_completos | sex_no_informado |    masa_media_g    |   aleta_media_mm   | pico_largo_medio_mm | pico_profundo_medio_mm 
+-----------+-----------+---------------------+------------------+--------------------+--------------------+---------------------+------------------------
+ Adelie    |       152 |                 146 |                6 |  3700.662251655629 | 189.95364238410596 |   38.79139072847684 |     18.346357615894032
+ Chinstrap |        68 |                  68 |                0 | 3733.0882352941176 |  195.8235294117647 |   48.83382352941177 |     18.420588235294115
+ Gentoo    |       124 |                 119 |                5 |  5076.016260162602 |  217.1869918699187 |  47.504878048780476 |     14.982113821138206
+(3 rows)
+
+Time: 0.479 ms
+
+FIN TALLER PENGUINS POSTGRESQL

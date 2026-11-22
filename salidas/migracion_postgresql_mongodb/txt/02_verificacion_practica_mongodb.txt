@@ -1,0 +1,18 @@
+VERIFICACION POSTGRESQL -> MONGODB
+============================================================
+
+wine_total: esperado=6497 obtenido=6497 valido=True
+wine_red: esperado=1599 obtenido=1599 valido=True
+wine_white: esperado=4898 obtenido=4898 valido=True
+penguins_total: esperado=344 obtenido=344 valido=True
+penguins_sex_null: esperado=11 obtenido=11 valido=True
+penguins_sin_biometria: esperado=2 obtenido=2 valido=True
+penguins_incompletos: esperado=11 obtenido=11 valido=True
+penguins_bill_length_null: esperado=2 obtenido=2 valido=True
+movielens_movies: esperado=9742 obtenido=9742 valido=True
+movielens_ratings: esperado=100836 obtenido=100836 valido=True
+movielens_tags: esperado=3683 obtenido=3683 valido=True
+movielens_links: esperado=9742 obtenido=9742 valido=True
+movielens_genres: esperado=20 obtenido=20 valido=True
+movielens_movie_genres: esperado=22084 obtenido=22084 valido=True
+movielens_tmdb_null: esperado=8 obtenido=8 valido=True

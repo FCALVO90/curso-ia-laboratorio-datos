@@ -1,0 +1,19 @@
+{
+  "dataset": "Palmer Penguins",
+  "fecha_ejecucion": "2026-11-18T21:56:18",
+  "filas": 344,
+  "columnas": 12,
+  "nulos": 19,
+  "especies": {
+    "Adelie": 152,
+    "Gentoo": 124,
+    "Chinstrap": 68
+  },
+  "registros_completos": 333,
+  "registros_sin_biometria": 2,
+  "mayor_correlacion_biometrica": {
+    "variable_1": "flipper_length_mm",
+    "variable_2": "body_mass_g",
+    "correlacion": 0.8712017673060111
+  }
+}

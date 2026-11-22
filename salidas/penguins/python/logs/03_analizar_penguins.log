@@ -1,0 +1,36 @@
+========================================================================
+ANALISIS EXPLORATORIO PALMER PENGUINS
+========================================================================
+Inicio: 2026-11-18T21:56:16
+Dataset: datos/processed/penguins/penguins_procesado.csv
+Dimensiones: 344 x 12
+Nulos: 19
+Grafico: salidas/penguins/python/graficos/01_registros_por_especie.png
+Grafico: salidas/penguins/python/graficos/01_registros_por_especie.pdf
+Grafico: salidas/penguins/python/graficos/02_masa_corporal_por_especie.png
+Grafico: salidas/penguins/python/graficos/02_masa_corporal_por_especie.pdf
+Grafico: salidas/penguins/python/graficos/03_aleta_vs_masa.png
+Grafico: salidas/penguins/python/graficos/03_aleta_vs_masa.pdf
+Grafico: salidas/penguins/python/graficos/04_morfologia_pico.png
+Grafico: salidas/penguins/python/graficos/04_morfologia_pico.pdf
+Grafico: salidas/penguins/python/graficos/05_matriz_correlacion.png
+Grafico: salidas/penguins/python/graficos/05_matriz_correlacion.pdf
+Grafico: salidas/penguins/python/graficos/06_valores_ausentes.png
+Grafico: salidas/penguins/python/graficos/06_valores_ausentes.pdf
+Grafico: salidas/penguins/python/graficos/07_panel_eda_penguins.png
+Grafico: salidas/penguins/python/graficos/07_panel_eda_penguins.pdf
+
+RESUMEN POR ESPECIE
+  species  registros  sex_no_informado  masa_media_g  aleta_media_mm  pico_largo_medio_mm  pico_profundo_medio_mm
+   Adelie        152                 6   3700.662252      189.953642            38.791391               18.346358
+Chinstrap         68                 0   3733.088235      195.823529            48.833824               18.420588
+   Gentoo        124                 5   5076.016260      217.186992            47.504878               14.982114
+
+Mayor correlacion biometrica: flipper_length_mm <-> body_mass_g 0.871202
+
+ANALISIS COMPLETADO
+CSV: salidas/penguins/python/csv
+Graficos: salidas/penguins/python/graficos
+JSON: salidas/penguins/python/json
+Fin: 2026-11-18T21:56:18
+========================================================================

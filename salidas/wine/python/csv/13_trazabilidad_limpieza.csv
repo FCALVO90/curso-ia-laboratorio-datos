@@ -1,0 +1,5 @@
+control,detectados,accion,justificacion
+nulos,0,ninguna,El dataset no contiene valores nulos.
+duplicados,1177,conservar,No existe identificador que demuestre que filas fisicoquimicamente iguales sean el mismo ejemplar. Eliminarlas afectaria al 18.12% del dataset.
+atipicos_iqr,1636,conservar,Los atipicos estadisticos pueden representar vinos validos y no implican error de captura.
+tipo_vino,2,conservar,Variable de procedencia necesaria para distinguir vino tinto y blanco.

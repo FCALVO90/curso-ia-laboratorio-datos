@@ -1,0 +1,26 @@
+dataset,columna,tipo,registros,no_nulos,nulos,porcentaje_nulos,valores_unicos
+penguins,species,str,344,344,0,0.0,3
+penguins,island,str,344,344,0,0.0,3
+penguins,bill_length_mm,float64,344,342,2,0.5814,164
+penguins,bill_depth_mm,float64,344,342,2,0.5814,80
+penguins,flipper_length_mm,float64,344,342,2,0.5814,55
+penguins,body_mass_g,float64,344,342,2,0.5814,94
+penguins,sex,str,344,333,11,3.1977,2
+penguins,year,int64,344,344,0,0.0,3
+penguins_raw,studyName,str,344,344,0,0.0,3
+penguins_raw,Sample Number,int64,344,344,0,0.0,152
+penguins_raw,Species,str,344,344,0,0.0,3
+penguins_raw,Region,str,344,344,0,0.0,1
+penguins_raw,Island,str,344,344,0,0.0,3
+penguins_raw,Stage,str,344,344,0,0.0,1
+penguins_raw,Individual ID,str,344,344,0,0.0,190
+penguins_raw,Clutch Completion,str,344,344,0,0.0,2
+penguins_raw,Date Egg,str,344,344,0,0.0,50
+penguins_raw,Culmen Length (mm),float64,344,342,2,0.5814,164
+penguins_raw,Culmen Depth (mm),float64,344,342,2,0.5814,80
+penguins_raw,Flipper Length (mm),float64,344,342,2,0.5814,55
+penguins_raw,Body Mass (g),float64,344,342,2,0.5814,94
+penguins_raw,Sex,str,344,333,11,3.1977,2
+penguins_raw,Delta 15 N (o/oo),float64,344,330,14,4.0698,330
+penguins_raw,Delta 13 C (o/oo),float64,344,331,13,3.7791,331
+penguins_raw,Comments,str,344,54,290,84.3023,10

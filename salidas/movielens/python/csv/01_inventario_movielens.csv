@@ -1,0 +1,5 @@
+dataset,filas,columnas,nulos,duplicados
+movies,9742,3,0,0
+ratings,100836,4,0,0
+tags,3683,4,0,0
+links,9742,3,8,0

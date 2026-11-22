@@ -1,0 +1,139 @@
+{
+  "fecha": "2026-11-18T22:28:23",
+  "base_mongodb": "curso_ia",
+  "migracion": [
+    {
+      "coleccion": "wine",
+      "postgresql": 6497,
+      "mongodb": 6497,
+      "insertados": 6497,
+      "valido": true
+    },
+    {
+      "coleccion": "penguins",
+      "postgresql": 344,
+      "mongodb": 344,
+      "insertados": 344,
+      "valido": true
+    },
+    {
+      "coleccion": "movielens_movies",
+      "postgresql": 9742,
+      "mongodb": 9742,
+      "insertados": 9742,
+      "valido": true
+    },
+    {
+      "coleccion": "movielens_ratings",
+      "postgresql": 100836,
+      "mongodb": 100836,
+      "insertados": 100836,
+      "valido": true
+    },
+    {
+      "coleccion": "movielens_tags",
+      "postgresql": 3683,
+      "mongodb": 3683,
+      "insertados": 3683,
+      "valido": true
+    },
+    {
+      "coleccion": "movielens_links",
+      "postgresql": 9742,
+      "mongodb": 9742,
+      "insertados": 9742,
+      "valido": true
+    },
+    {
+      "coleccion": "movielens_genres",
+      "postgresql": 20,
+      "mongodb": 20,
+      "insertados": 20,
+      "valido": true
+    },
+    {
+      "coleccion": "movielens_movie_genres",
+      "postgresql": 22084,
+      "mongodb": 22084,
+      "insertados": 22084,
+      "valido": true
+    }
+  ],
+  "validaciones": {
+    "wine_total": {
+      "esperado": 6497,
+      "obtenido": 6497,
+      "valido": true
+    },
+    "wine_red": {
+      "esperado": 1599,
+      "obtenido": 1599,
+      "valido": true
+    },
+    "wine_white": {
+      "esperado": 4898,
+      "obtenido": 4898,
+      "valido": true
+    },
+    "penguins_total": {
+      "esperado": 344,
+      "obtenido": 344,
+      "valido": true
+    },
+    "penguins_sex_null": {
+      "esperado": 11,
+      "obtenido": 11,
+      "valido": true
+    },
+    "penguins_sin_biometria": {
+      "esperado": 2,
+      "obtenido": 2,
+      "valido": true
+    },
+    "penguins_incompletos": {
+      "esperado": 11,
+      "obtenido": 11,
+      "valido": true
+    },
+    "penguins_bill_length_null": {
+      "esperado": 2,
+      "obtenido": 2,
+      "valido": true
+    },
+    "movielens_movies": {
+      "esperado": 9742,
+      "obtenido": 9742,
+      "valido": true
+    },
+    "movielens_ratings": {
+      "esperado": 100836,
+      "obtenido": 100836,
+      "valido": true
+    },
+    "movielens_tags": {
+      "esperado": 3683,
+      "obtenido": 3683,
+      "valido": true
+    },
+    "movielens_links": {
+      "esperado": 9742,
+      "obtenido": 9742,
+      "valido": true
+    },
+    "movielens_genres": {
+      "esperado": 20,
+      "obtenido": 20,
+      "valido": true
+    },
+    "movielens_movie_genres": {
+      "esperado": 22084,
+      "obtenido": 22084,
+      "valido": true
+    },
+    "movielens_tmdb_null": {
+      "esperado": 8,
+      "obtenido": 8,
+      "valido": true
+    }
+  }
+}

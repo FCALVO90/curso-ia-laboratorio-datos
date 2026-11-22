@@ -1,0 +1,2661 @@
+{
+    "fecha": "2026-11-17T16:29:01.357809",
+    "origen": "curso_ia",
+    "resultados": [
+        {
+            "origen": {
+                "base_datos": "curso_ia",
+                "esquema": "aire_madrid",
+                "objeto": "mediciones_diarias",
+                "tipo": "tabla",
+                "comentario": null,
+                "filas": 42273,
+                "columnas": [
+                    {
+                        "ordinal_position": 1,
+                        "column_name": "provincia",
+                        "data_type": "character varying",
+                        "udt_name": "varchar",
+                        "is_nullable": "NO",
+                        "column_default": null,
+                        "character_maximum_length": 2,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 2,
+                        "column_name": "municipio",
+                        "data_type": "character varying",
+                        "udt_name": "varchar",
+                        "is_nullable": "NO",
+                        "column_default": null,
+                        "character_maximum_length": 3,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 3,
+                        "column_name": "estacion",
+                        "data_type": "integer",
+                        "udt_name": "int4",
+                        "is_nullable": "NO",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 32,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 4,
+                        "column_name": "magnitud",
+                        "data_type": "integer",
+                        "udt_name": "int4",
+                        "is_nullable": "NO",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 32,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 5,
+                        "column_name": "punto_muestreo",
+                        "data_type": "character varying",
+                        "udt_name": "varchar",
+                        "is_nullable": "NO",
+                        "column_default": null,
+                        "character_maximum_length": 30,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 6,
+                        "column_name": "anio",
+                        "data_type": "integer",
+                        "udt_name": "int4",
+                        "is_nullable": "NO",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 32,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 7,
+                        "column_name": "mes",
+                        "data_type": "integer",
+                        "udt_name": "int4",
+                        "is_nullable": "NO",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 32,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 8,
+                        "column_name": "dia",
+                        "data_type": "integer",
+                        "udt_name": "int4",
+                        "is_nullable": "NO",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 32,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 9,
+                        "column_name": "fecha",
+                        "data_type": "date",
+                        "udt_name": "date",
+                        "is_nullable": "NO",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 10,
+                        "column_name": "valor",
+                        "data_type": "numeric",
+                        "udt_name": "numeric",
+                        "is_nullable": "NO",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 11,
+                        "column_name": "indicador_validez",
+                        "data_type": "character",
+                        "udt_name": "bpchar",
+                        "is_nullable": "NO",
+                        "column_default": null,
+                        "character_maximum_length": 1,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 12,
+                        "column_name": "es_atipico_iqr",
+                        "data_type": "boolean",
+                        "udt_name": "bool",
+                        "is_nullable": "NO",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    }
+                ],
+                "clave_primaria": [],
+                "restricciones": [
+                    {
+                        "nombre": "mediciones_diarias_anio_not_null",
+                        "tipo": "n",
+                        "definicion": "NOT NULL anio"
+                    },
+                    {
+                        "nombre": "mediciones_diarias_dia_check",
+                        "tipo": "CHECK",
+                        "definicion": "CHECK (dia >= 1 AND dia <= 31)"
+                    },
+                    {
+                        "nombre": "mediciones_diarias_dia_not_null",
+                        "tipo": "n",
+                        "definicion": "NOT NULL dia"
+                    },
+                    {
+                        "nombre": "mediciones_diarias_es_atipico_iqr_not_null",
+                        "tipo": "n",
+                        "definicion": "NOT NULL es_atipico_iqr"
+                    },
+                    {
+                        "nombre": "mediciones_diarias_estacion_not_null",
+                        "tipo": "n",
+                        "definicion": "NOT NULL estacion"
+                    },
+                    {
+                        "nombre": "mediciones_diarias_fecha_not_null",
+                        "tipo": "n",
+                        "definicion": "NOT NULL fecha"
+                    },
+                    {
+                        "nombre": "mediciones_diarias_indicador_validez_check",
+                        "tipo": "CHECK",
+                        "definicion": "CHECK (indicador_validez = 'V'::bpchar)"
+                    },
+                    {
+                        "nombre": "mediciones_diarias_indicador_validez_not_null",
+                        "tipo": "n",
+                        "definicion": "NOT NULL indicador_validez"
+                    },
+                    {
+                        "nombre": "mediciones_diarias_magnitud_not_null",
+                        "tipo": "n",
+                        "definicion": "NOT NULL magnitud"
+                    },
+                    {
+                        "nombre": "mediciones_diarias_mes_check",
+                        "tipo": "CHECK",
+                        "definicion": "CHECK (mes >= 1 AND mes <= 12)"
+                    },
+                    {
+                        "nombre": "mediciones_diarias_mes_not_null",
+                        "tipo": "n",
+                        "definicion": "NOT NULL mes"
+                    },
+                    {
+                        "nombre": "mediciones_diarias_municipio_not_null",
+                        "tipo": "n",
+                        "definicion": "NOT NULL municipio"
+                    },
+                    {
+                        "nombre": "mediciones_diarias_provincia_not_null",
+                        "tipo": "n",
+                        "definicion": "NOT NULL provincia"
+                    },
+                    {
+                        "nombre": "mediciones_diarias_punto_muestreo_not_null",
+                        "tipo": "n",
+                        "definicion": "NOT NULL punto_muestreo"
+                    },
+                    {
+                        "nombre": "mediciones_diarias_valor_not_null",
+                        "tipo": "n",
+                        "definicion": "NOT NULL valor"
+                    }
+                ],
+                "indices": [
+                    {
+                        "nombre_indice": "idx_aire_estacion",
+                        "es_unico": false,
+                        "es_primario": false,
+                        "definicion": "CREATE INDEX idx_aire_estacion ON aire_madrid.mediciones_diarias USING btree (estacion)",
+                        "predicado": null,
+                        "columnas": [
+                            "estacion"
+                        ],
+                        "opciones_orden": [
+                            0
+                        ],
+                        "tiene_expresion": false
+                    },
+                    {
+                        "nombre_indice": "idx_aire_estacion_magnitud_fecha",
+                        "es_unico": false,
+                        "es_primario": false,
+                        "definicion": "CREATE INDEX idx_aire_estacion_magnitud_fecha ON aire_madrid.mediciones_diarias USING btree (estacion, magnitud, fecha)",
+                        "predicado": null,
+                        "columnas": [
+                            "estacion",
+                            "magnitud",
+                            "fecha"
+                        ],
+                        "opciones_orden": [
+                            0,
+                            0,
+                            0
+                        ],
+                        "tiene_expresion": false
+                    },
+                    {
+                        "nombre_indice": "idx_aire_fecha",
+                        "es_unico": false,
+                        "es_primario": false,
+                        "definicion": "CREATE INDEX idx_aire_fecha ON aire_madrid.mediciones_diarias USING btree (fecha)",
+                        "predicado": null,
+                        "columnas": [
+                            "fecha"
+                        ],
+                        "opciones_orden": [
+                            0
+                        ],
+                        "tiene_expresion": false
+                    },
+                    {
+                        "nombre_indice": "idx_aire_magnitud",
+                        "es_unico": false,
+                        "es_primario": false,
+                        "definicion": "CREATE INDEX idx_aire_magnitud ON aire_madrid.mediciones_diarias USING btree (magnitud)",
+                        "predicado": null,
+                        "columnas": [
+                            "magnitud"
+                        ],
+                        "opciones_orden": [
+                            0
+                        ],
+                        "tiene_expresion": false
+                    },
+                    {
+                        "nombre_indice": "idx_aire_magnitud_fecha",
+                        "es_unico": false,
+                        "es_primario": false,
+                        "definicion": "CREATE INDEX idx_aire_magnitud_fecha ON aire_madrid.mediciones_diarias USING btree (magnitud, fecha)",
+                        "predicado": null,
+                        "columnas": [
+                            "magnitud",
+                            "fecha"
+                        ],
+                        "opciones_orden": [
+                            0,
+                            0
+                        ],
+                        "tiene_expresion": false
+                    },
+                    {
+                        "nombre_indice": "idx_aire_punto_muestreo",
+                        "es_unico": false,
+                        "es_primario": false,
+                        "definicion": "CREATE INDEX idx_aire_punto_muestreo ON aire_madrid.mediciones_diarias USING btree (punto_muestreo)",
+                        "predicado": null,
+                        "columnas": [
+                            "punto_muestreo"
+                        ],
+                        "opciones_orden": [
+                            0
+                        ],
+                        "tiene_expresion": false
+                    }
+                ],
+                "definicion_vista": null
+            },
+            "destino": {
+                "base_datos": "aire_madrid",
+                "coleccion": "mediciones_diarias",
+                "documentos": 42273,
+                "indices": [
+                    {
+                        "indice": "idx_aire_estacion",
+                        "indice_mongodb": "idx_aire_estacion",
+                        "columnas": [
+                            "estacion"
+                        ],
+                        "unique": false,
+                        "estado": "creado"
+                    },
+                    {
+                        "indice": "idx_aire_estacion_magnitud_fecha",
+                        "indice_mongodb": "idx_aire_estacion_magnitud_fecha",
+                        "columnas": [
+                            "estacion",
+                            "magnitud",
+                            "fecha"
+                        ],
+                        "unique": false,
+                        "estado": "creado"
+                    },
+                    {
+                        "indice": "idx_aire_fecha",
+                        "indice_mongodb": "idx_aire_fecha",
+                        "columnas": [
+                            "fecha"
+                        ],
+                        "unique": false,
+                        "estado": "creado"
+                    },
+                    {
+                        "indice": "idx_aire_magnitud",
+                        "indice_mongodb": "idx_aire_magnitud",
+                        "columnas": [
+                            "magnitud"
+                        ],
+                        "unique": false,
+                        "estado": "creado"
+                    },
+                    {
+                        "indice": "idx_aire_magnitud_fecha",
+                        "indice_mongodb": "idx_aire_magnitud_fecha",
+                        "columnas": [
+                            "magnitud",
+                            "fecha"
+                        ],
+                        "unique": false,
+                        "estado": "creado"
+                    },
+                    {
+                        "indice": "idx_aire_punto_muestreo",
+                        "indice_mongodb": "idx_aire_punto_muestreo",
+                        "columnas": [
+                            "punto_muestreo"
+                        ],
+                        "unique": false,
+                        "estado": "creado"
+                    }
+                ]
+            },
+            "migracion": {
+                "estado": "OK",
+                "verificado": true,
+                "duracion_segundos": 3.806,
+                "fecha": "2026-11-17T15:30:05.199053",
+                "materializacion_vista": false
+            }
+        },
+        {
+            "origen": {
+                "base_datos": "curso_ia",
+                "esquema": "aire_madrid",
+                "objeto": "vw_atipicos",
+                "tipo": "vista",
+                "comentario": null,
+                "filas": 11,
+                "columnas": [
+                    {
+                        "ordinal_position": 1,
+                        "column_name": "magnitud",
+                        "data_type": "integer",
+                        "udt_name": "int4",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 32,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 2,
+                        "column_name": "registros",
+                        "data_type": "bigint",
+                        "udt_name": "int8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 64,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 3,
+                        "column_name": "atipicos",
+                        "data_type": "bigint",
+                        "udt_name": "int8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 64,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 4,
+                        "column_name": "no_atipicos",
+                        "data_type": "bigint",
+                        "udt_name": "int8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 64,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 5,
+                        "column_name": "porcentaje_atipicos",
+                        "data_type": "numeric",
+                        "udt_name": "numeric",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    }
+                ],
+                "clave_primaria": [],
+                "restricciones": [],
+                "indices": [],
+                "definicion_vista": " SELECT magnitud,\n    count(*) AS registros,\n    count(*) FILTER (WHERE es_atipico_iqr) AS atipicos,\n    count(*) FILTER (WHERE NOT es_atipico_iqr) AS no_atipicos,\n    round(100.0 * count(*) FILTER (WHERE es_atipico_iqr)::numeric / NULLIF(count(*), 0)::numeric, 4) AS porcentaje_atipicos\n   FROM aire_madrid.mediciones_diarias\n  GROUP BY magnitud;"
+            },
+            "destino": {
+                "base_datos": "aire_madrid",
+                "coleccion": "vw_atipicos",
+                "documentos": 11,
+                "indices": []
+            },
+            "migracion": {
+                "estado": "OK",
+                "verificado": true,
+                "duracion_segundos": 0.064,
+                "fecha": "2026-11-17T15:30:05.265921",
+                "materializacion_vista": true
+            }
+        },
+        {
+            "origen": {
+                "base_datos": "curso_ia",
+                "esquema": "aire_madrid",
+                "objeto": "vw_calidad_datos",
+                "tipo": "vista",
+                "comentario": null,
+                "filas": 1,
+                "columnas": [
+                    {
+                        "ordinal_position": 1,
+                        "column_name": "registros",
+                        "data_type": "bigint",
+                        "udt_name": "int8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 64,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 2,
+                        "column_name": "nulos_provincia",
+                        "data_type": "bigint",
+                        "udt_name": "int8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 64,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 3,
+                        "column_name": "nulos_municipio",
+                        "data_type": "bigint",
+                        "udt_name": "int8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 64,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 4,
+                        "column_name": "nulos_estacion",
+                        "data_type": "bigint",
+                        "udt_name": "int8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 64,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 5,
+                        "column_name": "nulos_magnitud",
+                        "data_type": "bigint",
+                        "udt_name": "int8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 64,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 6,
+                        "column_name": "nulos_punto_muestreo",
+                        "data_type": "bigint",
+                        "udt_name": "int8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 64,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 7,
+                        "column_name": "nulos_fecha",
+                        "data_type": "bigint",
+                        "udt_name": "int8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 64,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 8,
+                        "column_name": "nulos_valor",
+                        "data_type": "bigint",
+                        "udt_name": "int8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 64,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 9,
+                        "column_name": "indicadores_no_validos",
+                        "data_type": "bigint",
+                        "udt_name": "int8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 64,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 10,
+                        "column_name": "valores_negativos",
+                        "data_type": "bigint",
+                        "udt_name": "int8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 64,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 11,
+                        "column_name": "atipicos_iqr",
+                        "data_type": "bigint",
+                        "udt_name": "int8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 64,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 12,
+                        "column_name": "porcentaje_atipicos",
+                        "data_type": "numeric",
+                        "udt_name": "numeric",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    }
+                ],
+                "clave_primaria": [],
+                "restricciones": [],
+                "indices": [],
+                "definicion_vista": " SELECT count(*) AS registros,\n    count(*) FILTER (WHERE provincia IS NULL) AS nulos_provincia,\n    count(*) FILTER (WHERE municipio IS NULL) AS nulos_municipio,\n    count(*) FILTER (WHERE estacion IS NULL) AS nulos_estacion,\n    count(*) FILTER (WHERE magnitud IS NULL) AS nulos_magnitud,\n    count(*) FILTER (WHERE punto_muestreo IS NULL) AS nulos_punto_muestreo,\n    count(*) FILTER (WHERE fecha IS NULL) AS nulos_fecha,\n    count(*) FILTER (WHERE valor IS NULL) AS nulos_valor,\n    count(*) FILTER (WHERE indicador_validez <> 'V'::bpchar) AS indicadores_no_validos,\n    count(*) FILTER (WHERE valor < 0::numeric) AS valores_negativos,\n    count(*) FILTER (WHERE es_atipico_iqr) AS atipicos_iqr,\n    round(100.0 * count(*) FILTER (WHERE es_atipico_iqr)::numeric / NULLIF(count(*), 0)::numeric, 4) AS porcentaje_atipicos\n   FROM aire_madrid.mediciones_diarias;"
+            },
+            "destino": {
+                "base_datos": "aire_madrid",
+                "coleccion": "vw_calidad_datos",
+                "documentos": 1,
+                "indices": []
+            },
+            "migracion": {
+                "estado": "OK",
+                "verificado": true,
+                "duracion_segundos": 0.044,
+                "fecha": "2026-11-17T15:30:05.311451",
+                "materializacion_vista": true
+            }
+        },
+        {
+            "origen": {
+                "base_datos": "curso_ia",
+                "esquema": "aire_madrid",
+                "objeto": "vw_evolucion_mensual",
+                "tipo": "vista",
+                "comentario": null,
+                "filas": 121,
+                "columnas": [
+                    {
+                        "ordinal_position": 1,
+                        "column_name": "anio",
+                        "data_type": "integer",
+                        "udt_name": "int4",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 32,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 2,
+                        "column_name": "mes",
+                        "data_type": "integer",
+                        "udt_name": "int4",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 32,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 3,
+                        "column_name": "magnitud",
+                        "data_type": "integer",
+                        "udt_name": "int4",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 32,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 4,
+                        "column_name": "registros",
+                        "data_type": "bigint",
+                        "udt_name": "int8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 64,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 5,
+                        "column_name": "estaciones",
+                        "data_type": "bigint",
+                        "udt_name": "int8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 64,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 6,
+                        "column_name": "media",
+                        "data_type": "numeric",
+                        "udt_name": "numeric",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 7,
+                        "column_name": "mediana",
+                        "data_type": "numeric",
+                        "udt_name": "numeric",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 8,
+                        "column_name": "minimo",
+                        "data_type": "numeric",
+                        "udt_name": "numeric",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 9,
+                        "column_name": "maximo",
+                        "data_type": "numeric",
+                        "udt_name": "numeric",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 10,
+                        "column_name": "atipicos_iqr",
+                        "data_type": "bigint",
+                        "udt_name": "int8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 64,
+                        "numeric_scale": 0
+                    }
+                ],
+                "clave_primaria": [],
+                "restricciones": [],
+                "indices": [],
+                "definicion_vista": " SELECT anio,\n    mes,\n    magnitud,\n    count(*) AS registros,\n    count(DISTINCT estacion) AS estaciones,\n    round(avg(valor), 4) AS media,\n    round(percentile_cont(0.50::double precision) WITHIN GROUP (ORDER BY (valor::double precision))::numeric, 4) AS mediana,\n    min(valor) AS minimo,\n    max(valor) AS maximo,\n    count(*) FILTER (WHERE es_atipico_iqr) AS atipicos_iqr\n   FROM aire_madrid.mediciones_diarias\n  GROUP BY anio, mes, magnitud;"
+            },
+            "destino": {
+                "base_datos": "aire_madrid",
+                "coleccion": "vw_evolucion_mensual",
+                "documentos": 121,
+                "indices": []
+            },
+            "migracion": {
+                "estado": "OK",
+                "verificado": true,
+                "duracion_segundos": 0.11,
+                "fecha": "2026-11-17T15:30:05.421919",
+                "materializacion_vista": true
+            }
+        },
+        {
+            "origen": {
+                "base_datos": "curso_ia",
+                "esquema": "aire_madrid",
+                "objeto": "vw_ranking_estaciones",
+                "tipo": "vista",
+                "comentario": null,
+                "filas": 131,
+                "columnas": [
+                    {
+                        "ordinal_position": 1,
+                        "column_name": "magnitud",
+                        "data_type": "integer",
+                        "udt_name": "int4",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 32,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 2,
+                        "column_name": "estacion",
+                        "data_type": "integer",
+                        "udt_name": "int4",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 32,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 3,
+                        "column_name": "registros",
+                        "data_type": "bigint",
+                        "udt_name": "int8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 64,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 4,
+                        "column_name": "media",
+                        "data_type": "numeric",
+                        "udt_name": "numeric",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 5,
+                        "column_name": "mediana",
+                        "data_type": "numeric",
+                        "udt_name": "numeric",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 6,
+                        "column_name": "maximo",
+                        "data_type": "numeric",
+                        "udt_name": "numeric",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 7,
+                        "column_name": "atipicos_iqr",
+                        "data_type": "bigint",
+                        "udt_name": "int8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 64,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 8,
+                        "column_name": "ranking_media_magnitud",
+                        "data_type": "bigint",
+                        "udt_name": "int8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 64,
+                        "numeric_scale": 0
+                    }
+                ],
+                "clave_primaria": [],
+                "restricciones": [],
+                "indices": [],
+                "definicion_vista": " WITH resumen AS (\n         SELECT mediciones_diarias.magnitud,\n            mediciones_diarias.estacion,\n            count(*) AS registros,\n            round(avg(mediciones_diarias.valor), 4) AS media,\n            round(percentile_cont(0.50::double precision) WITHIN GROUP (ORDER BY (mediciones_diarias.valor::double precision))::numeric, 4) AS mediana,\n            max(mediciones_diarias.valor) AS maximo,\n            count(*) FILTER (WHERE mediciones_diarias.es_atipico_iqr) AS atipicos_iqr\n           FROM aire_madrid.mediciones_diarias\n          GROUP BY mediciones_diarias.magnitud, mediciones_diarias.estacion\n        )\n SELECT magnitud,\n    estacion,\n    registros,\n    media,\n    mediana,\n    maximo,\n    atipicos_iqr,\n    dense_rank() OVER (PARTITION BY magnitud ORDER BY media DESC) AS ranking_media_magnitud\n   FROM resumen;"
+            },
+            "destino": {
+                "base_datos": "aire_madrid",
+                "coleccion": "vw_ranking_estaciones",
+                "documentos": 131,
+                "indices": []
+            },
+            "migracion": {
+                "estado": "OK",
+                "verificado": true,
+                "duracion_segundos": 0.119,
+                "fecha": "2026-11-17T15:30:05.542203",
+                "materializacion_vista": true
+            }
+        },
+        {
+            "origen": {
+                "base_datos": "curso_ia",
+                "esquema": "aire_madrid",
+                "objeto": "vw_resumen_magnitudes",
+                "tipo": "vista",
+                "comentario": null,
+                "filas": 11,
+                "columnas": [
+                    {
+                        "ordinal_position": 1,
+                        "column_name": "magnitud",
+                        "data_type": "integer",
+                        "udt_name": "int4",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 32,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 2,
+                        "column_name": "registros",
+                        "data_type": "bigint",
+                        "udt_name": "int8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 64,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 3,
+                        "column_name": "estaciones",
+                        "data_type": "bigint",
+                        "udt_name": "int8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 64,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 4,
+                        "column_name": "puntos_muestreo",
+                        "data_type": "bigint",
+                        "udt_name": "int8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 64,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 5,
+                        "column_name": "media",
+                        "data_type": "numeric",
+                        "udt_name": "numeric",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 6,
+                        "column_name": "desviacion",
+                        "data_type": "numeric",
+                        "udt_name": "numeric",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 7,
+                        "column_name": "minimo",
+                        "data_type": "numeric",
+                        "udt_name": "numeric",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 8,
+                        "column_name": "q1",
+                        "data_type": "numeric",
+                        "udt_name": "numeric",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 9,
+                        "column_name": "mediana",
+                        "data_type": "numeric",
+                        "udt_name": "numeric",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 10,
+                        "column_name": "q3",
+                        "data_type": "numeric",
+                        "udt_name": "numeric",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 11,
+                        "column_name": "maximo",
+                        "data_type": "numeric",
+                        "udt_name": "numeric",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 12,
+                        "column_name": "atipicos_iqr",
+                        "data_type": "bigint",
+                        "udt_name": "int8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 64,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 13,
+                        "column_name": "porcentaje_atipicos",
+                        "data_type": "numeric",
+                        "udt_name": "numeric",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    }
+                ],
+                "clave_primaria": [],
+                "restricciones": [],
+                "indices": [],
+                "definicion_vista": " SELECT magnitud,\n    count(*) AS registros,\n    count(DISTINCT estacion) AS estaciones,\n    count(DISTINCT punto_muestreo) AS puntos_muestreo,\n    round(avg(valor), 4) AS media,\n    round(stddev_samp(valor), 4) AS desviacion,\n    min(valor) AS minimo,\n    round(percentile_cont(0.25::double precision) WITHIN GROUP (ORDER BY (valor::double precision))::numeric, 4) AS q1,\n    round(percentile_cont(0.50::double precision) WITHIN GROUP (ORDER BY (valor::double precision))::numeric, 4) AS mediana,\n    round(percentile_cont(0.75::double precision) WITHIN GROUP (ORDER BY (valor::double precision))::numeric, 4) AS q3,\n    max(valor) AS maximo,\n    count(*) FILTER (WHERE es_atipico_iqr) AS atipicos_iqr,\n    round(100.0 * count(*) FILTER (WHERE es_atipico_iqr)::numeric / NULLIF(count(*), 0)::numeric, 4) AS porcentaje_atipicos\n   FROM aire_madrid.mediciones_diarias\n  GROUP BY magnitud;"
+            },
+            "destino": {
+                "base_datos": "aire_madrid",
+                "coleccion": "vw_resumen_magnitudes",
+                "documentos": 11,
+                "indices": []
+            },
+            "migracion": {
+                "estado": "OK",
+                "verificado": true,
+                "duracion_segundos": 0.118,
+                "fecha": "2026-11-17T15:30:05.661369",
+                "materializacion_vista": true
+            }
+        },
+        {
+            "origen": {
+                "base_datos": "curso_ia",
+                "esquema": "nyc_taxi",
+                "objeto": "viajes_limpios",
+                "tipo": "tabla",
+                "comentario": null,
+                "filas": 39692181,
+                "columnas": [
+                    {
+                        "ordinal_position": 1,
+                        "column_name": "vendor_id",
+                        "data_type": "integer",
+                        "udt_name": "int4",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 32,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 2,
+                        "column_name": "tpep_pickup_datetime",
+                        "data_type": "timestamp without time zone",
+                        "udt_name": "timestamp",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 3,
+                        "column_name": "tpep_dropoff_datetime",
+                        "data_type": "timestamp without time zone",
+                        "udt_name": "timestamp",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 4,
+                        "column_name": "passenger_count",
+                        "data_type": "double precision",
+                        "udt_name": "float8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 53,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 5,
+                        "column_name": "trip_distance",
+                        "data_type": "double precision",
+                        "udt_name": "float8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 53,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 6,
+                        "column_name": "ratecode_id",
+                        "data_type": "double precision",
+                        "udt_name": "float8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 53,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 7,
+                        "column_name": "store_and_fwd_flag",
+                        "data_type": "text",
+                        "udt_name": "text",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 8,
+                        "column_name": "pu_location_id",
+                        "data_type": "integer",
+                        "udt_name": "int4",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 32,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 9,
+                        "column_name": "do_location_id",
+                        "data_type": "integer",
+                        "udt_name": "int4",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 32,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 10,
+                        "column_name": "payment_type",
+                        "data_type": "bigint",
+                        "udt_name": "int8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 64,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 11,
+                        "column_name": "fare_amount",
+                        "data_type": "double precision",
+                        "udt_name": "float8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 53,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 12,
+                        "column_name": "extra",
+                        "data_type": "double precision",
+                        "udt_name": "float8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 53,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 13,
+                        "column_name": "mta_tax",
+                        "data_type": "double precision",
+                        "udt_name": "float8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 53,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 14,
+                        "column_name": "tip_amount",
+                        "data_type": "double precision",
+                        "udt_name": "float8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 53,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 15,
+                        "column_name": "tolls_amount",
+                        "data_type": "double precision",
+                        "udt_name": "float8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 53,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 16,
+                        "column_name": "improvement_surcharge",
+                        "data_type": "double precision",
+                        "udt_name": "float8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 53,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 17,
+                        "column_name": "total_amount",
+                        "data_type": "double precision",
+                        "udt_name": "float8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 53,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 18,
+                        "column_name": "congestion_surcharge",
+                        "data_type": "double precision",
+                        "udt_name": "float8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 53,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 19,
+                        "column_name": "airport_fee",
+                        "data_type": "double precision",
+                        "udt_name": "float8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 53,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 20,
+                        "column_name": "duracion_min",
+                        "data_type": "double precision",
+                        "udt_name": "float8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 53,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 21,
+                        "column_name": "velocidad_mph",
+                        "data_type": "double precision",
+                        "udt_name": "float8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 53,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 22,
+                        "column_name": "fecha",
+                        "data_type": "timestamp without time zone",
+                        "udt_name": "timestamp",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 23,
+                        "column_name": "hora",
+                        "data_type": "integer",
+                        "udt_name": "int4",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 32,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 24,
+                        "column_name": "dia_semana_num",
+                        "data_type": "integer",
+                        "udt_name": "int4",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 32,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 25,
+                        "column_name": "dia_semana",
+                        "data_type": "text",
+                        "udt_name": "text",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 26,
+                        "column_name": "fin_semana",
+                        "data_type": "boolean",
+                        "udt_name": "bool",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 27,
+                        "column_name": "mes_origen",
+                        "data_type": "text",
+                        "udt_name": "text",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 28,
+                        "column_name": "archivo_origen",
+                        "data_type": "text",
+                        "udt_name": "text",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 29,
+                        "column_name": "borough_origen",
+                        "data_type": "text",
+                        "udt_name": "text",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 30,
+                        "column_name": "zona_origen",
+                        "data_type": "text",
+                        "udt_name": "text",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 31,
+                        "column_name": "zona_servicio_origen",
+                        "data_type": "text",
+                        "udt_name": "text",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 32,
+                        "column_name": "borough_destino",
+                        "data_type": "text",
+                        "udt_name": "text",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 33,
+                        "column_name": "zona_destino",
+                        "data_type": "text",
+                        "udt_name": "text",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 34,
+                        "column_name": "zona_servicio_destino",
+                        "data_type": "text",
+                        "udt_name": "text",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    }
+                ],
+                "clave_primaria": [],
+                "restricciones": [],
+                "indices": [
+                    {
+                        "nombre_indice": "idx_taxi_destino",
+                        "es_unico": false,
+                        "es_primario": false,
+                        "definicion": "CREATE INDEX idx_taxi_destino ON nyc_taxi.viajes_limpios USING btree (do_location_id)",
+                        "predicado": null,
+                        "columnas": [
+                            "do_location_id"
+                        ],
+                        "opciones_orden": [
+                            0
+                        ],
+                        "tiene_expresion": false
+                    },
+                    {
+                        "nombre_indice": "idx_taxi_fecha",
+                        "es_unico": false,
+                        "es_primario": false,
+                        "definicion": "CREATE INDEX idx_taxi_fecha ON nyc_taxi.viajes_limpios USING btree (tpep_pickup_datetime)",
+                        "predicado": null,
+                        "columnas": [
+                            "tpep_pickup_datetime"
+                        ],
+                        "opciones_orden": [
+                            0
+                        ],
+                        "tiene_expresion": false
+                    },
+                    {
+                        "nombre_indice": "idx_taxi_mes",
+                        "es_unico": false,
+                        "es_primario": false,
+                        "definicion": "CREATE INDEX idx_taxi_mes ON nyc_taxi.viajes_limpios USING btree (mes_origen)",
+                        "predicado": null,
+                        "columnas": [
+                            "mes_origen"
+                        ],
+                        "opciones_orden": [
+                            0
+                        ],
+                        "tiene_expresion": false
+                    },
+                    {
+                        "nombre_indice": "idx_taxi_origen",
+                        "es_unico": false,
+                        "es_primario": false,
+                        "definicion": "CREATE INDEX idx_taxi_origen ON nyc_taxi.viajes_limpios USING btree (pu_location_id)",
+                        "predicado": null,
+                        "columnas": [
+                            "pu_location_id"
+                        ],
+                        "opciones_orden": [
+                            0
+                        ],
+                        "tiene_expresion": false
+                    }
+                ],
+                "definicion_vista": null
+            },
+            "destino": {
+                "base_datos": "nyc_taxi",
+                "coleccion": "viajes_limpios",
+                "documentos": 39692181,
+                "indices": [
+                    {
+                        "indice": "idx_taxi_destino",
+                        "indice_mongodb": "idx_taxi_destino",
+                        "columnas": [
+                            "do_location_id"
+                        ],
+                        "unique": false,
+                        "estado": "creado"
+                    },
+                    {
+                        "indice": "idx_taxi_fecha",
+                        "indice_mongodb": "idx_taxi_fecha",
+                        "columnas": [
+                            "tpep_pickup_datetime"
+                        ],
+                        "unique": false,
+                        "estado": "creado"
+                    },
+                    {
+                        "indice": "idx_taxi_mes",
+                        "indice_mongodb": "idx_taxi_mes",
+                        "columnas": [
+                            "mes_origen"
+                        ],
+                        "unique": false,
+                        "estado": "creado"
+                    },
+                    {
+                        "indice": "idx_taxi_origen",
+                        "indice_mongodb": "idx_taxi_origen",
+                        "columnas": [
+                            "pu_location_id"
+                        ],
+                        "unique": false,
+                        "estado": "creado"
+                    }
+                ]
+            },
+            "migracion": {
+                "estado": "OK",
+                "verificado": true,
+                "duracion_segundos": 3473.775,
+                "fecha": "2026-11-17T16:27:59.469929",
+                "materializacion_vista": false
+            }
+        },
+        {
+            "origen": {
+                "base_datos": "curso_ia",
+                "esquema": "nyc_taxi",
+                "objeto": "zonas_taxi",
+                "tipo": "tabla",
+                "comentario": null,
+                "filas": 265,
+                "columnas": [
+                    {
+                        "ordinal_position": 1,
+                        "column_name": "location_id",
+                        "data_type": "bigint",
+                        "udt_name": "int8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 64,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 2,
+                        "column_name": "borough",
+                        "data_type": "text",
+                        "udt_name": "text",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 3,
+                        "column_name": "zona",
+                        "data_type": "text",
+                        "udt_name": "text",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 4,
+                        "column_name": "zona_servicio",
+                        "data_type": "text",
+                        "udt_name": "text",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    }
+                ],
+                "clave_primaria": [],
+                "restricciones": [],
+                "indices": [],
+                "definicion_vista": null
+            },
+            "destino": {
+                "base_datos": "nyc_taxi",
+                "coleccion": "zonas_taxi",
+                "documentos": 265,
+                "indices": []
+            },
+            "migracion": {
+                "estado": "OK",
+                "verificado": true,
+                "duracion_segundos": 0.27,
+                "fecha": "2026-11-17T16:27:59.995050",
+                "materializacion_vista": false
+            }
+        },
+        {
+            "origen": {
+                "base_datos": "curso_ia",
+                "esquema": "nyc_taxi",
+                "objeto": "mv_dashboard_ejecutivo_2024",
+                "tipo": "vista_materializada",
+                "comentario": null,
+                "filas": 908,
+                "columnas": [],
+                "clave_primaria": [],
+                "restricciones": [],
+                "indices": [
+                    {
+                        "nombre_indice": "idx_mv_dashboard_ejecutivo_2024_borough",
+                        "es_unico": false,
+                        "es_primario": false,
+                        "definicion": "CREATE INDEX idx_mv_dashboard_ejecutivo_2024_borough ON nyc_taxi.mv_dashboard_ejecutivo_2024 USING btree (borough)",
+                        "predicado": null,
+                        "columnas": [
+                            "borough"
+                        ],
+                        "opciones_orden": [
+                            0
+                        ],
+                        "tiene_expresion": false
+                    },
+                    {
+                        "nombre_indice": "idx_mv_dashboard_ejecutivo_2024_mes",
+                        "es_unico": false,
+                        "es_primario": false,
+                        "definicion": "CREATE INDEX idx_mv_dashboard_ejecutivo_2024_mes ON nyc_taxi.mv_dashboard_ejecutivo_2024 USING btree (mes)",
+                        "predicado": null,
+                        "columnas": [
+                            "mes"
+                        ],
+                        "opciones_orden": [
+                            0
+                        ],
+                        "tiene_expresion": false
+                    },
+                    {
+                        "nombre_indice": "idx_mv_dashboard_ejecutivo_2024_pago",
+                        "es_unico": false,
+                        "es_primario": false,
+                        "definicion": "CREATE INDEX idx_mv_dashboard_ejecutivo_2024_pago ON nyc_taxi.mv_dashboard_ejecutivo_2024 USING btree (tipo_pago_id)",
+                        "predicado": null,
+                        "columnas": [
+                            "tipo_pago_id"
+                        ],
+                        "opciones_orden": [
+                            0
+                        ],
+                        "tiene_expresion": false
+                    },
+                    {
+                        "nombre_indice": "idx_mv_dashboard_ejecutivo_2024_proveedor",
+                        "es_unico": false,
+                        "es_primario": false,
+                        "definicion": "CREATE INDEX idx_mv_dashboard_ejecutivo_2024_proveedor ON nyc_taxi.mv_dashboard_ejecutivo_2024 USING btree (proveedor_id)",
+                        "predicado": null,
+                        "columnas": [
+                            "proveedor_id"
+                        ],
+                        "opciones_orden": [
+                            0
+                        ],
+                        "tiene_expresion": false
+                    },
+                    {
+                        "nombre_indice": "idx_mv_dashboard_ejecutivo_2024_unico",
+                        "es_unico": true,
+                        "es_primario": false,
+                        "definicion": "CREATE UNIQUE INDEX idx_mv_dashboard_ejecutivo_2024_unico ON nyc_taxi.mv_dashboard_ejecutivo_2024 USING btree (mes, borough, proveedor_id, tipo_pago_id)",
+                        "predicado": null,
+                        "columnas": [
+                            "mes",
+                            "borough",
+                            "proveedor_id",
+                            "tipo_pago_id"
+                        ],
+                        "opciones_orden": [
+                            0,
+                            0,
+                            0,
+                            0
+                        ],
+                        "tiene_expresion": false
+                    }
+                ],
+                "definicion_vista": " SELECT date_trunc('month'::text, tpep_pickup_datetime)::date AS mes,\n    EXTRACT(month FROM tpep_pickup_datetime)::integer AS mes_num,\n    to_char(tpep_pickup_datetime, 'YYYY-MM'::text) AS periodo,\n        CASE EXTRACT(month FROM tpep_pickup_datetime)::integer\n            WHEN 1 THEN 'Enero'::text\n            WHEN 2 THEN 'Febrero'::text\n            WHEN 3 THEN 'Marzo'::text\n            WHEN 4 THEN 'Abril'::text\n            WHEN 5 THEN 'Mayo'::text\n            WHEN 6 THEN 'Junio'::text\n            WHEN 7 THEN 'Julio'::text\n            WHEN 8 THEN 'Agosto'::text\n            WHEN 9 THEN 'Septiembre'::text\n            WHEN 10 THEN 'Octubre'::text\n            WHEN 11 THEN 'Noviembre'::text\n            WHEN 12 THEN 'Diciembre'::text\n            ELSE NULL::text\n        END AS nombre_mes,\n    COALESCE(borough_origen, 'Desconocido'::text) AS borough,\n    COALESCE(vendor_id, '-1'::integer) AS proveedor_id,\n        CASE COALESCE(vendor_id, '-1'::integer)\n            WHEN 1 THEN 'Creative Mobile Technologies'::text\n            WHEN 2 THEN 'Curb Mobility'::text\n            WHEN 6 THEN 'Myle Technologies'::text\n            WHEN 7 THEN 'Helix'::text\n            ELSE 'Proveedor desconocido'::text\n        END AS proveedor,\n    COALESCE(payment_type, '-1'::integer::bigint) AS tipo_pago_id,\n        CASE COALESCE(payment_type, '-1'::integer::bigint)\n            WHEN 0 THEN 'Flex Fare'::text\n            WHEN 1 THEN 'Tarjeta'::text\n            WHEN 2 THEN 'Efectivo'::text\n            WHEN 3 THEN 'Sin cargo'::text\n            WHEN 4 THEN 'Disputa'::text\n            WHEN 5 THEN 'Desconocido'::text\n            WHEN 6 THEN 'Viaje anulado'::text\n            ELSE 'Pago desconocido'::text\n        END AS tipo_pago,\n    count(*) AS numero_viajes,\n    count(*) FILTER (WHERE tip_amount > 0::double precision) AS viajes_con_propina,\n    sum(total_amount) AS suma_importe_total,\n    sum(trip_distance) AS suma_distancia,\n    sum(duracion_min) AS suma_duracion_min,\n    sum(tip_amount) AS suma_propina,\n    sum(passenger_count) AS suma_pasajeros,\n    count(total_amount) AS registros_importe,\n    count(trip_distance) AS registros_distancia,\n    count(duracion_min) AS registros_duracion,\n    count(tip_amount) AS registros_propina,\n    count(passenger_count) AS registros_pasajeros\n   FROM nyc_taxi.viajes_limpios\n  WHERE tpep_pickup_datetime >= '2024-01-01 00:00:00'::timestamp without time zone AND tpep_pickup_datetime < '2025-01-01 00:00:00'::timestamp without time zone\n  GROUP BY (date_trunc('month'::text, tpep_pickup_datetime)::date), (EXTRACT(month FROM tpep_pickup_datetime)::integer), (to_char(tpep_pickup_datetime, 'YYYY-MM'::text)), (\n        CASE EXTRACT(month FROM tpep_pickup_datetime)::integer\n            WHEN 1 THEN 'Enero'::text\n            WHEN 2 THEN 'Febrero'::text\n            WHEN 3 THEN 'Marzo'::text\n            WHEN 4 THEN 'Abril'::text\n            WHEN 5 THEN 'Mayo'::text\n            WHEN 6 THEN 'Junio'::text\n            WHEN 7 THEN 'Julio'::text\n            WHEN 8 THEN 'Agosto'::text\n            WHEN 9 THEN 'Septiembre'::text\n            WHEN 10 THEN 'Octubre'::text\n            WHEN 11 THEN 'Noviembre'::text\n            WHEN 12 THEN 'Diciembre'::text\n            ELSE NULL::text\n        END), (COALESCE(borough_origen, 'Desconocido'::text)), (COALESCE(vendor_id, '-1'::integer)), (\n        CASE COALESCE(vendor_id, '-1'::integer)\n            WHEN 1 THEN 'Creative Mobile Technologies'::text\n            WHEN 2 THEN 'Curb Mobility'::text\n            WHEN 6 THEN 'Myle Technologies'::text\n            WHEN 7 THEN 'Helix'::text\n            ELSE 'Proveedor desconocido'::text\n        END), (COALESCE(payment_type, '-1'::integer::bigint)), (\n        CASE COALESCE(payment_type, '-1'::integer::bigint)\n            WHEN 0 THEN 'Flex Fare'::text\n            WHEN 1 THEN 'Tarjeta'::text\n            WHEN 2 THEN 'Efectivo'::text\n            WHEN 3 THEN 'Sin cargo'::text\n            WHEN 4 THEN 'Disputa'::text\n            WHEN 5 THEN 'Desconocido'::text\n            WHEN 6 THEN 'Viaje anulado'::text\n            ELSE 'Pago desconocido'::text\n        END);"
+            },
+            "destino": {
+                "base_datos": "nyc_taxi",
+                "coleccion": "mv_dashboard_ejecutivo_2024",
+                "documentos": 908,
+                "indices": [
+                    {
+                        "indice": "idx_mv_dashboard_ejecutivo_2024_borough",
+                        "indice_mongodb": "idx_mv_dashboard_ejecutivo_2024_borough",
+                        "columnas": [
+                            "borough"
+                        ],
+                        "unique": false,
+                        "estado": "creado"
+                    },
+                    {
+                        "indice": "idx_mv_dashboard_ejecutivo_2024_mes",
+                        "indice_mongodb": "idx_mv_dashboard_ejecutivo_2024_mes",
+                        "columnas": [
+                            "mes"
+                        ],
+                        "unique": false,
+                        "estado": "creado"
+                    },
+                    {
+                        "indice": "idx_mv_dashboard_ejecutivo_2024_pago",
+                        "indice_mongodb": "idx_mv_dashboard_ejecutivo_2024_pago",
+                        "columnas": [
+                            "tipo_pago_id"
+                        ],
+                        "unique": false,
+                        "estado": "creado"
+                    },
+                    {
+                        "indice": "idx_mv_dashboard_ejecutivo_2024_proveedor",
+                        "indice_mongodb": "idx_mv_dashboard_ejecutivo_2024_proveedor",
+                        "columnas": [
+                            "proveedor_id"
+                        ],
+                        "unique": false,
+                        "estado": "creado"
+                    },
+                    {
+                        "indice": "idx_mv_dashboard_ejecutivo_2024_unico",
+                        "indice_mongodb": "idx_mv_dashboard_ejecutivo_2024_unico",
+                        "columnas": [
+                            "mes",
+                            "borough",
+                            "proveedor_id",
+                            "tipo_pago_id"
+                        ],
+                        "unique": true,
+                        "estado": "creado"
+                    }
+                ]
+            },
+            "migracion": {
+                "estado": "OK",
+                "verificado": true,
+                "duracion_segundos": 0.375,
+                "fecha": "2026-11-17T16:28:00.370570",
+                "materializacion_vista": true
+            }
+        },
+        {
+            "origen": {
+                "base_datos": "curso_ia",
+                "esquema": "retail",
+                "objeto": "online_retail_ii",
+                "tipo": "tabla",
+                "comentario": null,
+                "filas": 1067371,
+                "columnas": [
+                    {
+                        "ordinal_position": 1,
+                        "column_name": "invoice_no",
+                        "data_type": "text",
+                        "udt_name": "text",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 2,
+                        "column_name": "stock_code",
+                        "data_type": "text",
+                        "udt_name": "text",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 3,
+                        "column_name": "description",
+                        "data_type": "text",
+                        "udt_name": "text",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 4,
+                        "column_name": "quantity",
+                        "data_type": "bigint",
+                        "udt_name": "int8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 64,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 5,
+                        "column_name": "invoice_date",
+                        "data_type": "timestamp without time zone",
+                        "udt_name": "timestamp",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 6,
+                        "column_name": "unit_price",
+                        "data_type": "double precision",
+                        "udt_name": "float8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 53,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 7,
+                        "column_name": "customer_id",
+                        "data_type": "text",
+                        "udt_name": "text",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 8,
+                        "column_name": "country",
+                        "data_type": "text",
+                        "udt_name": "text",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 9,
+                        "column_name": "hoja_origen",
+                        "data_type": "text",
+                        "udt_name": "text",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 10,
+                        "column_name": "is_cancelled",
+                        "data_type": "boolean",
+                        "udt_name": "bool",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 11,
+                        "column_name": "total_amount",
+                        "data_type": "double precision",
+                        "udt_name": "float8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 53,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 12,
+                        "column_name": "invoice_year",
+                        "data_type": "bigint",
+                        "udt_name": "int8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 64,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 13,
+                        "column_name": "invoice_month",
+                        "data_type": "bigint",
+                        "udt_name": "int8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 64,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 14,
+                        "column_name": "invoice_day",
+                        "data_type": "bigint",
+                        "udt_name": "int8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 64,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 15,
+                        "column_name": "invoice_hour",
+                        "data_type": "bigint",
+                        "udt_name": "int8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 64,
+                        "numeric_scale": 0
+                    }
+                ],
+                "clave_primaria": [],
+                "restricciones": [],
+                "indices": [
+                    {
+                        "nombre_indice": "idx_retail_customer_id",
+                        "es_unico": false,
+                        "es_primario": false,
+                        "definicion": "CREATE INDEX idx_retail_customer_id ON retail.online_retail_ii USING btree (customer_id)",
+                        "predicado": null,
+                        "columnas": [
+                            "customer_id"
+                        ],
+                        "opciones_orden": [
+                            0
+                        ],
+                        "tiene_expresion": false
+                    },
+                    {
+                        "nombre_indice": "idx_retail_invoice_date",
+                        "es_unico": false,
+                        "es_primario": false,
+                        "definicion": "CREATE INDEX idx_retail_invoice_date ON retail.online_retail_ii USING btree (invoice_date)",
+                        "predicado": null,
+                        "columnas": [
+                            "invoice_date"
+                        ],
+                        "opciones_orden": [
+                            0
+                        ],
+                        "tiene_expresion": false
+                    },
+                    {
+                        "nombre_indice": "idx_retail_invoice_no",
+                        "es_unico": false,
+                        "es_primario": false,
+                        "definicion": "CREATE INDEX idx_retail_invoice_no ON retail.online_retail_ii USING btree (invoice_no)",
+                        "predicado": null,
+                        "columnas": [
+                            "invoice_no"
+                        ],
+                        "opciones_orden": [
+                            0
+                        ],
+                        "tiene_expresion": false
+                    }
+                ],
+                "definicion_vista": null
+            },
+            "destino": {
+                "base_datos": "retail",
+                "coleccion": "online_retail_ii",
+                "documentos": 1067371,
+                "indices": [
+                    {
+                        "indice": "idx_retail_customer_id",
+                        "indice_mongodb": "idx_retail_customer_id",
+                        "columnas": [
+                            "customer_id"
+                        ],
+                        "unique": false,
+                        "estado": "creado"
+                    },
+                    {
+                        "indice": "idx_retail_invoice_date",
+                        "indice_mongodb": "idx_retail_invoice_date",
+                        "columnas": [
+                            "invoice_date"
+                        ],
+                        "unique": false,
+                        "estado": "creado"
+                    },
+                    {
+                        "indice": "idx_retail_invoice_no",
+                        "indice_mongodb": "idx_retail_invoice_no",
+                        "columnas": [
+                            "invoice_no"
+                        ],
+                        "unique": false,
+                        "estado": "creado"
+                    }
+                ]
+            },
+            "migracion": {
+                "estado": "OK",
+                "verificado": true,
+                "duracion_segundos": 48.389,
+                "fecha": "2026-11-17T16:28:48.760744",
+                "materializacion_vista": false
+            }
+        },
+        {
+            "origen": {
+                "base_datos": "curso_ia",
+                "esquema": "retail",
+                "objeto": "vw_cancelaciones",
+                "tipo": "vista",
+                "comentario": null,
+                "filas": 22951,
+                "columnas": [
+                    {
+                        "ordinal_position": 1,
+                        "column_name": "invoice_no",
+                        "data_type": "text",
+                        "udt_name": "text",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 2,
+                        "column_name": "invoice_date",
+                        "data_type": "timestamp without time zone",
+                        "udt_name": "timestamp",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 3,
+                        "column_name": "anio",
+                        "data_type": "bigint",
+                        "udt_name": "int8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 64,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 4,
+                        "column_name": "mes",
+                        "data_type": "bigint",
+                        "udt_name": "int8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 64,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 5,
+                        "column_name": "pais",
+                        "data_type": "text",
+                        "udt_name": "text",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 6,
+                        "column_name": "codigo_producto",
+                        "data_type": "text",
+                        "udt_name": "text",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 7,
+                        "column_name": "producto",
+                        "data_type": "text",
+                        "udt_name": "text",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 8,
+                        "column_name": "customer_id",
+                        "data_type": "text",
+                        "udt_name": "text",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 9,
+                        "column_name": "quantity",
+                        "data_type": "bigint",
+                        "udt_name": "int8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 64,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 10,
+                        "column_name": "unit_price",
+                        "data_type": "double precision",
+                        "udt_name": "float8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 53,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 11,
+                        "column_name": "total_amount",
+                        "data_type": "double precision",
+                        "udt_name": "float8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 53,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 12,
+                        "column_name": "cancelada",
+                        "data_type": "boolean",
+                        "udt_name": "bool",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 13,
+                        "column_name": "unidades_afectadas",
+                        "data_type": "bigint",
+                        "udt_name": "int8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 64,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 14,
+                        "column_name": "importe_afectado",
+                        "data_type": "double precision",
+                        "udt_name": "float8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 53,
+                        "numeric_scale": null
+                    }
+                ],
+                "clave_primaria": [],
+                "restricciones": [],
+                "indices": [],
+                "definicion_vista": " SELECT invoice_no,\n    invoice_date,\n    invoice_year AS anio,\n    invoice_month AS mes,\n    country AS pais,\n    stock_code AS codigo_producto,\n    description AS producto,\n    customer_id,\n    quantity,\n    unit_price,\n    total_amount,\n    is_cancelled AS cancelada,\n    abs(quantity) AS unidades_afectadas,\n    abs(total_amount) AS importe_afectado\n   FROM retail.online_retail_ii\n  WHERE is_cancelled IS TRUE OR quantity < 0;"
+            },
+            "destino": {
+                "base_datos": "retail",
+                "coleccion": "vw_cancelaciones",
+                "documentos": 22951,
+                "indices": []
+            },
+            "migracion": {
+                "estado": "OK",
+                "verificado": true,
+                "duracion_segundos": 1.126,
+                "fecha": "2026-11-17T16:28:49.888451",
+                "materializacion_vista": true
+            }
+        },
+        {
+            "origen": {
+                "base_datos": "curso_ia",
+                "esquema": "retail",
+                "objeto": "vw_clientes_recurrentes",
+                "tipo": "vista",
+                "comentario": null,
+                "filas": 4255,
+                "columnas": [
+                    {
+                        "ordinal_position": 1,
+                        "column_name": "customer_id",
+                        "data_type": "text",
+                        "udt_name": "text",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 2,
+                        "column_name": "numero_facturas",
+                        "data_type": "bigint",
+                        "udt_name": "int8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 64,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 3,
+                        "column_name": "anios_activo",
+                        "data_type": "bigint",
+                        "udt_name": "int8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 64,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 4,
+                        "column_name": "primera_compra",
+                        "data_type": "timestamp without time zone",
+                        "udt_name": "timestamp",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 5,
+                        "column_name": "ultima_compra",
+                        "data_type": "timestamp without time zone",
+                        "udt_name": "timestamp",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 6,
+                        "column_name": "unidades_compradas",
+                        "data_type": "numeric",
+                        "udt_name": "numeric",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 7,
+                        "column_name": "ventas_net_as",
+                        "data_type": "double precision",
+                        "udt_name": "float8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 53,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 8,
+                        "column_name": "ticket_medio",
+                        "data_type": "double precision",
+                        "udt_name": "float8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 53,
+                        "numeric_scale": null
+                    }
+                ],
+                "clave_primaria": [],
+                "restricciones": [],
+                "indices": [],
+                "definicion_vista": " SELECT customer_id,\n    count(DISTINCT invoice_no) AS numero_facturas,\n    count(DISTINCT invoice_year) AS anios_activo,\n    min(invoice_date) AS primera_compra,\n    max(invoice_date) AS ultima_compra,\n    sum(quantity) AS unidades_compradas,\n    sum(total_amount) AS ventas_net_as,\n        CASE\n            WHEN count(DISTINCT invoice_no) = 0 THEN 0::double precision\n            ELSE sum(total_amount) / count(DISTINCT invoice_no)::double precision\n        END AS ticket_medio\n   FROM retail.online_retail_ii\n  WHERE customer_id IS NOT NULL AND is_cancelled IS FALSE AND quantity > 0 AND unit_price >= 0::double precision\n  GROUP BY customer_id\n HAVING count(DISTINCT invoice_no) > 1;"
+            },
+            "destino": {
+                "base_datos": "retail",
+                "coleccion": "vw_clientes_recurrentes",
+                "documentos": 4255,
+                "indices": []
+            },
+            "migracion": {
+                "estado": "OK",
+                "verificado": true,
+                "duracion_segundos": 3.48,
+                "fecha": "2026-11-17T16:28:53.370244",
+                "materializacion_vista": true
+            }
+        },
+        {
+            "origen": {
+                "base_datos": "curso_ia",
+                "esquema": "retail",
+                "objeto": "vw_top_productos",
+                "tipo": "vista",
+                "comentario": null,
+                "filas": 6861,
+                "columnas": [
+                    {
+                        "ordinal_position": 1,
+                        "column_name": "codigo_producto",
+                        "data_type": "text",
+                        "udt_name": "text",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 2,
+                        "column_name": "producto",
+                        "data_type": "text",
+                        "udt_name": "text",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 3,
+                        "column_name": "numero_facturas",
+                        "data_type": "bigint",
+                        "udt_name": "int8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 64,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 4,
+                        "column_name": "unidades_vendidas",
+                        "data_type": "numeric",
+                        "udt_name": "numeric",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 5,
+                        "column_name": "ventas_net_as",
+                        "data_type": "double precision",
+                        "udt_name": "float8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 53,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 6,
+                        "column_name": "precio_medio",
+                        "data_type": "double precision",
+                        "udt_name": "float8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 53,
+                        "numeric_scale": null
+                    }
+                ],
+                "clave_primaria": [],
+                "restricciones": [],
+                "indices": [],
+                "definicion_vista": " SELECT stock_code AS codigo_producto,\n    description AS producto,\n    count(DISTINCT invoice_no) AS numero_facturas,\n    sum(quantity) AS unidades_vendidas,\n    sum(total_amount) AS ventas_net_as,\n    avg(unit_price) AS precio_medio\n   FROM retail.online_retail_ii\n  WHERE is_cancelled IS FALSE AND quantity > 0 AND unit_price >= 0::double precision AND stock_code IS NOT NULL\n  GROUP BY stock_code, description;"
+            },
+            "destino": {
+                "base_datos": "retail",
+                "coleccion": "vw_top_productos",
+                "documentos": 6861,
+                "indices": []
+            },
+            "migracion": {
+                "estado": "OK",
+                "verificado": true,
+                "duracion_segundos": 3.008,
+                "fecha": "2026-11-17T16:28:56.380077",
+                "materializacion_vista": true
+            }
+        },
+        {
+            "origen": {
+                "base_datos": "curso_ia",
+                "esquema": "retail",
+                "objeto": "vw_ventas_mensuales",
+                "tipo": "vista",
+                "comentario": null,
+                "filas": 25,
+                "columnas": [
+                    {
+                        "ordinal_position": 1,
+                        "column_name": "fecha_mes",
+                        "data_type": "date",
+                        "udt_name": "date",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 2,
+                        "column_name": "anio",
+                        "data_type": "bigint",
+                        "udt_name": "int8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 64,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 3,
+                        "column_name": "mes",
+                        "data_type": "bigint",
+                        "udt_name": "int8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 64,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 4,
+                        "column_name": "numero_facturas",
+                        "data_type": "bigint",
+                        "udt_name": "int8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 64,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 5,
+                        "column_name": "clientes_unicos",
+                        "data_type": "bigint",
+                        "udt_name": "int8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 64,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 6,
+                        "column_name": "unidades_vendidas",
+                        "data_type": "numeric",
+                        "udt_name": "numeric",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 7,
+                        "column_name": "ventas_net_as",
+                        "data_type": "double precision",
+                        "udt_name": "float8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 53,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 8,
+                        "column_name": "importe_medio_linea",
+                        "data_type": "double precision",
+                        "udt_name": "float8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 53,
+                        "numeric_scale": null
+                    }
+                ],
+                "clave_primaria": [],
+                "restricciones": [],
+                "indices": [],
+                "definicion_vista": " SELECT date_trunc('month'::text, invoice_date)::date AS fecha_mes,\n    invoice_year AS anio,\n    invoice_month AS mes,\n    count(DISTINCT invoice_no) AS numero_facturas,\n    count(DISTINCT customer_id) FILTER (WHERE customer_id IS NOT NULL) AS clientes_unicos,\n    sum(quantity) AS unidades_vendidas,\n    sum(total_amount) AS ventas_net_as,\n    avg(total_amount) AS importe_medio_linea\n   FROM retail.online_retail_ii\n  WHERE is_cancelled IS FALSE AND quantity > 0 AND unit_price >= 0::double precision AND invoice_date IS NOT NULL\n  GROUP BY (date_trunc('month'::text, invoice_date)::date), invoice_year, invoice_month;"
+            },
+            "destino": {
+                "base_datos": "retail",
+                "coleccion": "vw_ventas_mensuales",
+                "documentos": 25,
+                "indices": []
+            },
+            "migracion": {
+                "estado": "OK",
+                "verificado": true,
+                "duracion_segundos": 2.247,
+                "fecha": "2026-11-17T16:28:58.627651",
+                "materializacion_vista": true
+            }
+        },
+        {
+            "origen": {
+                "base_datos": "curso_ia",
+                "esquema": "retail",
+                "objeto": "vw_ventas_pais",
+                "tipo": "vista",
+                "comentario": null,
+                "filas": 43,
+                "columnas": [
+                    {
+                        "ordinal_position": 1,
+                        "column_name": "pais",
+                        "data_type": "text",
+                        "udt_name": "text",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 2,
+                        "column_name": "numero_facturas",
+                        "data_type": "bigint",
+                        "udt_name": "int8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 64,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 3,
+                        "column_name": "clientes_unicos",
+                        "data_type": "bigint",
+                        "udt_name": "int8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 64,
+                        "numeric_scale": 0
+                    },
+                    {
+                        "ordinal_position": 4,
+                        "column_name": "unidades_vendidas",
+                        "data_type": "numeric",
+                        "udt_name": "numeric",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": null,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 5,
+                        "column_name": "ventas_net_as",
+                        "data_type": "double precision",
+                        "udt_name": "float8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 53,
+                        "numeric_scale": null
+                    },
+                    {
+                        "ordinal_position": 6,
+                        "column_name": "ticket_medio",
+                        "data_type": "double precision",
+                        "udt_name": "float8",
+                        "is_nullable": "YES",
+                        "column_default": null,
+                        "character_maximum_length": null,
+                        "numeric_precision": 53,
+                        "numeric_scale": null
+                    }
+                ],
+                "clave_primaria": [],
+                "restricciones": [],
+                "indices": [],
+                "definicion_vista": " SELECT country AS pais,\n    count(DISTINCT invoice_no) AS numero_facturas,\n    count(DISTINCT customer_id) FILTER (WHERE customer_id IS NOT NULL) AS clientes_unicos,\n    sum(quantity) AS unidades_vendidas,\n    sum(total_amount) AS ventas_net_as,\n        CASE\n            WHEN count(DISTINCT invoice_no) = 0 THEN 0::double precision\n            ELSE sum(total_amount) / count(DISTINCT invoice_no)::double precision\n        END AS ticket_medio\n   FROM retail.online_retail_ii\n  WHERE is_cancelled IS FALSE AND quantity > 0 AND unit_price >= 0::double precision AND country IS NOT NULL\n  GROUP BY country;"
+            },
+            "destino": {
+                "base_datos": "retail",
+                "coleccion": "vw_ventas_pais",
+                "documentos": 43,
+                "indices": []
+            },
+            "migracion": {
+                "estado": "OK",
+                "verificado": true,
+                "duracion_segundos": 2.304,
+                "fecha": "2026-11-17T16:29:00.931748",
+                "materializacion_vista": true
+            }
+        }
+    ]
+}

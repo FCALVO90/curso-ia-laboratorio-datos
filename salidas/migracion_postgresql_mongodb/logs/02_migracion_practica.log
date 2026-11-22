@@ -1,0 +1,128 @@
+========================================================================
+MIGRACION COMPLETA POSTGRESQL -> MONGODB
+========================================================================
+Inicio: 2026-11-18T22:28:21
+PostgreSQL: curso_ia
+MongoDB: curso_ia
+Conexion PostgreSQL: OK
+Conexion MongoDB: OK
+
+======================================================================
+wine
+======================================================================
+Filas PostgreSQL: 6497
+Insertados: 5000/6497
+Insertados: 6497/6497
+Documentos MongoDB: 6497
+Validacion conteo: True
+
+======================================================================
+penguins
+======================================================================
+Filas PostgreSQL: 344
+Insertados: 344/344
+Documentos MongoDB: 344
+Validacion conteo: True
+
+======================================================================
+movielens_movies
+======================================================================
+Filas PostgreSQL: 9742
+Insertados: 5000/9742
+Insertados: 9742/9742
+Documentos MongoDB: 9742
+Validacion conteo: True
+
+======================================================================
+movielens_ratings
+======================================================================
+Filas PostgreSQL: 100836
+Insertados: 5000/100836
+Insertados: 10000/100836
+Insertados: 15000/100836
+Insertados: 20000/100836
+Insertados: 25000/100836
+Insertados: 30000/100836
+Insertados: 35000/100836
+Insertados: 40000/100836
+Insertados: 45000/100836
+Insertados: 50000/100836
+Insertados: 55000/100836
+Insertados: 60000/100836
+Insertados: 65000/100836
+Insertados: 70000/100836
+Insertados: 75000/100836
+Insertados: 80000/100836
+Insertados: 85000/100836
+Insertados: 90000/100836
+Insertados: 95000/100836
+Insertados: 100000/100836
+Insertados: 100836/100836
+Documentos MongoDB: 100836
+Validacion conteo: True
+
+======================================================================
+movielens_tags
+======================================================================
+Filas PostgreSQL: 3683
+Insertados: 3683/3683
+Documentos MongoDB: 3683
+Validacion conteo: True
+
+======================================================================
+movielens_links
+======================================================================
+Filas PostgreSQL: 9742
+Insertados: 5000/9742
+Insertados: 9742/9742
+Documentos MongoDB: 9742
+Validacion conteo: True
+
+======================================================================
+movielens_genres
+======================================================================
+Filas PostgreSQL: 20
+Insertados: 20/20
+Documentos MongoDB: 20
+Validacion conteo: True
+
+======================================================================
+movielens_movie_genres
+======================================================================
+Filas PostgreSQL: 22084
+Insertados: 5000/22084
+Insertados: 10000/22084
+Insertados: 15000/22084
+Insertados: 20000/22084
+Insertados: 22084/22084
+Documentos MongoDB: 22084
+Validacion conteo: True
+
+======================================================================
+CREACION DE INDICES
+======================================================================
+Indices MongoDB creados.
+
+========================================================================
+VALIDACION FUNCIONAL
+========================================================================
+wine_total | esperado: 6497 | obtenido: 6497 | valido: True
+wine_red | esperado: 1599 | obtenido: 1599 | valido: True
+wine_white | esperado: 4898 | obtenido: 4898 | valido: True
+penguins_total | esperado: 344 | obtenido: 344 | valido: True
+penguins_sex_null | esperado: 11 | obtenido: 11 | valido: True
+penguins_sin_biometria | esperado: 2 | obtenido: 2 | valido: True
+penguins_incompletos | esperado: 11 | obtenido: 11 | valido: True
+penguins_bill_length_null | esperado: 2 | obtenido: 2 | valido: True
+movielens_movies | esperado: 9742 | obtenido: 9742 | valido: True
+movielens_ratings | esperado: 100836 | obtenido: 100836 | valido: True
+movielens_tags | esperado: 3683 | obtenido: 3683 | valido: True
+movielens_links | esperado: 9742 | obtenido: 9742 | valido: True
+movielens_genres | esperado: 20 | obtenido: 20 | valido: True
+movielens_movie_genres | esperado: 22084 | obtenido: 22084 | valido: True
+movielens_tmdb_null | esperado: 8 | obtenido: 8 | valido: True
+
+RESULTADO FINAL: True
+
+Migracion completa y validada.
+Fin: 2026-11-18T22:28:23

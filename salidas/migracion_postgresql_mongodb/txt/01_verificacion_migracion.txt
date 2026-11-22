@@ -1,0 +1,17 @@
+MIGRACION POSTGRESQL -> MONGODB
+====================================================================================================
+aire_madrid.mediciones_diarias -> aire_madrid.mediciones_diarias | PostgreSQL=42273 | MongoDB=42273 | OK
+aire_madrid.vw_atipicos -> aire_madrid.vw_atipicos | PostgreSQL=11 | MongoDB=11 | OK
+aire_madrid.vw_calidad_datos -> aire_madrid.vw_calidad_datos | PostgreSQL=1 | MongoDB=1 | OK
+aire_madrid.vw_evolucion_mensual -> aire_madrid.vw_evolucion_mensual | PostgreSQL=121 | MongoDB=121 | OK
+aire_madrid.vw_ranking_estaciones -> aire_madrid.vw_ranking_estaciones | PostgreSQL=131 | MongoDB=131 | OK
+aire_madrid.vw_resumen_magnitudes -> aire_madrid.vw_resumen_magnitudes | PostgreSQL=11 | MongoDB=11 | OK
+nyc_taxi.viajes_limpios -> nyc_taxi.viajes_limpios | PostgreSQL=39692181 | MongoDB=39692181 | OK
+nyc_taxi.zonas_taxi -> nyc_taxi.zonas_taxi | PostgreSQL=265 | MongoDB=265 | OK
+nyc_taxi.mv_dashboard_ejecutivo_2024 -> nyc_taxi.mv_dashboard_ejecutivo_2024 | PostgreSQL=908 | MongoDB=908 | OK
+retail.online_retail_ii -> retail.online_retail_ii | PostgreSQL=1067371 | MongoDB=1067371 | OK
+retail.vw_cancelaciones -> retail.vw_cancelaciones | PostgreSQL=22951 | MongoDB=22951 | OK
+retail.vw_clientes_recurrentes -> retail.vw_clientes_recurrentes | PostgreSQL=4255 | MongoDB=4255 | OK
+retail.vw_top_productos -> retail.vw_top_productos | PostgreSQL=6861 | MongoDB=6861 | OK
+retail.vw_ventas_mensuales -> retail.vw_ventas_mensuales | PostgreSQL=25 | MongoDB=25 | OK
+retail.vw_ventas_pais -> retail.vw_ventas_pais | PostgreSQL=43 | MongoDB=43 | OK

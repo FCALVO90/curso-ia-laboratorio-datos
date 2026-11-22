@@ -1,0 +1,24 @@
+{
+  "dataset": "MovieLens ml-latest-small",
+  "lenguaje": "R",
+  "fuente": "PostgreSQL curso_ia",
+  "fecha_ejecucion": "2026-11-18T23:02:57",
+  "peliculas": 9742,
+  "ratings": 100836,
+  "tags": 3683,
+  "links": 9742,
+  "generos": 20,
+  "relaciones_genero": 22084,
+  "usuarios": 610,
+  "peliculas_valoradas": 9724,
+  "rating_medio": 3.5016,
+  "peliculas_sin_ratings": 18,
+  "validacion_completa": true,
+  "mejor_ranking_ponderado": {
+    "movie_id": 318,
+    "title": "Shawshank Redemption, The (1994)",
+    "votos": 317,
+    "rating_medio": 4.429,
+    "rating_ponderado": 4.374
+  }
+}
