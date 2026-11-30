@@ -1,0 +1,29 @@
+{
+  "practica": "H4 Wine Quality",
+  "fuente": "postgresql",
+  "base_datos": "curso_ia",
+  "tabla_o_coleccion": "wine.mediciones",
+  "semilla": 42,
+  "total_registros": 6497,
+  "total_grupos": 5320,
+  "nulos_totales": 0,
+  "duplicados_exactos_sin_id": 1177,
+  "particiones": {
+    "train": {
+      "registros": 3897,
+      "grupos": 3191,
+      "calidad_media": 5.805
+    },
+    "validation": {
+      "registros": 1300,
+      "grupos": 1065,
+      "calidad_media": 5.8262
+    },
+    "test": {
+      "registros": 1300,
+      "grupos": 1064,
+      "calidad_media": 5.8508
+    }
+  },
+  "validacion_antifuga": "OK: sin IDs ni grupos compartidos"
+}

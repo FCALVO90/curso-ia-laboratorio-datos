@@ -1,7 +1,7 @@
 ========================================================================
 INSPECCION MOVIELENS
 ========================================================================
-Inicio: 2026-11-18T22:03:05
+Inicio: 2026-11-23T16:43:41
 
 movies: 9742 filas, 3 columnas, 0 nulos, 0 duplicados
 ratings: 100836 filas, 4 columnas, 0 nulos, 0 duplicados
@@ -38,5 +38,5 @@ tmdbId_duplicados_no_nulos      1
 
 INSPECCION COMPLETADA.
 Ningun fichero RAW ha sido modificado.
-Fin: 2026-11-18T22:03:06
+Fin: 2026-11-23T16:43:41
 ========================================================================

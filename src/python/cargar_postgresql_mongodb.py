@@ -1,803 +1,883 @@
+# -*- coding: utf-8 -*-
+"""
+============================================================
+CLONACION GENERAL POSTGRESQL -> MONGODB
+============================================================
+
+ORIGEN:
+    PostgreSQL
+    Base de datos: curso_ia
+
+DESTINO:
+    MongoDB
+    Una base de datos por cada esquema PostgreSQL.
+
+EQUIVALENCIAS:
+    PostgreSQL schema       -> MongoDB database
+    PostgreSQL table        -> MongoDB collection
+    PostgreSQL view         -> MongoDB collection
+    PostgreSQL materialized view -> MongoDB collection
+
+FUNCIONALIDADES:
+    - Descubrimiento automático de esquemas.
+    - Descubrimiento automático de tablas y vistas.
+    - Migración por lotes.
+    - Conversión de tipos PostgreSQL a BSON.
+    - Conservación de claves primarias.
+    - Índices únicos para claves primarias.
+    - Validación de registros.
+    - Informe JSON.
+    - Reejecución controlada.
+
+No modifica PostgreSQL.
+No elimina bases de datos MongoDB completas.
+"""
+
 from pathlib import Path
-from datetime import datetime, date
+from datetime import datetime, timezone, date, time, timedelta
 from decimal import Decimal
-import csv
-import json
-import os
-import sys
-
-import psycopg2
-from psycopg2.extras import RealDictCursor
+from uuid import UUID
+from bson.decimal128 import Decimal128
 from pymongo import MongoClient, ASCENDING
+from pymongo.errors import CollectionInvalid
+from sqlalchemy import create_engine, text
+from sqlalchemy.engine import URL
+import pandas as pd
+import numpy as np
+import psycopg2
+from psycopg2 import sql
+from psycopg2.extras import RealDictCursor
+from dotenv import load_dotenv
+import os
+import json
+import getpass
+import uuid
 
 
 # ============================================================
-# CONFIGURACION
+# 01. CONFIGURACIÓN
 # ============================================================
 
-RAIZ = Path(__file__).resolve().parents[2]
+def find_project_root():
 
-SALIDA = RAIZ / "salidas" / "migracion_postgresql_mongodb"
-CSV_DIR = SALIDA / "csv"
-JSON_DIR = SALIDA / "json"
-TXT_DIR = SALIDA / "txt"
-LOG_DIR = SALIDA / "logs"
+    here = Path(__file__).resolve()
 
-for directorio in (CSV_DIR, JSON_DIR, TXT_DIR, LOG_DIR):
-    directorio.mkdir(parents=True, exist_ok=True)
+    for parent in [here.parent, *here.parents]:
 
-LOG_FILE = LOG_DIR / "02_migracion_practica.log"
+        if (parent / "datos").exists() or (parent / "src").exists():
+            return parent
 
-PG_CONFIG = {
-    "dbname": os.getenv("PGDATABASE", "curso_ia"),
-    "host": os.getenv("PGHOST", "/var/run/postgresql"),
-    "port": os.getenv("PGPORT", "5432"),
-}
+    return Path.cwd().resolve()
 
-if os.getenv("PGUSER"):
-    PG_CONFIG["user"] = os.getenv("PGUSER")
+
+ROOT = find_project_root()
+
+# Cargar credenciales del proyecto
+load_dotenv(ROOT / ".env.credentials")
+
+
+OUT = ROOT / "salidas" / "migracion_postgresql_mongodb"
+
+OUT.mkdir(parents=True, exist_ok=True)
+
+
+# PostgreSQL
+
+PGHOST = os.getenv("PGHOST", "localhost")
+PGPORT = int(os.getenv("PGPORT", "5432"))
+PGDATABASE = os.getenv("PGDATABASE", "curso_ia")
+PGUSER = os.getenv("PGUSER", "curso_ia")
+PGPASSWORD = os.getenv("PGPASSWORD", "CursoIA_2026")
+
+
+# MongoDB
 
 MONGO_URI = os.getenv(
     "MONGO_URI",
-    "mongodb://localhost:27017/"
+    "mongodb://localhost:27017"
 )
 
-MONGO_DB = os.getenv(
-    "MONGO_DB",
-    "curso_ia"
-)
 
-BATCH_SIZE = 5000
+# Migración
+
+BATCH_SIZE = int(os.getenv("MIGRATION_BATCH_SIZE", "2000"))
+
+# 1: sustituir colecciones existentes.
+# 0: detener la migración si una colección ya existe.
+MONGO_REPLACE = os.getenv(
+    "MONGO_REPLACE",
+    "1"
+).lower() in ("1", "true", "yes")
+
+
+# Excluir esquemas internos PostgreSQL
+
+EXCLUDED_SCHEMAS = {
+    "information_schema",
+    "pg_catalog"
+}
+
+
+# Tipos de objetos PostgreSQL:
+#
+# r = tabla
+# p = tabla particionada
+# v = vista
+# m = vista materializada
 
 
 # ============================================================
-# ORIGEN POSTGRESQL -> DESTINO MONGODB
+# 02. CONEXIÓN POSTGRESQL
 # ============================================================
 
-TABLAS = {
-    "wine": """
-        SELECT
-            wine_id,
-            tipo_vino,
-            fixed_acidity,
-            volatile_acidity,
-            citric_acid,
-            residual_sugar,
-            chlorides,
-            free_sulfur_dioxide,
-            total_sulfur_dioxide,
-            density,
-            ph,
-            sulphates,
-            alcohol,
-            quality
-        FROM wine.mediciones
-        ORDER BY wine_id
-    """,
+def pg_connect():
 
-    "penguins": """
-        SELECT
-            penguin_id,
-            species,
-            island,
-            bill_length_mm,
-            bill_depth_mm,
-            flipper_length_mm,
-            body_mass_g,
-            sex,
-            year,
-            n_biometricas_disponibles,
-            biometria_completa,
-            sex_informado,
-            registro_completo
-        FROM penguins.observaciones
-        ORDER BY penguin_id
-    """,
+    password = PGPASSWORD or None
 
-    "movielens_movies": """
-        SELECT
-            movie_id,
-            title,
-            genres_original
-        FROM movielens.movies
-        ORDER BY movie_id
-    """,
+    if password is None:
 
-    "movielens_ratings": """
-        SELECT
-            user_id,
-            movie_id,
-            rating,
-            rating_timestamp
-        FROM movielens.ratings
-        ORDER BY user_id, movie_id
-    """,
+        password = getpass.getpass(
+            "Contraseña PostgreSQL "
+            "(vacío para utilizar ~/.pgpass): "
+        ) or None
 
-    "movielens_tags": """
-        SELECT
-            tag_id,
-            user_id,
-            movie_id,
-            tag,
-            tag_timestamp
-        FROM movielens.tags
-        ORDER BY tag_id
-    """,
+    return psycopg2.connect(
+        host=PGHOST,
+        port=PGPORT,
+        dbname=PGDATABASE,
+        user=PGUSER,
+        password=password
+    )
 
-    "movielens_links": """
-        SELECT
-            movie_id,
-            imdb_id,
-            tmdb_id
-        FROM movielens.links
-        ORDER BY movie_id
-    """,
 
-    "movielens_genres": """
-        SELECT
-            genre_id,
-            genre
-        FROM movielens.genres
-        ORDER BY genre_id
-    """,
+# ============================================================
+# 03. CONEXIÓN MONGODB
+# ============================================================
 
-    "movielens_movie_genres": """
+def mongo_connect():
+
+    client = MongoClient(
+        MONGO_URI,
+        serverSelectionTimeoutMS=7000
+    )
+
+    client.admin.command("ping")
+
+    return client
+
+
+# ============================================================
+# 04. DESCUBRIMIENTO DE ESQUEMAS Y OBJETOS
+# ============================================================
+
+def discover_objects(conn):
+
+    query = """
         SELECT
-            movie_id,
-            genre_id
-        FROM movielens.movie_genres
-        ORDER BY movie_id, genre_id
+            n.nspname AS esquema,
+            c.relname AS objeto,
+            c.relkind AS tipo,
+            c.oid AS oid
+
+        FROM pg_class c
+
+        JOIN pg_namespace n
+            ON n.oid = c.relnamespace
+
+        WHERE
+            c.relkind IN ('r', 'p', 'v', 'm')
+
+            AND n.nspname NOT IN (
+                'information_schema',
+                'pg_catalog'
+            )
+
+            AND n.nspname NOT LIKE 'pg_toast%%'
+
+            AND NOT EXISTS (
+                SELECT 1
+                FROM pg_inherits i
+                WHERE i.inhrelid = c.oid
+            )
+
+        ORDER BY
+            n.nspname,
+            c.relkind,
+            c.relname
     """
-}
+
+    with conn.cursor() as cur:
+
+        cur.execute(query)
+
+        rows = cur.fetchall()
 
 
-ESPERADOS = {
-    "wine": 6497,
-    "penguins": 344,
-    "movielens_movies": 9742,
-    "movielens_ratings": 100836,
-    "movielens_tags": 3683,
-    "movielens_links": 9742,
-    "movielens_genres": 20,
-    "movielens_movie_genres": 22084,
-}
+    objects = []
 
+    for schema, name, kind, oid in rows:
 
-# ============================================================
-# LOG
-# ============================================================
+        objects.append({
 
-def log(*mensajes):
-    texto = " ".join(str(x) for x in mensajes)
+            "schema": schema,
 
-    print(texto)
+            "name": name,
 
-    with LOG_FILE.open(
-        "a",
-        encoding="utf-8"
-    ) as fichero:
-        fichero.write(texto + "\n")
+            "kind": kind,
+
+            "oid": oid
+
+        })
+
+    return objects
 
 
 # ============================================================
-# CONVERSION BSON
+# 05. IDENTIFICAR CLAVES PRIMARIAS
 # ============================================================
 
-def convertir_valor(valor):
-    if valor is None:
+def get_primary_keys(conn, oid):
+
+    query = """
+        SELECT a.attname
+
+        FROM pg_constraint con
+
+        JOIN unnest(con.conkey)
+            WITH ORDINALITY AS cols(attnum, ord)
+            ON TRUE
+
+        JOIN pg_attribute a
+            ON a.attrelid = con.conrelid
+            AND a.attnum = cols.attnum
+
+        WHERE
+            con.conrelid = %s
+            AND con.contype = 'p'
+
+        ORDER BY cols.ord
+    """
+
+    with conn.cursor() as cur:
+
+        cur.execute(query, (oid,))
+
+        return [row[0] for row in cur.fetchall()]
+
+
+# ============================================================
+# 06. CONVERSIÓN DE TIPOS POSTGRESQL A BSON
+# ============================================================
+
+def convert_value(value):
+
+    if value is None:
         return None
 
-    if isinstance(valor, Decimal):
-        return float(valor)
+    if isinstance(value, Decimal):
 
-    if isinstance(valor, datetime):
-        return valor
+        return Decimal128(value)
 
-    if isinstance(valor, date):
+    if isinstance(value, memoryview):
+
+        return bytes(value)
+
+    if isinstance(value, UUID):
+
+        return str(value)
+
+    if isinstance(value, datetime):
+
+        return value
+
+    if isinstance(value, date):
+
         return datetime.combine(
-            valor,
+            value,
             datetime.min.time()
         )
 
-    return valor
+    if isinstance(value, time):
+
+        return value.isoformat()
+
+    if isinstance(value, timedelta):
+
+        return value.total_seconds()
+
+    if isinstance(value, dict):
+
+        return {
+            str(k): convert_value(v)
+            for k, v in value.items()
+        }
+
+    if isinstance(value, (list, tuple)):
+
+        return [
+            convert_value(v)
+            for v in value
+        ]
+
+    if isinstance(value, np.generic):
+
+        return convert_value(value.item())
+
+    if isinstance(value, float):
+
+        if np.isnan(value):
+            return None
+
+        if np.isinf(value):
+            return str(value)
+
+    if isinstance(value, (str, int, float, bool, bytes)):
+
+        return value
+
+    return str(value)
 
 
-def convertir_documento(fila):
-    return {
-        clave: convertir_valor(valor)
-        for clave, valor in dict(fila).items()
+# ============================================================
+# 07. OBTENER INFORMACIÓN DEL OBJETO
+# ============================================================
+
+def get_object_type(kind):
+
+    types = {
+
+        "r": "tabla",
+
+        "p": "tabla_particionada",
+
+        "v": "vista",
+
+        "m": "vista_materializada"
+
     }
 
-
-# ============================================================
-# CONEXIONES
-# ============================================================
-
-def conectar_postgresql():
-    conexion = psycopg2.connect(**PG_CONFIG)
-
-    # Los cursores con nombre de psycopg2 son cursores
-    # de servidor y necesitan una transaccion activa.
-    conexion.autocommit = False
-
-    return conexion
-
-
-def conectar_mongodb():
-    cliente = MongoClient(
-        MONGO_URI,
-        serverSelectionTimeoutMS=5000
-    )
-
-    cliente.admin.command("ping")
-
-    return cliente
+    return types.get(kind, "desconocido")
 
 
 # ============================================================
-# CONTEO POSTGRESQL
+# 08. MIGRAR UN OBJETO
 # ============================================================
 
-def contar_postgresql(conexion, consulta):
-    with conexion.cursor() as cursor:
-        cursor.execute(
-            "SELECT COUNT(*) FROM (" +
-            consulta +
-            ") AS origen"
+def migrate_object(pg_conn, mongo_client, obj):
+
+    schema = obj["schema"]
+
+    table = obj["name"]
+
+    kind = obj["kind"]
+
+    oid = obj["oid"]
+
+
+    print("\n" + "=" * 70)
+
+    print(f"ESQUEMA: {schema}")
+
+    print(f"OBJETO: {table}")
+
+    print(f"TIPO: {get_object_type(kind)}")
+
+    print("=" * 70)
+
+
+    # Base de datos MongoDB = esquema PostgreSQL
+
+    mongo_db = mongo_client[schema]
+
+
+    # Colección MongoDB = tabla/vista PostgreSQL
+
+    if not schema or any(
+        c in schema for c in '/\\ ." $'
+    ):
+        raise ValueError(
+            f"Nombre de esquema no válido para MongoDB: {schema}"
         )
 
-        return int(cursor.fetchone()[0])
-
-
-# ============================================================
-# MIGRACION DE UNA COLECCION
-# ============================================================
-
-def migrar_coleccion(
-    conexion_pg,
-    db,
-    nombre_coleccion,
-    consulta
-):
-    total_postgresql = contar_postgresql(
-        conexion_pg,
-        consulta
-    )
-
-    esperado = ESPERADOS[nombre_coleccion]
-
-    if total_postgresql != esperado:
-        raise RuntimeError(
-            f"{nombre_coleccion}: "
-            f"PostgreSQL tiene {total_postgresql} filas "
-            f"y se esperaban {esperado}."
+    if not table or any(
+        c in table for c in '/\\$'
+    ):
+        raise ValueError(
+            f"Nombre de colección no válido para MongoDB: {table}"
         )
 
-    coleccion = db[nombre_coleccion]
 
-    # Solo eliminamos la colección que controlamos.
-    coleccion.drop()
+    if table.startswith("system."):
 
-    log("")
-    log("=" * 70)
-    log(nombre_coleccion)
-    log("=" * 70)
-    log("Filas PostgreSQL:", total_postgresql)
+        raise ValueError(
+            f"Nombre de colección reservado: {table}"
+        )
 
-    insertados = 0
-    lote = []
 
-    with conexion_pg.cursor(
-        name=f"cur_{nombre_coleccion}",
-        cursor_factory=RealDictCursor
-    ) as cursor:
+    existing = table in mongo_db.list_collection_names()
 
-        cursor.itersize = BATCH_SIZE
-        cursor.execute(consulta)
+    if existing:
 
-        for fila in cursor:
-            lote.append(
-                convertir_documento(fila)
+        if not MONGO_REPLACE:
+
+            raise RuntimeError(
+                f"La colección {schema}.{table} ya existe. "
+                "Activa MONGO_REPLACE=1 para sustituirla."
             )
 
-            if len(lote) >= BATCH_SIZE:
-                resultado = coleccion.insert_many(
-                    lote,
+        mongo_db.drop_collection(table)
+
+
+    # Crear colección vacía
+
+    try:
+
+        mongo_db.create_collection(table)
+
+    except CollectionInvalid:
+
+        raise RuntimeError(
+            f"No se pudo crear la colección {schema}.{table}"
+        )
+
+
+    collection = mongo_db[table]
+
+
+    # Obtener claves primarias
+
+    primary_keys = get_primary_keys(
+        pg_conn,
+        oid
+    )
+
+    print("Claves primarias:", primary_keys or "Sin clave primaria")
+
+
+    # Consulta PostgreSQL
+
+    query = sql.SQL(
+        "SELECT * FROM {}.{}"
+    ).format(
+        sql.Identifier(schema),
+        sql.Identifier(table)
+    )
+
+
+    total = 0
+
+    batch_number = 0
+
+
+    # Cursor de servidor: evita cargar la tabla completa en RAM.
+
+    cursor_name = "migration_" + uuid.uuid4().hex
+
+    with pg_conn.cursor(
+        name=cursor_name,
+        cursor_factory=RealDictCursor
+    ) as cur:
+
+        cur.itersize = BATCH_SIZE
+
+        cur.execute(query)
+
+
+        while True:
+
+            rows = cur.fetchmany(BATCH_SIZE)
+
+            if not rows:
+                break
+
+
+            documents = []
+
+            for row in rows:
+
+                document = {}
+
+                for key, value in row.items():
+
+                    # MongoDB utiliza _id como identificador.
+                    # Si PostgreSQL tiene una columna _id,
+                    # la conservamos con otro nombre.
+
+                    target_key = (
+                        "pg__id"
+                        if key == "_id"
+                        else key
+                    )
+
+                    document[target_key] = convert_value(value)
+
+
+                documents.append(document)
+
+
+            # Inserción masiva
+
+            if documents:
+
+                collection.insert_many(
+                    documents,
                     ordered=False
                 )
 
-                insertados += len(
-                    resultado.inserted_ids
-                )
 
-                log(
-                    "Insertados:",
-                    f"{insertados}/{total_postgresql}"
-                )
+            batch_number += 1
 
-                lote = []
+            total += len(documents)
 
-        if lote:
-            resultado = coleccion.insert_many(
-                lote,
-                ordered=False
+
+            print(
+                f" Lote {batch_number:>5} | "
+                f"Registros acumulados: {total:>12,}"
             )
 
-            insertados += len(
-                resultado.inserted_ids
+
+    # Crear índice único para la clave primaria.
+
+    if primary_keys:
+
+        index_keys = [
+            (key, ASCENDING)
+            for key in primary_keys
+            if key != "_id"
+        ]
+
+        if len(index_keys) == len(primary_keys):
+
+            collection.create_index(
+                index_keys,
+                unique=True,
+                name="pk_postgresql"
             )
 
-            log(
-                "Insertados:",
-                f"{insertados}/{total_postgresql}"
-            )
 
-    total_mongodb = (
-        coleccion.count_documents({})
-    )
+    # Validación
 
-    valido = (
-        insertados
-        ==
-        total_postgresql
-        ==
-        total_mongodb
-    )
+    mongo_count = collection.count_documents({})
 
-    log("Documentos MongoDB:", total_mongodb)
-    log("Validacion conteo:", valido)
+    if total != mongo_count:
 
-    if not valido:
         raise RuntimeError(
-            f"Error de conteo en {nombre_coleccion}: "
-            f"PostgreSQL={total_postgresql}; "
-            f"insertados={insertados}; "
-            f"MongoDB={total_mongodb}"
+            f"Error de validación en {schema}.{table}: "
+            f"PostgreSQL={total}, MongoDB={mongo_count}"
         )
+
+
+    print("\n[OK] OBJETO MIGRADO")
+
+    print("PostgreSQL:", total)
+
+    print("MongoDB:", mongo_count)
+
 
     return {
-        "coleccion": nombre_coleccion,
-        "postgresql": total_postgresql,
-        "mongodb": total_mongodb,
-        "insertados": insertados,
-        "valido": valido
+
+        "esquema": schema,
+
+        "objeto": table,
+
+        "tipo": get_object_type(kind),
+
+        "clave_primaria": primary_keys,
+
+        "registros_postgresql": total,
+
+        "registros_mongodb": mongo_count,
+
+        "estado": "OK"
+
     }
 
 
 # ============================================================
-# INDICES
-# ============================================================
-
-def crear_indices(db):
-    log("")
-    log("=" * 70)
-    log("CREACION DE INDICES")
-    log("=" * 70)
-
-    db.wine.create_index(
-        [("wine_id", ASCENDING)],
-        unique=True
-    )
-
-    db.wine.create_index([
-        ("tipo_vino", ASCENDING),
-        ("quality", ASCENDING)
-    ])
-
-    db.penguins.create_index(
-        [("penguin_id", ASCENDING)],
-        unique=True
-    )
-
-    db.penguins.create_index([
-        ("species", ASCENDING)
-    ])
-
-    db.penguins.create_index([
-        ("flipper_length_mm", ASCENDING),
-        ("body_mass_g", ASCENDING)
-    ])
-
-    db.movielens_movies.create_index(
-        [("movie_id", ASCENDING)],
-        unique=True
-    )
-
-    db.movielens_ratings.create_index(
-        [
-            ("user_id", ASCENDING),
-            ("movie_id", ASCENDING)
-        ],
-        unique=True
-    )
-
-    db.movielens_ratings.create_index([
-        ("movie_id", ASCENDING)
-    ])
-
-    db.movielens_ratings.create_index([
-        ("rating_timestamp", ASCENDING)
-    ])
-
-    db.movielens_tags.create_index(
-        [("tag_id", ASCENDING)],
-        unique=True
-    )
-
-    db.movielens_tags.create_index([
-        ("movie_id", ASCENDING)
-    ])
-
-    db.movielens_tags.create_index([
-        ("user_id", ASCENDING)
-    ])
-
-    db.movielens_links.create_index(
-        [("movie_id", ASCENDING)],
-        unique=True
-    )
-
-    db.movielens_links.create_index(
-        [("imdb_id", ASCENDING)],
-        unique=True
-    )
-
-    # Deliberadamente NO UNIQUE:
-    # PostgreSQL detectó un tmdb_id repetido.
-    db.movielens_links.create_index([
-        ("tmdb_id", ASCENDING)
-    ])
-
-    db.movielens_genres.create_index(
-        [("genre_id", ASCENDING)],
-        unique=True
-    )
-
-    db.movielens_genres.create_index(
-        [("genre", ASCENDING)],
-        unique=True
-    )
-
-    db.movielens_movie_genres.create_index(
-        [
-            ("movie_id", ASCENDING),
-            ("genre_id", ASCENDING)
-        ],
-        unique=True
-    )
-
-    db.movielens_movie_genres.create_index([
-        ("genre_id", ASCENDING)
-    ])
-
-    log("Indices MongoDB creados.")
-
-
-# ============================================================
-# VALIDACION FUNCIONAL
-# ============================================================
-
-def validar_mongodb(db):
-    controles = {
-        "wine_total":
-            db.wine.count_documents({}),
-
-        "wine_red":
-            db.wine.count_documents({
-                "tipo_vino": "red"
-            }),
-
-        "wine_white":
-            db.wine.count_documents({
-                "tipo_vino": "white"
-            }),
-
-        "penguins_total":
-            db.penguins.count_documents({}),
-
-        "penguins_sex_null":
-            db.penguins.count_documents({
-                "sex": None
-            }),
-
-        "penguins_sin_biometria":
-            db.penguins.count_documents({
-                "n_biometricas_disponibles": 0
-            }),
-
-        "penguins_incompletos":
-            db.penguins.count_documents({
-                "registro_completo": False
-            }),
-
-        "penguins_bill_length_null":
-            db.penguins.count_documents({
-                "bill_length_mm": None
-            }),
-
-        "movielens_movies":
-            db.movielens_movies.count_documents({}),
-
-        "movielens_ratings":
-            db.movielens_ratings.count_documents({}),
-
-        "movielens_tags":
-            db.movielens_tags.count_documents({}),
-
-        "movielens_links":
-            db.movielens_links.count_documents({}),
-
-        "movielens_genres":
-            db.movielens_genres.count_documents({}),
-
-        "movielens_movie_genres":
-            db.movielens_movie_genres.count_documents({}),
-
-        "movielens_tmdb_null":
-            db.movielens_links.count_documents({
-                "tmdb_id": None
-            }),
-    }
-
-    esperados = {
-        "wine_total": 6497,
-        "wine_red": 1599,
-        "wine_white": 4898,
-
-        "penguins_total": 344,
-        "penguins_sex_null": 11,
-        "penguins_sin_biometria": 2,
-        "penguins_incompletos": 11,
-        "penguins_bill_length_null": 2,
-
-        "movielens_movies": 9742,
-        "movielens_ratings": 100836,
-        "movielens_tags": 3683,
-        "movielens_links": 9742,
-        "movielens_genres": 20,
-        "movielens_movie_genres": 22084,
-        "movielens_tmdb_null": 8,
-    }
-
-    validaciones = {}
-
-    for nombre, esperado in esperados.items():
-        obtenido = controles[nombre]
-
-        validaciones[nombre] = {
-            "esperado": esperado,
-            "obtenido": obtenido,
-            "valido": obtenido == esperado
-        }
-
-    return validaciones
-
-
-# ============================================================
-# EVIDENCIAS
-# ============================================================
-
-def guardar_evidencias(
-    resumen_migracion,
-    validaciones
-):
-    csv_file = (
-        CSV_DIR /
-        "02_resumen_migracion_practica.csv"
-    )
-
-    with csv_file.open(
-        "w",
-        newline="",
-        encoding="utf-8"
-    ) as fichero:
-        writer = csv.DictWriter(
-            fichero,
-            fieldnames=[
-                "coleccion",
-                "postgresql",
-                "mongodb",
-                "insertados",
-                "valido"
-            ]
-        )
-
-        writer.writeheader()
-
-        for fila in resumen_migracion:
-            writer.writerow(fila)
-
-    json_file = (
-        JSON_DIR /
-        "03_validacion_practica_mongodb.json"
-    )
-
-    contenido_json = {
-        "fecha":
-            datetime.now().isoformat(
-                timespec="seconds"
-            ),
-
-        "base_mongodb":
-            MONGO_DB,
-
-        "migracion":
-            resumen_migracion,
-
-        "validaciones":
-            validaciones
-    }
-
-    with json_file.open(
-        "w",
-        encoding="utf-8"
-    ) as fichero:
-        json.dump(
-            contenido_json,
-            fichero,
-            indent=2,
-            ensure_ascii=False
-        )
-
-    txt_file = (
-        TXT_DIR /
-        "02_verificacion_practica_mongodb.txt"
-    )
-
-    with txt_file.open(
-        "w",
-        encoding="utf-8"
-    ) as fichero:
-
-        fichero.write(
-            "VERIFICACION POSTGRESQL -> MONGODB\n"
-        )
-
-        fichero.write(
-            "=" * 60 + "\n\n"
-        )
-
-        for nombre, control in validaciones.items():
-            fichero.write(
-                f"{nombre}: "
-                f"esperado={control['esperado']} "
-                f"obtenido={control['obtenido']} "
-                f"valido={control['valido']}\n"
-            )
-
-
-# ============================================================
-# MAIN
+# 09. PROCESO GENERAL DE MIGRACIÓN
 # ============================================================
 
 def main():
-    LOG_FILE.write_text(
-        "",
-        encoding="utf-8"
-    )
 
-    log("=" * 72)
-    log("MIGRACION COMPLETA POSTGRESQL -> MONGODB")
-    log("=" * 72)
+    started = datetime.now(timezone.utc).isoformat()
 
-    log(
-        "Inicio:",
-        datetime.now().isoformat(
-            timespec="seconds"
-        )
-    )
+    print("\n")
 
-    log(
-        "PostgreSQL:",
-        PG_CONFIG["dbname"]
-    )
+    print("#" * 70)
 
-    log(
-        "MongoDB:",
-        MONGO_DB
-    )
+    print("MIGRACIÓN GENERAL POSTGRESQL -> MONGODB")
 
-    conexion_pg = None
-    cliente_mongo = None
+    print("#" * 70)
+
+    print("Proyecto:", ROOT)
+
+    print("PostgreSQL:", PGDATABASE)
+
+    print("MongoDB:", MONGO_URI)
+
+    print("Tamaño de lote:", BATCH_SIZE)
+
+    print("Sustituir colecciones:", MONGO_REPLACE)
+
+
+    pg_conn = None
+
+    mongo_client = None
+
+    results = []
+
+    errors = []
+
 
     try:
-        conexion_pg = conectar_postgresql()
 
-        log(
-            "Conexion PostgreSQL: OK"
-        )
+        # ----------------------------------------------------
+        # CONEXIONES
+        # ----------------------------------------------------
 
-        cliente_mongo = conectar_mongodb()
+        print("\n01. CONEXIONES")
 
-        log(
-            "Conexion MongoDB: OK"
-        )
+        pg_conn = pg_connect()
 
-        db = cliente_mongo[MONGO_DB]
+        print("[OK] PostgreSQL conectado")
 
-        resumen_migracion = []
 
-        for nombre, consulta in TABLAS.items():
-            resultado = migrar_coleccion(
-                conexion_pg,
-                db,
-                nombre,
-                consulta
-            )
+        mongo_client = mongo_connect()
 
-            resumen_migracion.append(
-                resultado
-            )
+        print("[OK] MongoDB conectado")
 
-        crear_indices(db)
 
-        validaciones = validar_mongodb(db)
+        # ----------------------------------------------------
+        # DESCUBRIMIENTO
+        # ----------------------------------------------------
 
-        log("")
-        log("=" * 72)
-        log("VALIDACION FUNCIONAL")
-        log("=" * 72)
+        print("\n02. DESCUBRIMIENTO DE ESQUEMAS Y OBJETOS")
 
-        todo_valido = True
+        objects = discover_objects(pg_conn)
 
-        for nombre, control in validaciones.items():
-            log(
-                nombre,
-                "| esperado:",
-                control["esperado"],
-                "| obtenido:",
-                control["obtenido"],
-                "| valido:",
-                control["valido"]
-            )
 
-            if not control["valido"]:
-                todo_valido = False
+        if not objects:
 
-        guardar_evidencias(
-            resumen_migracion,
-            validaciones
-        )
-
-        log("")
-        log(
-            "RESULTADO FINAL:",
-            todo_valido
-        )
-
-        if not todo_valido:
             raise RuntimeError(
-                "Alguna validacion funcional ha fallado."
+                "No se han encontrado objetos para migrar."
             )
 
-        log("")
-        log(
-            "Migracion completa y validada."
+
+        schemas = sorted(
+            set(obj["schema"] for obj in objects)
         )
 
-        log(
-            "Fin:",
-            datetime.now().isoformat(
-                timespec="seconds"
+
+        print("\nEsquemas encontrados:")
+
+        for schema in schemas:
+
+            schema_objects = [
+                obj for obj in objects
+                if obj["schema"] == schema
+            ]
+
+            print(
+                f"\n{schema}: {len(schema_objects)} objetos"
             )
+
+            for obj in schema_objects:
+
+                print(
+                    f"   {get_object_type(obj['kind']):25} "
+                    f"{obj['name']}"
+                )
+
+
+        # ----------------------------------------------------
+        # MIGRACIÓN
+        # ----------------------------------------------------
+
+        print("\n03. MIGRACIÓN DE DATOS")
+
+        for obj in objects:
+
+            try:
+
+                result = migrate_object(
+                    pg_conn,
+                    mongo_client,
+                    obj
+                )
+
+                results.append(result)
+
+            except Exception as exc:
+
+                error = {
+
+                    "esquema": obj["schema"],
+
+                    "objeto": obj["name"],
+
+                    "error": str(exc)
+
+                }
+
+                errors.append(error)
+
+                print("\n[ERROR]", error)
+
+                # Continuamos con el siguiente objeto.
+
+
+        # ----------------------------------------------------
+        # RESUMEN
+        # ----------------------------------------------------
+
+        total_pg = sum(
+            x["registros_postgresql"]
+            for x in results
         )
 
-    except Exception as error:
-        log("")
-        log(
-            "ERROR:",
-            repr(error)
+        total_mongo = sum(
+            x["registros_mongodb"]
+            for x in results
         )
 
-        sys.exit(1)
+
+        successful = len(results)
+
+        failed = len(errors)
+
+
+        # ----------------------------------------------------
+        # INFORME FINAL
+        # ----------------------------------------------------
+
+        report = {
+
+            "inicio_utc": started,
+
+            "fin_utc": datetime.now(
+                timezone.utc
+            ).isoformat(),
+
+            "origen": {
+
+                "motor": "PostgreSQL",
+
+                "database": PGDATABASE,
+
+                "schemas": schemas
+
+            },
+
+            "destino": {
+
+                "motor": "MongoDB",
+
+                "estrategia": "Una database por esquema PostgreSQL",
+
+                "bases_datos": schemas
+
+            },
+
+            "objetos_detectados": len(objects),
+
+            "objetos_migrados": successful,
+
+            "objetos_fallidos": failed,
+
+            "registros_postgresql": total_pg,
+
+            "registros_mongodb": total_mongo,
+
+            "resultados": results,
+
+            "errores": errors,
+
+            "estado_general": (
+                "COMPLETADO"
+                if failed == 0
+                else "COMPLETADO_CON_ERRORES"
+            )
+
+        }
+
+
+        report_path = OUT / "informe_migracion.json"
+
+        report_path.write_text(
+
+            json.dumps(
+                report,
+                indent=2,
+                ensure_ascii=False,
+                default=str
+            ),
+
+            encoding="utf-8"
+        )
+
+
+        # ----------------------------------------------------
+        # RESULTADO
+        # ----------------------------------------------------
+
+        print("\n")
+
+        print("#" * 70)
+
+        print("RESUMEN DE MIGRACIÓN")
+
+        print("#" * 70)
+
+        print("Esquemas:", len(schemas))
+
+        print("Objetos detectados:", len(objects))
+
+        print("Objetos migrados:", successful)
+
+        print("Objetos fallidos:", failed)
+
+        print(f"Registros PostgreSQL: {total_pg:,}")
+
+        print(f"Registros MongoDB: {total_mongo:,}")
+
+        print("Informe:", report_path)
+
+
+        print("\nBases de datos MongoDB:")
+
+        for schema in schemas:
+
+            print("  -", schema)
+
+
+        print("\n" + "#" * 70)
+
+        if failed == 0:
+
+            print("[OK] MIGRACIÓN COMPLETADA CORRECTAMENTE")
+
+        else:
+
+            print("[AVISO] MIGRACIÓN COMPLETADA CON ERRORES")
+
+        print("#" * 70)
+
 
     finally:
-        if conexion_pg is not None:
-            conexion_pg.close()
 
-        if cliente_mongo is not None:
-            cliente_mongo.close()
+        if pg_conn is not None:
 
+            pg_conn.close()
+
+        if mongo_client is not None:
+
+            mongo_client.close()
+
+
+# ============================================================
+# 10. EJECUCIÓN
+# ============================================================
 
 if __name__ == "__main__":
+
     main()

@@ -1,0 +1,81 @@
+2026-11-24 17:18:18,530 | INFO | Proyecto: /home/ces/curso_ia
+2026-11-24 17:18:18,530 | INFO | Fuente: postgresql
+2026-11-24 17:18:18,530 | INFO | Resultados: /home/ces/curso_ia/salidas/h4_wine/python
+2026-11-24 17:18:18,530 | INFO | Semilla: 42
+2026-11-24 17:18:38,558 | INFO | PostgreSQL conectado: localhost:5432/curso_ia
+2026-11-24 17:18:38,558 | INFO | Tabla wine.mediciones: 6,497 filas
+2026-11-24 17:18:38,562 | INFO | 
+02. AUDITORIA
+2026-11-24 17:18:38,562 | INFO | Filas: 6,497 | Columnas: 14
+2026-11-24 17:18:38,563 | INFO | 
+Tipos de vino:
+tipo_vino
+white    4898
+red      1599
+2026-11-24 17:18:38,563 | INFO | 
+Nulos por columna:
+wine_id                 0
+tipo_vino               0
+fixed_acidity           0
+volatile_acidity        0
+citric_acid             0
+residual_sugar          0
+chlorides               0
+free_sulfur_dioxide     0
+total_sulfur_dioxide    0
+density                 0
+ph                      0
+sulphates               0
+alcohol                 0
+quality                 0
+2026-11-24 17:18:38,564 | INFO | IDs únicos: 6,497
+2026-11-24 17:18:38,566 | INFO | Duplicados exactos adicionales (sin wine_id): 1,177
+2026-11-24 17:18:38,566 | INFO | 
+03. DISTRIBUCION DE CALIDAD
+2026-11-24 17:18:38,567 | INFO | quality
+3      30
+4     216
+5    2138
+6    2836
+7    1079
+8     193
+9       5
+2026-11-24 17:18:38,578 | INFO | 
+Descriptivos:
+                       count      mean      std     min      25%       50%      75%      max
+fixed_acidity         6497.0    7.2153   1.2964  3.8000   6.4000    7.0000    7.700   15.900
+volatile_acidity      6497.0    0.3397   0.1646  0.0800   0.2300    0.2900    0.400    1.580
+citric_acid           6497.0    0.3186   0.1453  0.0000   0.2500    0.3100    0.390    1.660
+residual_sugar        6497.0    5.4432   4.7578  0.6000   1.8000    3.0000    8.100   65.800
+chlorides             6497.0    0.0560   0.0350  0.0090   0.0380    0.0470    0.065    0.611
+free_sulfur_dioxide   6497.0   30.5253  17.7494  1.0000  17.0000   29.0000   41.000  289.000
+total_sulfur_dioxide  6497.0  115.7446  56.5219  6.0000  77.0000  118.0000  156.000  440.000
+density               6497.0    0.9947   0.0030  0.9871   0.9923    0.9949    0.997    1.039
+ph                    6497.0    3.2185   0.1608  2.7200   3.1100    3.2100    3.320    4.010
+sulphates             6497.0    0.5313   0.1488  0.2200   0.4300    0.5100    0.600    2.000
+alcohol               6497.0   10.4918   1.1927  8.0000   9.5000   10.3000   11.300   14.900
+quality               6497.0    5.8184   0.8733  3.0000   5.0000    6.0000    6.000    9.000
+2026-11-24 17:18:38,583 | INFO | 
+Resumen por tipo:
+           registros  calidad_media  alcohol_medio  densidad_media  acidez_volatil_media  calidad_min  calidad_max
+tipo_vino                                                                                                         
+red             1599         5.6360        10.4230          0.9967                0.5278            3            8
+white           4898         5.8779        10.5143          0.9940                0.2782            3            9
+2026-11-24 17:18:38,610 | INFO | 
+Grupos únicos por huella de predictores: 5,320
+2026-11-24 17:18:38,611 | INFO | Grupos repetidos: 992
+2026-11-24 17:18:39,408 | INFO | 
+05. RESUMEN DE PARTICIONES
+2026-11-24 17:18:39,409 | INFO |             registros  grupos  calidad_media
+particion                                   
+train            3897    3191         5.8050
+validation       1300    1065         5.8262
+test             1300    1064         5.8508
+2026-11-24 17:18:39,547 | INFO | Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-11-24 17:18:39,551 | INFO | Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-11-24 17:18:40,710 | INFO | 
+07. VALIDACIONES FINALES
+2026-11-24 17:18:40,710 | INFO | OK: no hay IDs compartidos entre train/validation/test.
+2026-11-24 17:18:40,710 | INFO | OK: no hay grupos de predictores compartidos entre particiones.
+2026-11-24 17:18:40,710 | INFO | Mapa para RStudio: /home/ces/curso_ia/salidas/h4_wine/python/csv/particiones_wine.csv
+2026-11-24 17:18:40,710 | INFO | Resultados guardados en: /home/ces/curso_ia/salidas/h4_wine/python

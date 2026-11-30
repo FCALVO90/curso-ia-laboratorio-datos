@@ -1,7 +1,7 @@
 {
   "dataset": "Palmer Penguins",
   "lenguaje": "R",
-  "fecha_ejecucion": "2026-11-18T22:00:09",
+  "fecha_ejecucion": "2026-11-23T18:17:06",
   "filas": 344,
   "columnas": 12,
   "nulos": 19,

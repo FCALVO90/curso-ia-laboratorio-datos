@@ -1,0 +1,3418 @@
+{
+    "payload_id": {
+        "tipo": "integer",
+        "nullable": false
+    },
+    "repository_id": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "push_id": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "size": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "distinct_size": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "ref": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "head": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "before": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "github_id": {
+        "tipo": "integer",
+        "nullable": false
+    },
+    "action": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "ref_type": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "master_branch": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "description": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pusher_type": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "number": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "pull_request_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_id": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "pull_request_node_id": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_html_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_diff_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_patch_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_issue_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_number": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "pull_request_state": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_locked": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "pull_request_title": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_user_login": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_user_id": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "pull_request_user_node_id": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_user_avatar_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_user_gravatar_id": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_user_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_user_html_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_user_followers_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_user_following_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_user_gists_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_user_starred_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_user_subscriptions_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_user_organizations_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_user_repos_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_user_events_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_user_received_events_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_user_type": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_user_site_admin": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "pull_request_body": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_created_at": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_updated_at": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_closed_at": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_merged_at": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_merge_commit_sha": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_assignee": {
+        "tipo": "null",
+        "nullable": true
+    },
+    "pull_request_assignees": {
+        "tipo": "array",
+        "nullable": true
+    },
+    "pull_request_requested_reviewers": {
+        "tipo": "array",
+        "nullable": true
+    },
+    "pull_request_requested_teams": {
+        "tipo": "array",
+        "nullable": true
+    },
+    "pull_request_labels": {
+        "tipo": "array",
+        "nullable": true
+    },
+    "pull_request_milestone": {
+        "tipo": "null",
+        "nullable": true
+    },
+    "pull_request_draft": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "pull_request_commits_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_review_comments_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_review_comment_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_comments_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_statuses_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_label": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_ref": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_sha": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_user_login": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_user_id": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "pull_request_head_user_node_id": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_user_avatar_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_user_gravatar_id": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_user_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_user_html_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_user_followers_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_user_following_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_user_gists_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_user_starred_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_user_subscriptions_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_user_organizations_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_user_repos_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_user_events_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_user_received_events_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_user_type": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_user_site_admin": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "pull_request_head_repo_id": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "pull_request_head_repo_node_id": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_name": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_full_name": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_private": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "pull_request_head_repo_owner_login": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_owner_id": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "pull_request_head_repo_owner_node_id": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_owner_avatar_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_owner_gravatar_id": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_owner_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_owner_html_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_owner_followers_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_owner_following_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_owner_gists_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_owner_starred_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_owner_subscriptions_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_owner_organizations_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_owner_repos_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_owner_events_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_owner_received_events_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_owner_type": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_owner_site_admin": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "pull_request_head_repo_html_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_description": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_fork": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "pull_request_head_repo_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_forks_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_keys_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_collaborators_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_teams_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_hooks_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_issue_events_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_events_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_assignees_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_branches_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_tags_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_blobs_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_git_tags_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_git_refs_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_trees_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_statuses_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_languages_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_stargazers_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_contributors_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_subscribers_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_subscription_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_commits_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_git_commits_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_comments_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_issue_comment_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_contents_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_compare_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_merges_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_archive_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_downloads_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_issues_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_pulls_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_milestones_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_notifications_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_labels_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_releases_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_deployments_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_created_at": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_updated_at": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_pushed_at": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_git_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_ssh_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_clone_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_svn_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_homepage": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_size": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "pull_request_head_repo_stargazers_count": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "pull_request_head_repo_watchers_count": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "pull_request_head_repo_language": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_has_issues": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "pull_request_head_repo_has_projects": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "pull_request_head_repo_has_downloads": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "pull_request_head_repo_has_wiki": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "pull_request_head_repo_has_pages": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "pull_request_head_repo_has_discussions": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "pull_request_head_repo_forks_count": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "pull_request_head_repo_mirror_url": {
+        "tipo": "null",
+        "nullable": true
+    },
+    "pull_request_head_repo_archived": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "pull_request_head_repo_disabled": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "pull_request_head_repo_open_issues_count": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "pull_request_head_repo_license": {
+        "tipo": "null",
+        "nullable": true
+    },
+    "pull_request_head_repo_allow_forking": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "pull_request_head_repo_is_template": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "pull_request_head_repo_web_commit_signoff_required": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "pull_request_head_repo_topics": {
+        "tipo": "array",
+        "nullable": true
+    },
+    "pull_request_head_repo_visibility": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_forks": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "pull_request_head_repo_open_issues": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "pull_request_head_repo_watchers": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "pull_request_head_repo_default_branch": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_label": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_ref": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_sha": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_user_login": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_user_id": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "pull_request_base_user_node_id": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_user_avatar_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_user_gravatar_id": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_user_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_user_html_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_user_followers_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_user_following_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_user_gists_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_user_starred_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_user_subscriptions_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_user_organizations_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_user_repos_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_user_events_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_user_received_events_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_user_type": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_user_site_admin": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "pull_request_base_repo_id": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "pull_request_base_repo_node_id": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_name": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_full_name": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_private": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "pull_request_base_repo_owner_login": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_owner_id": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "pull_request_base_repo_owner_node_id": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_owner_avatar_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_owner_gravatar_id": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_owner_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_owner_html_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_owner_followers_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_owner_following_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_owner_gists_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_owner_starred_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_owner_subscriptions_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_owner_organizations_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_owner_repos_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_owner_events_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_owner_received_events_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_owner_type": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_owner_site_admin": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "pull_request_base_repo_html_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_description": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_fork": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "pull_request_base_repo_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_forks_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_keys_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_collaborators_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_teams_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_hooks_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_issue_events_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_events_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_assignees_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_branches_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_tags_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_blobs_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_git_tags_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_git_refs_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_trees_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_statuses_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_languages_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_stargazers_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_contributors_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_subscribers_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_subscription_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_commits_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_git_commits_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_comments_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_issue_comment_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_contents_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_compare_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_merges_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_archive_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_downloads_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_issues_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_pulls_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_milestones_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_notifications_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_labels_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_releases_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_deployments_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_created_at": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_updated_at": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_pushed_at": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_git_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_ssh_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_clone_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_svn_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_homepage": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_size": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "pull_request_base_repo_stargazers_count": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "pull_request_base_repo_watchers_count": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "pull_request_base_repo_language": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_has_issues": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "pull_request_base_repo_has_projects": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "pull_request_base_repo_has_downloads": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "pull_request_base_repo_has_wiki": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "pull_request_base_repo_has_pages": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "pull_request_base_repo_has_discussions": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "pull_request_base_repo_forks_count": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "pull_request_base_repo_mirror_url": {
+        "tipo": "null",
+        "nullable": true
+    },
+    "pull_request_base_repo_archived": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "pull_request_base_repo_disabled": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "pull_request_base_repo_open_issues_count": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "pull_request_base_repo_license": {
+        "tipo": "null",
+        "nullable": true
+    },
+    "pull_request_base_repo_allow_forking": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "pull_request_base_repo_is_template": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "pull_request_base_repo_web_commit_signoff_required": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "pull_request_base_repo_topics": {
+        "tipo": "array",
+        "nullable": true
+    },
+    "pull_request_base_repo_visibility": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_forks": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "pull_request_base_repo_open_issues": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "pull_request_base_repo_watchers": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "pull_request_base_repo_default_branch": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request__links_self_href": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request__links_html_href": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request__links_issue_href": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request__links_comments_href": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request__links_review_comments_href": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request__links_review_comment_href": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request__links_commits_href": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request__links_statuses_href": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_author_association": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_auto_merge": {
+        "tipo": "null",
+        "nullable": true
+    },
+    "pull_request_active_lock_reason": {
+        "tipo": "null",
+        "nullable": true
+    },
+    "pull_request_merged": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "pull_request_mergeable": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "pull_request_rebaseable": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "pull_request_mergeable_state": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_merged_by_login": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_merged_by_id": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "pull_request_merged_by_node_id": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_merged_by_avatar_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_merged_by_gravatar_id": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_merged_by_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_merged_by_html_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_merged_by_followers_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_merged_by_following_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_merged_by_gists_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_merged_by_starred_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_merged_by_subscriptions_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_merged_by_organizations_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_merged_by_repos_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_merged_by_events_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_merged_by_received_events_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_merged_by_type": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_merged_by_site_admin": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "pull_request_comments": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "pull_request_review_comments": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "pull_request_maintainer_can_modify": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "pull_request_commits": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "pull_request_additions": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "pull_request_deletions": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "pull_request_changed_files": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "release_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "release_assets_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "release_upload_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "release_html_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "release_id": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "release_author_login": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "release_author_id": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "release_author_node_id": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "release_author_avatar_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "release_author_gravatar_id": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "release_author_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "release_author_html_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "release_author_followers_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "release_author_following_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "release_author_gists_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "release_author_starred_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "release_author_subscriptions_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "release_author_organizations_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "release_author_repos_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "release_author_events_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "release_author_received_events_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "release_author_type": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "release_author_site_admin": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "release_node_id": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "release_tag_name": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "release_target_commitish": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "release_name": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "release_draft": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "release_prerelease": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "release_created_at": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "release_published_at": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "release_assets": {
+        "tipo": "array",
+        "nullable": true
+    },
+    "release_tarball_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "release_zipball_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "release_body": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "release_short_description_html": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "release_is_short_description_html_truncated": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "issue_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_repository_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_labels_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_comments_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_events_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_html_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_id": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "issue_node_id": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_number": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "issue_title": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_user_login": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_user_id": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "issue_user_node_id": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_user_avatar_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_user_gravatar_id": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_user_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_user_html_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_user_followers_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_user_following_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_user_gists_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_user_starred_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_user_subscriptions_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_user_organizations_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_user_repos_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_user_events_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_user_received_events_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_user_type": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_user_site_admin": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "issue_labels": {
+        "tipo": "array",
+        "nullable": true
+    },
+    "issue_state": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_locked": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "issue_assignee": {
+        "tipo": "null",
+        "nullable": true
+    },
+    "issue_assignees": {
+        "tipo": "array",
+        "nullable": true
+    },
+    "issue_milestone": {
+        "tipo": "null",
+        "nullable": true
+    },
+    "issue_comments": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "issue_created_at": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_updated_at": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_closed_at": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_author_association": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_active_lock_reason": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_draft": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "issue_pull_request_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_pull_request_html_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_pull_request_diff_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_pull_request_patch_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_pull_request_merged_at": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_body": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_reactions_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_reactions_total_count": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "issue_reactions_+1": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "issue_reactions_-1": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "issue_reactions_laugh": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "issue_reactions_hooray": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "issue_reactions_confused": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "issue_reactions_heart": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "issue_reactions_rocket": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "issue_reactions_eyes": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "issue_timeline_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_performed_via_github_app": {
+        "tipo": "null",
+        "nullable": true
+    },
+    "issue_state_reason": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_html_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_issue_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_id": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "comment_node_id": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_user_login": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_user_id": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "comment_user_node_id": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_user_avatar_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_user_gravatar_id": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_user_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_user_html_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_user_followers_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_user_following_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_user_gists_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_user_starred_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_user_subscriptions_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_user_organizations_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_user_repos_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_user_events_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_user_received_events_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_user_type": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_user_site_admin": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "comment_created_at": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_updated_at": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_author_association": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_body": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_reactions_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_reactions_total_count": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "comment_reactions_+1": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "comment_reactions_-1": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "comment_reactions_laugh": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "comment_reactions_hooray": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "comment_reactions_confused": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "comment_reactions_heart": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "comment_reactions_rocket": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "comment_reactions_eyes": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_id": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_slug": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_node_id": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_owner_login": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_owner_id": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_owner_node_id": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_owner_avatar_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_owner_gravatar_id": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_owner_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_owner_html_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_owner_followers_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_owner_following_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_owner_gists_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_owner_starred_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_owner_subscriptions_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_owner_organizations_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_owner_repos_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_owner_events_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_owner_received_events_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_owner_type": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_owner_site_admin": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_name": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_description": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_external_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_html_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_created_at": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_updated_at": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_permissions_checks": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_permissions_contents": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_permissions_emails": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_permissions_members": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_permissions_metadata": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_permissions_pull_requests": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_permissions_security_events": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_permissions_statuses": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_events": {
+        "tipo": "array",
+        "nullable": true
+    },
+    "issue_assignee_login": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_assignee_id": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "issue_assignee_node_id": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_assignee_avatar_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_assignee_gravatar_id": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_assignee_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_assignee_html_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_assignee_followers_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_assignee_following_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_assignee_gists_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_assignee_starred_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_assignee_subscriptions_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_assignee_organizations_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_assignee_repos_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_assignee_events_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_assignee_received_events_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_assignee_type": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_assignee_site_admin": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "pull_request_head_repo_license_key": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_license_name": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_license_spdx_id": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_license_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_head_repo_license_node_id": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_license_key": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_license_name": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_license_spdx_id": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_license_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_base_repo_license_node_id": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app": {
+        "tipo": "null",
+        "nullable": true
+    },
+    "pull_request_merged_by": {
+        "tipo": "null",
+        "nullable": true
+    },
+    "review_id": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "review_node_id": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "review_user_login": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "review_user_id": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "review_user_node_id": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "review_user_avatar_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "review_user_gravatar_id": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "review_user_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "review_user_html_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "review_user_followers_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "review_user_following_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "review_user_gists_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "review_user_starred_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "review_user_subscriptions_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "review_user_organizations_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "review_user_repos_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "review_user_events_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "review_user_received_events_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "review_user_type": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "review_user_site_admin": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "review_body": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "review_commit_id": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "review_submitted_at": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "review_state": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "review_html_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "review_pull_request_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "review_author_association": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "review__links_html_href": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "review__links_pull_request_href": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_position": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "comment_line": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "comment_path": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_commit_id": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_permissions_actions": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_permissions_administration": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_permissions_deployments": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_permissions_discussions": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_permissions_issues": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_permissions_merge_queues": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_permissions_packages": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_permissions_pages": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_permissions_repository_hooks": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_permissions_repository_projects": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_permissions_vulnerability_alerts": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_id": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "forkee_node_id": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_name": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_full_name": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_private": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "forkee_owner_login": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_owner_id": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "forkee_owner_node_id": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_owner_avatar_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_owner_gravatar_id": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_owner_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_owner_html_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_owner_followers_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_owner_following_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_owner_gists_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_owner_starred_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_owner_subscriptions_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_owner_organizations_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_owner_repos_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_owner_events_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_owner_received_events_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_owner_type": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_owner_site_admin": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "forkee_html_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_description": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_fork": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "forkee_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_forks_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_keys_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_collaborators_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_teams_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_hooks_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_issue_events_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_events_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_assignees_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_branches_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_tags_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_blobs_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_git_tags_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_git_refs_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_trees_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_statuses_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_languages_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_stargazers_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_contributors_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_subscribers_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_subscription_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_commits_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_git_commits_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_comments_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_issue_comment_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_contents_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_compare_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_merges_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_archive_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_downloads_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_issues_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_pulls_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_milestones_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_notifications_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_labels_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_releases_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_deployments_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_created_at": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_updated_at": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_pushed_at": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_git_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_ssh_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_clone_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_svn_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_homepage": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_size": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "forkee_stargazers_count": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "forkee_watchers_count": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "forkee_language": {
+        "tipo": "null",
+        "nullable": true
+    },
+    "forkee_has_issues": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "forkee_has_projects": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "forkee_has_downloads": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "forkee_has_wiki": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "forkee_has_pages": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "forkee_has_discussions": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "forkee_forks_count": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "forkee_mirror_url": {
+        "tipo": "null",
+        "nullable": true
+    },
+    "forkee_archived": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "forkee_disabled": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "forkee_open_issues_count": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "forkee_license": {
+        "tipo": "null",
+        "nullable": true
+    },
+    "forkee_allow_forking": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "forkee_is_template": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "forkee_web_commit_signoff_required": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "forkee_topics": {
+        "tipo": "array",
+        "nullable": true
+    },
+    "forkee_visibility": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_forks": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "forkee_open_issues": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "forkee_watchers": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "forkee_default_branch": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "forkee_public": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_permissions_workflows": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_permissions_dependabot_secrets": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_permissions_environments": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_permissions_organization_administration": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_permissions_plan": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_permissions_secret_scanning_alerts": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pages": {
+        "tipo": "array",
+        "nullable": true
+    },
+    "member_login": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "member_id": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "member_node_id": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "member_avatar_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "member_gravatar_id": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "member_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "member_html_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "member_followers_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "member_following_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "member_gists_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "member_starred_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "member_subscriptions_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "member_organizations_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "member_repos_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "member_events_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "member_received_events_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "member_type": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "member_site_admin": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_permissions_organization_projects": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_assignee_login": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_assignee_id": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "pull_request_assignee_node_id": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_assignee_avatar_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_assignee_gravatar_id": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_assignee_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_assignee_html_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_assignee_followers_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_assignee_following_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_assignee_gists_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_assignee_starred_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_assignee_subscriptions_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_assignee_organizations_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_assignee_repos_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_assignee_events_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_assignee_received_events_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_assignee_type": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_assignee_site_admin": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "comment_pull_request_review_id": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "comment_diff_hunk": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_original_commit_id": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_pull_request_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment__links_self_href": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment__links_html_href": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment__links_pull_request_href": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_start_line": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "comment_original_start_line": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "comment_start_side": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_original_line": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "comment_side": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_original_position": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "comment_subject_type": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_in_reply_to_id": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "pull_request_auto_merge_enabled_by_login": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_auto_merge_enabled_by_id": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "pull_request_auto_merge_enabled_by_node_id": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_auto_merge_enabled_by_avatar_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_auto_merge_enabled_by_gravatar_id": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_auto_merge_enabled_by_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_auto_merge_enabled_by_html_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_auto_merge_enabled_by_followers_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_auto_merge_enabled_by_following_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_auto_merge_enabled_by_gists_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_auto_merge_enabled_by_starred_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_auto_merge_enabled_by_subscriptions_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_auto_merge_enabled_by_organizations_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_auto_merge_enabled_by_repos_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_auto_merge_enabled_by_events_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_auto_merge_enabled_by_received_events_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_auto_merge_enabled_by_type": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_auto_merge_enabled_by_site_admin": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "pull_request_auto_merge_merge_method": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_auto_merge_commit_title": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_auto_merge_commit_message": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_milestone_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_milestone_html_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_milestone_labels_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_milestone_id": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "issue_milestone_node_id": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_milestone_number": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "issue_milestone_title": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_milestone_description": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_milestone_creator_login": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_milestone_creator_id": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "issue_milestone_creator_node_id": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_milestone_creator_avatar_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_milestone_creator_gravatar_id": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_milestone_creator_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_milestone_creator_html_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_milestone_creator_followers_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_milestone_creator_following_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_milestone_creator_gists_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_milestone_creator_starred_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_milestone_creator_subscriptions_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_milestone_creator_organizations_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_milestone_creator_repos_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_milestone_creator_events_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_milestone_creator_received_events_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_milestone_creator_type": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_milestone_creator_site_admin": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "issue_milestone_open_issues": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "issue_milestone_closed_issues": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "issue_milestone_state": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_milestone_created_at": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_milestone_updated_at": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_milestone_due_on": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "issue_milestone_closed_at": {
+        "tipo": "null",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_permissions_organization_hooks": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_permissions_organization_plan": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_permissions_organization_secrets": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_permissions_organization_self_hosted_runners": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_permissions_organization_user_blocking": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_permissions_secrets": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_permissions_team_discussions": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_permissions_codespaces_metadata": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_permissions_actions_variables": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_permissions_blocking": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_permissions_codespaces": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_permissions_codespaces_lifecycle_admin": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_permissions_codespaces_secrets": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_permissions_codespaces_user_secrets": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_permissions_organization_actions_variables": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_permissions_organization_announcement_banners": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_permissions_organization_codespaces": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_permissions_organization_codespaces_secrets": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_permissions_organization_codespaces_settings": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_permissions_organization_copilot_seat_management": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_permissions_organization_custom_org_roles": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_permissions_organization_custom_properties": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_permissions_organization_custom_roles": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_permissions_organization_dependabot_secrets": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_permissions_organization_events": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_permissions_organization_personal_access_tokens": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_permissions_organization_personal_access_token_requests": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_permissions_profile": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "comment_performed_via_github_app_permissions_repository_advisories": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_milestone_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_milestone_html_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_milestone_labels_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_milestone_id": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "pull_request_milestone_node_id": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_milestone_number": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "pull_request_milestone_title": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_milestone_description": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_milestone_creator_login": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_milestone_creator_id": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "pull_request_milestone_creator_node_id": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_milestone_creator_avatar_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_milestone_creator_gravatar_id": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_milestone_creator_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_milestone_creator_html_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_milestone_creator_followers_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_milestone_creator_following_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_milestone_creator_gists_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_milestone_creator_starred_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_milestone_creator_subscriptions_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_milestone_creator_organizations_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_milestone_creator_repos_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_milestone_creator_events_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_milestone_creator_received_events_url": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_milestone_creator_type": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_milestone_creator_site_admin": {
+        "tipo": "boolean",
+        "nullable": true
+    },
+    "pull_request_milestone_open_issues": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "pull_request_milestone_closed_issues": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "pull_request_milestone_state": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_milestone_created_at": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_milestone_updated_at": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_milestone_due_on": {
+        "tipo": "string",
+        "nullable": true
+    },
+    "pull_request_milestone_closed_at": {
+        "tipo": "null",
+        "nullable": true
+    },
+    "release_mentions_count": {
+        "tipo": "number",
+        "nullable": true
+    },
+    "release_mentions": {
+        "tipo": "array",
+        "nullable": true
+    }
+}

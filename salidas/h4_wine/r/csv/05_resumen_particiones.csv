@@ -1,0 +1,4 @@
+"particion","registros","grupos","calidad_media"
+"train",3897,3191,5.80497818835001
+"validation",1300,1065,5.82615384615385
+"test",1300,1064,5.85076923076923

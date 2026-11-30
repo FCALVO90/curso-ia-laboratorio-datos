@@ -1,7 +1,7 @@
 {
   "dataset": "MovieLens ml-latest-small",
   "fuente": "PostgreSQL curso_ia",
-  "fecha_ejecucion": "2026-11-18T22:38:28",
+  "fecha_ejecucion": "2026-11-23T18:08:15",
   "peliculas": 9742,
   "ratings": 100836,
   "tags": 3683,

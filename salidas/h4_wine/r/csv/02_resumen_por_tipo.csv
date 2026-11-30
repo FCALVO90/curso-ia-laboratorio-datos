@@ -1,0 +1,3 @@
+"tipo_vino","registros","calidad_media","alcohol_medio","densidad_media","acidez_volatil_media","calidad_min","calidad_max"
+"red",1599,5.63602251407129,10.4229831144465,0.996746679174484,0.527820512820513,3,8
+"white",4898,5.87790935075541,10.5142670477746,0.994027376480196,0.27824111882401,3,9

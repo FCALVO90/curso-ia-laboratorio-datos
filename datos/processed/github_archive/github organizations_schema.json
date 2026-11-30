@@ -1,0 +1,30 @@
+{
+    "organizations_id": {
+        "tipo": "integer",
+        "nullable": false
+    },
+    "id": {
+        "tipo": "integer",
+        "nullable": false
+    },
+    "login": {
+        "tipo": "string",
+        "nullable": false
+    },
+    "gravatar_id": {
+        "tipo": "string",
+        "nullable": false
+    },
+    "url": {
+        "tipo": "string",
+        "nullable": false
+    },
+    "avatar_url": {
+        "tipo": "string",
+        "nullable": false
+    },
+    "github_id": {
+        "tipo": "integer",
+        "nullable": false
+    }
+}

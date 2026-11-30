@@ -1,9 +1,9 @@
 ======================================================================== 
 ANALISIS EXPLORATORIO PALMER PENGUINS - R 
 ======================================================================== 
-Inicio: 2026-11-18T22:00:06 
-Repositorio: /home/fcqdevadmin/curso_ia 
-Dataset: /home/fcqdevadmin/curso_ia/datos/processed/penguins/penguins_procesado.csv 
+Inicio: 2026-11-23T18:17:03 
+Repositorio: /home/ces/curso_ia 
+Dataset: /home/ces/curso_ia/datos/processed/penguins/penguins_procesado.csv 
  
 Dimensiones: 344 x 12 
 Nulos: 19 
@@ -55,5 +55,5 @@ ANALISIS R COMPLETADO
 CSV: salidas/penguins/r/csv 
 Graficos: salidas/penguins/r/graficos 
 JSON: salidas/penguins/r/json 
-Fin: 2026-11-18T22:00:09 
+Fin: 2026-11-23T18:17:06 
 ======================================================================== 

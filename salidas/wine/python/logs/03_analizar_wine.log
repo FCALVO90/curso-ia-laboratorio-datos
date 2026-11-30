@@ -1,7 +1,7 @@
 ========================================================================
 ANALISIS EXPLORATORIO WINE QUALITY
 ========================================================================
-Inicio: 2026-11-18T21:39:59
+Inicio: 2026-11-23T18:07:52
 Dataset: datos/processed/wine/winequality_procesado.csv
 Dimensiones: 6497 x 13
 
@@ -47,5 +47,5 @@ ANALISIS COMPLETADO
 CSV:      salidas/wine/python/csv
 Graficos: salidas/wine/python/graficos
 JSON:     salidas/wine/python/json
-Fin: 2026-11-18T21:40:05
+Fin: 2026-11-23T18:07:57
 ========================================================================

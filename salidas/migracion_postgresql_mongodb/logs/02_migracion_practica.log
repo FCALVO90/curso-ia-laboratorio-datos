@@ -1,7 +1,7 @@
 ========================================================================
 MIGRACION COMPLETA POSTGRESQL -> MONGODB
 ========================================================================
-Inicio: 2026-11-18T22:28:21
+Inicio: 2026-11-23T17:40:59
 PostgreSQL: curso_ia
 MongoDB: curso_ia
 Conexion PostgreSQL: OK
@@ -125,4 +125,4 @@ movielens_tmdb_null | esperado: 8 | obtenido: 8 | valido: True
 RESULTADO FINAL: True
 
 Migracion completa y validada.
-Fin: 2026-11-18T22:28:23
+Fin: 2026-11-23T17:41:01

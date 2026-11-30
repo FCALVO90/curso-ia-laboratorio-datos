@@ -1,8 +1,8 @@
 ========================================================================
 LIMPIEZA Y PREPARACION DATASET WINE QUALITY
 ========================================================================
-Inicio: 2026-11-18T21:37:56
-Repositorio: /home/fcqdevadmin/curso_ia
+Inicio: 2026-11-23T17:32:27
+Repositorio: /home/ces/curso_ia
 
 CONTROL DE NULOS
 Nulos encontrados: 0
@@ -32,5 +32,5 @@ Nulos salida:  0
 Duplicados conservados: 1177
 
 RAW NO MODIFICADO.
-Fin: 2026-11-18T21:37:56
+Fin: 2026-11-23T17:32:27
 ========================================================================

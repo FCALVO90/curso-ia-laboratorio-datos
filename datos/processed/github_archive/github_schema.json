@@ -1,0 +1,26 @@
+{
+    "github_id": {
+        "tipo": "integer",
+        "nullable": false
+    },
+    "id": {
+        "tipo": "string",
+        "nullable": false
+    },
+    "type": {
+        "tipo": "string",
+        "nullable": false
+    },
+    "public": {
+        "tipo": "boolean",
+        "nullable": false
+    },
+    "created_at": {
+        "tipo": "string",
+        "nullable": false
+    },
+    "org": {
+        "tipo": "object",
+        "nullable": true
+    }
+}

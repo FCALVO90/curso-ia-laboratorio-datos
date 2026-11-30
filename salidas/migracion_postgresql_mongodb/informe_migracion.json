@@ -1,0 +1,373 @@
+{
+    "proyecto": "curso_ia",
+    "origen": {
+        "motor": "PostgreSQL",
+        "database": "curso_ia"
+    },
+    "destino": {
+        "motor": "MongoDB",
+        "organizacion": "una_database_por_esquema"
+    },
+    "inicio": "2026-11-24T19:21:03.052297+01:00",
+    "fin": "2026-11-24T19:41:34.968048+01:00",
+    "esquemas": [
+        "aire_madrid",
+        "movielens",
+        "nyc_taxi",
+        "penguins",
+        "retail",
+        "wine"
+    ],
+    "objetos_procesados": 32,
+    "objetos_correctos": 32,
+    "objetos_fallidos": 0,
+    "registros_copiados": 40973106,
+    "resultados": [
+        {
+            "esquema": "aire_madrid",
+            "objeto": "mediciones_diarias",
+            "tipo": "tabla",
+            "columnas": 12,
+            "clave_primaria": [
+                "provincia",
+                "municipio",
+                "estacion",
+                "magnitud",
+                "punto_muestreo",
+                "fecha"
+            ],
+            "registros_postgresql": 42273,
+            "registros_mongodb": 42273,
+            "estado": "OK"
+        },
+        {
+            "esquema": "aire_madrid",
+            "objeto": "vw_atipicos",
+            "tipo": "vista",
+            "columnas": 5,
+            "clave_primaria": [],
+            "registros_postgresql": 11,
+            "registros_mongodb": 11,
+            "estado": "OK"
+        },
+        {
+            "esquema": "aire_madrid",
+            "objeto": "vw_calidad_datos",
+            "tipo": "vista",
+            "columnas": 12,
+            "clave_primaria": [],
+            "registros_postgresql": 1,
+            "registros_mongodb": 1,
+            "estado": "OK"
+        },
+        {
+            "esquema": "aire_madrid",
+            "objeto": "vw_evolucion_mensual",
+            "tipo": "vista",
+            "columnas": 10,
+            "clave_primaria": [],
+            "registros_postgresql": 121,
+            "registros_mongodb": 121,
+            "estado": "OK"
+        },
+        {
+            "esquema": "aire_madrid",
+            "objeto": "vw_ranking_estaciones",
+            "tipo": "vista",
+            "columnas": 8,
+            "clave_primaria": [],
+            "registros_postgresql": 131,
+            "registros_mongodb": 131,
+            "estado": "OK"
+        },
+        {
+            "esquema": "aire_madrid",
+            "objeto": "vw_resumen_magnitudes",
+            "tipo": "vista",
+            "columnas": 13,
+            "clave_primaria": [],
+            "registros_postgresql": 11,
+            "registros_mongodb": 11,
+            "estado": "OK"
+        },
+        {
+            "esquema": "movielens",
+            "objeto": "genres",
+            "tipo": "tabla",
+            "columnas": 2,
+            "clave_primaria": [
+                "genre_id"
+            ],
+            "registros_postgresql": 20,
+            "registros_mongodb": 20,
+            "estado": "OK"
+        },
+        {
+            "esquema": "movielens",
+            "objeto": "links",
+            "tipo": "tabla",
+            "columnas": 3,
+            "clave_primaria": [
+                "movie_id"
+            ],
+            "registros_postgresql": 9742,
+            "registros_mongodb": 9742,
+            "estado": "OK"
+        },
+        {
+            "esquema": "movielens",
+            "objeto": "movie_genres",
+            "tipo": "tabla",
+            "columnas": 2,
+            "clave_primaria": [
+                "movie_id",
+                "genre_id"
+            ],
+            "registros_postgresql": 22084,
+            "registros_mongodb": 22084,
+            "estado": "OK"
+        },
+        {
+            "esquema": "movielens",
+            "objeto": "movies",
+            "tipo": "tabla",
+            "columnas": 3,
+            "clave_primaria": [
+                "movie_id"
+            ],
+            "registros_postgresql": 9742,
+            "registros_mongodb": 9742,
+            "estado": "OK"
+        },
+        {
+            "esquema": "movielens",
+            "objeto": "ratings",
+            "tipo": "tabla",
+            "columnas": 4,
+            "clave_primaria": [
+                "user_id",
+                "movie_id"
+            ],
+            "registros_postgresql": 100836,
+            "registros_mongodb": 100836,
+            "estado": "OK"
+        },
+        {
+            "esquema": "movielens",
+            "objeto": "tags",
+            "tipo": "tabla",
+            "columnas": 5,
+            "clave_primaria": [
+                "tag_id"
+            ],
+            "registros_postgresql": 3683,
+            "registros_mongodb": 3683,
+            "estado": "OK"
+        },
+        {
+            "esquema": "movielens",
+            "objeto": "vw_peliculas_ratings",
+            "tipo": "vista",
+            "columnas": 11,
+            "clave_primaria": [],
+            "registros_postgresql": 9742,
+            "registros_mongodb": 9742,
+            "estado": "OK"
+        },
+        {
+            "esquema": "nyc_taxi",
+            "objeto": "mv_dashboard_ejecutivo_2024",
+            "tipo": "vista_materializada",
+            "columnas": 21,
+            "clave_primaria": [],
+            "registros_postgresql": 908,
+            "registros_mongodb": 908,
+            "estado": "OK"
+        },
+        {
+            "esquema": "nyc_taxi",
+            "objeto": "viajes_limpios",
+            "tipo": "tabla",
+            "columnas": 34,
+            "clave_primaria": [],
+            "registros_postgresql": 39692181,
+            "registros_mongodb": 39692181,
+            "estado": "OK"
+        },
+        {
+            "esquema": "nyc_taxi",
+            "objeto": "zonas_taxi",
+            "tipo": "tabla",
+            "columnas": 4,
+            "clave_primaria": [],
+            "registros_postgresql": 265,
+            "registros_mongodb": 265,
+            "estado": "OK"
+        },
+        {
+            "esquema": "penguins",
+            "objeto": "observaciones",
+            "tipo": "tabla",
+            "columnas": 13,
+            "clave_primaria": [
+                "penguin_id"
+            ],
+            "registros_postgresql": 344,
+            "registros_mongodb": 344,
+            "estado": "OK"
+        },
+        {
+            "esquema": "penguins",
+            "objeto": "vw_resumen_especie",
+            "tipo": "vista",
+            "columnas": 13,
+            "clave_primaria": [],
+            "registros_postgresql": 3,
+            "registros_mongodb": 3,
+            "estado": "OK"
+        },
+        {
+            "esquema": "retail",
+            "objeto": "online_retail_ii",
+            "tipo": "tabla",
+            "columnas": 15,
+            "clave_primaria": [],
+            "registros_postgresql": 1067371,
+            "registros_mongodb": 1067371,
+            "estado": "OK"
+        },
+        {
+            "esquema": "wine",
+            "objeto": "h4_eda_calidad",
+            "tipo": "tabla",
+            "columnas": 3,
+            "clave_primaria": [],
+            "registros_postgresql": 13,
+            "registros_mongodb": 13,
+            "estado": "OK"
+        },
+        {
+            "esquema": "wine",
+            "objeto": "h4_eda_correlaciones",
+            "tipo": "tabla",
+            "columnas": 4,
+            "clave_primaria": [],
+            "registros_postgresql": 288,
+            "registros_mongodb": 288,
+            "estado": "OK"
+        },
+        {
+            "esquema": "wine",
+            "objeto": "h4_eda_nulos",
+            "tipo": "tabla",
+            "columnas": 2,
+            "clave_primaria": [],
+            "registros_postgresql": 14,
+            "registros_mongodb": 14,
+            "estado": "OK"
+        },
+        {
+            "esquema": "wine",
+            "objeto": "h4_eda_resumen_tipo",
+            "tipo": "tabla",
+            "columnas": 74,
+            "clave_primaria": [],
+            "registros_postgresql": 2,
+            "registros_mongodb": 2,
+            "estado": "OK"
+        },
+        {
+            "esquema": "wine",
+            "objeto": "mediciones",
+            "tipo": "tabla",
+            "columnas": 14,
+            "clave_primaria": [
+                "wine_id"
+            ],
+            "registros_postgresql": 6497,
+            "registros_mongodb": 6497,
+            "estado": "OK"
+        },
+        {
+            "esquema": "wine",
+            "objeto": "particiones_h4",
+            "tipo": "tabla",
+            "columnas": 3,
+            "clave_primaria": [],
+            "registros_postgresql": 6497,
+            "registros_mongodb": 6497,
+            "estado": "OK"
+        },
+        {
+            "esquema": "wine",
+            "objeto": "vw_h4_calidad_tipo",
+            "tipo": "vista",
+            "columnas": 4,
+            "clave_primaria": [],
+            "registros_postgresql": 13,
+            "registros_mongodb": 13,
+            "estado": "OK"
+        },
+        {
+            "esquema": "wine",
+            "objeto": "vw_h4_correlaciones",
+            "tipo": "vista",
+            "columnas": 4,
+            "clave_primaria": [],
+            "registros_postgresql": 288,
+            "registros_mongodb": 288,
+            "estado": "OK"
+        },
+        {
+            "esquema": "wine",
+            "objeto": "vw_h4_eda_resumen",
+            "tipo": "vista",
+            "columnas": 74,
+            "clave_primaria": [],
+            "registros_postgresql": 2,
+            "registros_mongodb": 2,
+            "estado": "OK"
+        },
+        {
+            "esquema": "wine",
+            "objeto": "vw_h4_kpis",
+            "tipo": "vista",
+            "columnas": 7,
+            "clave_primaria": [],
+            "registros_postgresql": 1,
+            "registros_mongodb": 1,
+            "estado": "OK"
+        },
+        {
+            "esquema": "wine",
+            "objeto": "vw_h4_nulos",
+            "tipo": "vista",
+            "columnas": 2,
+            "clave_primaria": [],
+            "registros_postgresql": 14,
+            "registros_mongodb": 14,
+            "estado": "OK"
+        },
+        {
+            "esquema": "wine",
+            "objeto": "vw_h4_particiones",
+            "tipo": "vista",
+            "columnas": 5,
+            "clave_primaria": [],
+            "registros_postgresql": 6,
+            "registros_mongodb": 6,
+            "estado": "OK"
+        },
+        {
+            "esquema": "wine",
+            "objeto": "vw_resumen_tipo",
+            "tipo": "vista",
+            "columnas": 9,
+            "clave_primaria": [],
+            "registros_postgresql": 2,
+            "registros_mongodb": 2,
+            "estado": "OK"
+        }
+    ],
+    "errores": []
+}

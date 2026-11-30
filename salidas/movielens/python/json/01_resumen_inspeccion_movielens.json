@@ -1,6 +1,6 @@
 {
   "dataset": "MovieLens ml-latest-small",
-  "fecha_ejecucion": "2026-11-18T22:03:06",
+  "fecha_ejecucion": "2026-11-23T16:43:41",
   "movies": {
     "filas": 9742,
     "movieId_unicos": 9742

@@ -1,6 +1,6 @@
 {
   "dataset": "Palmer Penguins",
-  "fecha_ejecucion": "2026-11-18T21:48:31",
+  "fecha_ejecucion": "2026-11-23T16:44:23",
   "archivos": {
     "simplificado": "datos/raw/penguins/penguins.csv",
     "raw": "datos/raw/penguins/penguins_raw.csv"

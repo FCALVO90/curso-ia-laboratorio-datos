@@ -1,9 +1,9 @@
 ======================================================================== 
 ANALISIS EXPLORATORIO WINE QUALITY - R 
 ======================================================================== 
-Inicio: 2026-11-18T21:45:27 
-Repositorio: /home/fcqdevadmin/curso_ia 
-Dataset: /home/fcqdevadmin/curso_ia/datos/processed/wine/winequality_procesado.csv 
+Inicio: 2026-11-23T18:10:17 
+Repositorio: /home/ces/curso_ia 
+Dataset: /home/ces/curso_ia/datos/processed/wine/winequality_procesado.csv 
  
 Dimensiones: 6497 x 13 
 Nulos: 0 
@@ -65,5 +65,5 @@ ANALISIS R COMPLETADO
 CSV: salidas/wine/r/csv 
 Graficos: salidas/wine/r/graficos 
 JSON: salidas/wine/r/json 
-Fin: 2026-11-18T21:45:30 
+Fin: 2026-11-23T18:10:20 
 ======================================================================== 

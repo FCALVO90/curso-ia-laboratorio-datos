@@ -1,0 +1,34 @@
+{
+    "commits_id": {
+        "tipo": "integer",
+        "nullable": false
+    },
+    "sha": {
+        "tipo": "string",
+        "nullable": false
+    },
+    "message": {
+        "tipo": "string",
+        "nullable": false
+    },
+    "distinct": {
+        "tipo": "boolean",
+        "nullable": false
+    },
+    "url": {
+        "tipo": "string",
+        "nullable": false
+    },
+    "payload_id": {
+        "tipo": "integer",
+        "nullable": false
+    },
+    "author_email": {
+        "tipo": "string",
+        "nullable": false
+    },
+    "author_name": {
+        "tipo": "string",
+        "nullable": false
+    }
+}

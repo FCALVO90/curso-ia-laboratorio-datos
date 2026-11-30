@@ -1,0 +1,23 @@
+{
+    "practica": "H4 Wine Quality",
+    "semilla": 42,
+    "metodo": "GroupShuffleSplit",
+    "estrategia": "Agrupacion de registros identicos antes de la particion",
+    "registros_originales": 6497,
+    "grupos_unicos": 5320,
+    "duplicados_adicionales": 1177,
+    "train": {
+        "registros": 4554,
+        "porcentaje": 70.09
+    },
+    "validation": {
+        "registros": 977,
+        "porcentaje": 15.04
+    },
+    "test": {
+        "registros": 966,
+        "porcentaje": 14.87
+    },
+    "sin_solapamiento_de_grupos": true,
+    "todos_los_registros_asignados": true
+}

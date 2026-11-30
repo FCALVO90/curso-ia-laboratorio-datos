@@ -1,6 +1,6 @@
 {
   "dataset": "Wine Quality",
-  "fecha_ejecucion": "2026-11-18T21:37:56",
+  "fecha_ejecucion": "2026-11-23T17:32:27",
   "entrada": {
     "red": "datos/raw/wine/winequality-red.csv",
     "white": "datos/raw/wine/winequality-white.csv"

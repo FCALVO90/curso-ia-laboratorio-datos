@@ -1,7 +1,7 @@
 ========================================================================
 ANALISIS MOVIELENS DESDE POSTGRESQL
 ========================================================================
-Inicio: 2026-11-18T22:38:28
+Inicio: 2026-11-23T18:08:15
 Base: curso_ia
 Conexion PostgreSQL: OK
 
@@ -97,4 +97,4 @@ VALIDACION COMPLETA: True
 ANALISIS COMPLETADO
 CSV: salidas/movielens/python/csv
 JSON: salidas/movielens/python/json
-Fin: 2026-11-18T22:38:28
+Fin: 2026-11-23T18:08:15

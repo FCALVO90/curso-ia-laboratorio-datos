@@ -1,0 +1,13 @@
+{
+  "inicio_utc": "2026-11-24T17:49:36.881024+00:00",
+  "filas": 6497,
+  "duplicados_predictores": 1177,
+  "particiones": {
+    "train": 3887,
+    "validation": 1318,
+    "test": 1292
+  },
+  "fuente_lectura": "PostgreSQL",
+  "destino_persistencia": "PostgreSQL",
+  "directorio_resultados": "/home/ces/curso_ia/salidas/h4_wine/python"
+}

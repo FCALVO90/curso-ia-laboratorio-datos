@@ -1,8 +1,8 @@
 ========================================================================
 INSPECCION DATASET PENGUINS
 ========================================================================
-Inicio: 2026-11-18T21:48:31
-Repositorio: /home/fcqdevadmin/curso_ia
+Inicio: 2026-11-23T16:44:23
+Repositorio: /home/ces/curso_ia
 
 DIMENSIONES
 penguins.csv:     344 x 8
@@ -43,5 +43,5 @@ LOG:  salidas/penguins/python/logs/01_inspeccionar_penguins.log
 No se ha modificado ningun fichero RAW.
 Todavia no se ha imputado ni eliminado ninguna observacion.
 
-Fin: 2026-11-18T21:48:31
+Fin: 2026-11-23T16:44:23
 ========================================================================

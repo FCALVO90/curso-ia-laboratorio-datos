@@ -1,0 +1,29 @@
+{
+  "practica": "H4 Wine Quality",
+  "fuente": "postgresql",
+  "total_registros": 6497,
+  "total_grupos": 5320,
+  "semilla_particiones": 42,
+  "particiones": [
+    {
+      "particion": "train",
+      "registros": 3897,
+      "grupos": 3191,
+      "calidad_media": 5.805
+    },
+    {
+      "particion": "validation",
+      "registros": 1300,
+      "grupos": 1065,
+      "calidad_media": 5.8262
+    },
+    {
+      "particion": "test",
+      "registros": 1300,
+      "grupos": 1064,
+      "calidad_media": 5.8508
+    }
+  ],
+  "validacion_antifuga": "OK: grupos disjuntos entre train/validation/test",
+  "mapa_particiones": "/home/ces/curso_ia/salidas/h4_wine/python/csv/particiones_wine.csv"
+}

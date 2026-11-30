@@ -1,8 +1,8 @@
 ========================================================================
 LIMPIEZA Y PREPARACION DATASET PENGUINS
 ========================================================================
-Inicio: 2026-11-18T21:54:10
-Repositorio: /home/fcqdevadmin/curso_ia
+Inicio: 2026-11-23T17:32:27
+Repositorio: /home/ces/curso_ia
 
 SITUACION INICIAL
 Filas: 344
@@ -25,5 +25,5 @@ Incidencias de rangos: 0
 
 RAW NO MODIFICADO.
 No se ha realizado ninguna imputacion.
-Fin: 2026-11-18T21:54:10
+Fin: 2026-11-23T17:32:27
 ========================================================================

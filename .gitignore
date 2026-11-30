@@ -102,3 +102,7 @@ Thumbs.db
 .env.credentials.local
 
 !.env.credentials.example
+/src/r/salidas/
+/nohup.out
+/env/
+/datos/raw/github_archive/

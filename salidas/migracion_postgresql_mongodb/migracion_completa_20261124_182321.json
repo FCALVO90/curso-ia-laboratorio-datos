@@ -1,0 +1,2496 @@
+{
+    "fecha": "2026-11-24T18:23:21.129554",
+    "origen": {
+        "motor": "PostgreSQL",
+        "base": "curso_ia"
+    },
+    "destino": {
+        "motor": "MongoDB",
+        "base": "curso_ia_mirror"
+    },
+    "total_objetos": 32,
+    "total_registros": 40973106,
+    "objetos_correctos": 32,
+    "objetos": [
+        {
+            "esquema": "aire_madrid",
+            "objeto": "mediciones_diarias",
+            "tipo": "tabla",
+            "coleccion": "aire_madrid__mediciones_diarias",
+            "coleccion_staging": "__staging__aire_madrid__mediciones_diarias",
+            "registros_postgresql": 42273,
+            "registros_mongodb": 42273,
+            "columnas": [
+                {
+                    "column_name": "provincia",
+                    "data_type": "character varying(2)",
+                    "ordinal_position": 1
+                },
+                {
+                    "column_name": "municipio",
+                    "data_type": "character varying(3)",
+                    "ordinal_position": 2
+                },
+                {
+                    "column_name": "estacion",
+                    "data_type": "integer",
+                    "ordinal_position": 3
+                },
+                {
+                    "column_name": "magnitud",
+                    "data_type": "integer",
+                    "ordinal_position": 4
+                },
+                {
+                    "column_name": "punto_muestreo",
+                    "data_type": "character varying(30)",
+                    "ordinal_position": 5
+                },
+                {
+                    "column_name": "anio",
+                    "data_type": "integer",
+                    "ordinal_position": 6
+                },
+                {
+                    "column_name": "mes",
+                    "data_type": "integer",
+                    "ordinal_position": 7
+                },
+                {
+                    "column_name": "dia",
+                    "data_type": "integer",
+                    "ordinal_position": 8
+                },
+                {
+                    "column_name": "fecha",
+                    "data_type": "date",
+                    "ordinal_position": 9
+                },
+                {
+                    "column_name": "valor",
+                    "data_type": "numeric",
+                    "ordinal_position": 10
+                },
+                {
+                    "column_name": "indicador_validez",
+                    "data_type": "character(1)",
+                    "ordinal_position": 11
+                },
+                {
+                    "column_name": "es_atipico_iqr",
+                    "data_type": "boolean",
+                    "ordinal_position": 12
+                }
+            ],
+            "clave_primaria": [
+                "provincia",
+                "municipio",
+                "estacion",
+                "magnitud",
+                "punto_muestreo",
+                "fecha"
+            ],
+            "definicion_sql": null,
+            "estado": "OK",
+            "fecha_migracion": "2026-11-24T17:09:56.582174"
+        },
+        {
+            "esquema": "aire_madrid",
+            "objeto": "vw_atipicos",
+            "tipo": "vista",
+            "coleccion": "aire_madrid__vw_atipicos",
+            "coleccion_staging": "__staging__aire_madrid__vw_atipicos",
+            "registros_postgresql": 11,
+            "registros_mongodb": 11,
+            "columnas": [
+                {
+                    "column_name": "magnitud",
+                    "data_type": "integer",
+                    "ordinal_position": 1
+                },
+                {
+                    "column_name": "registros",
+                    "data_type": "bigint",
+                    "ordinal_position": 2
+                },
+                {
+                    "column_name": "atipicos",
+                    "data_type": "bigint",
+                    "ordinal_position": 3
+                },
+                {
+                    "column_name": "no_atipicos",
+                    "data_type": "bigint",
+                    "ordinal_position": 4
+                },
+                {
+                    "column_name": "porcentaje_atipicos",
+                    "data_type": "numeric",
+                    "ordinal_position": 5
+                }
+            ],
+            "clave_primaria": [],
+            "definicion_sql": " SELECT magnitud,\n    count(*) AS registros,\n    count(*) FILTER (WHERE es_atipico_iqr) AS atipicos,\n    count(*) FILTER (WHERE NOT es_atipico_iqr) AS no_atipicos,\n    round(100.0 * count(*) FILTER (WHERE es_atipico_iqr)::numeric / NULLIF(count(*), 0)::numeric, 4) AS porcentaje_atipicos\n   FROM aire_madrid.mediciones_diarias\n  GROUP BY magnitud;",
+            "estado": "OK",
+            "fecha_migracion": "2026-11-24T17:09:56.594968"
+        },
+        {
+            "esquema": "aire_madrid",
+            "objeto": "vw_calidad_datos",
+            "tipo": "vista",
+            "coleccion": "aire_madrid__vw_calidad_datos",
+            "coleccion_staging": "__staging__aire_madrid__vw_calidad_datos",
+            "registros_postgresql": 1,
+            "registros_mongodb": 1,
+            "columnas": [
+                {
+                    "column_name": "registros",
+                    "data_type": "bigint",
+                    "ordinal_position": 1
+                },
+                {
+                    "column_name": "nulos_provincia",
+                    "data_type": "bigint",
+                    "ordinal_position": 2
+                },
+                {
+                    "column_name": "nulos_municipio",
+                    "data_type": "bigint",
+                    "ordinal_position": 3
+                },
+                {
+                    "column_name": "nulos_estacion",
+                    "data_type": "bigint",
+                    "ordinal_position": 4
+                },
+                {
+                    "column_name": "nulos_magnitud",
+                    "data_type": "bigint",
+                    "ordinal_position": 5
+                },
+                {
+                    "column_name": "nulos_punto_muestreo",
+                    "data_type": "bigint",
+                    "ordinal_position": 6
+                },
+                {
+                    "column_name": "nulos_fecha",
+                    "data_type": "bigint",
+                    "ordinal_position": 7
+                },
+                {
+                    "column_name": "nulos_valor",
+                    "data_type": "bigint",
+                    "ordinal_position": 8
+                },
+                {
+                    "column_name": "indicadores_no_validos",
+                    "data_type": "bigint",
+                    "ordinal_position": 9
+                },
+                {
+                    "column_name": "valores_negativos",
+                    "data_type": "bigint",
+                    "ordinal_position": 10
+                },
+                {
+                    "column_name": "atipicos_iqr",
+                    "data_type": "bigint",
+                    "ordinal_position": 11
+                },
+                {
+                    "column_name": "porcentaje_atipicos",
+                    "data_type": "numeric",
+                    "ordinal_position": 12
+                }
+            ],
+            "clave_primaria": [],
+            "definicion_sql": " SELECT count(*) AS registros,\n    count(*) FILTER (WHERE provincia IS NULL) AS nulos_provincia,\n    count(*) FILTER (WHERE municipio IS NULL) AS nulos_municipio,\n    count(*) FILTER (WHERE estacion IS NULL) AS nulos_estacion,\n    count(*) FILTER (WHERE magnitud IS NULL) AS nulos_magnitud,\n    count(*) FILTER (WHERE punto_muestreo IS NULL) AS nulos_punto_muestreo,\n    count(*) FILTER (WHERE fecha IS NULL) AS nulos_fecha,\n    count(*) FILTER (WHERE valor IS NULL) AS nulos_valor,\n    count(*) FILTER (WHERE indicador_validez <> 'V'::bpchar) AS indicadores_no_validos,\n    count(*) FILTER (WHERE valor < 0::numeric) AS valores_negativos,\n    count(*) FILTER (WHERE es_atipico_iqr) AS atipicos_iqr,\n    round(100.0 * count(*) FILTER (WHERE es_atipico_iqr)::numeric / NULLIF(count(*), 0)::numeric, 4) AS porcentaje_atipicos\n   FROM aire_madrid.mediciones_diarias;",
+            "estado": "OK",
+            "fecha_migracion": "2026-11-24T17:09:56.613928"
+        },
+        {
+            "esquema": "aire_madrid",
+            "objeto": "vw_evolucion_mensual",
+            "tipo": "vista",
+            "coleccion": "aire_madrid__vw_evolucion_mensual",
+            "coleccion_staging": "__staging__aire_madrid__vw_evolucion_mensual",
+            "registros_postgresql": 121,
+            "registros_mongodb": 121,
+            "columnas": [
+                {
+                    "column_name": "anio",
+                    "data_type": "integer",
+                    "ordinal_position": 1
+                },
+                {
+                    "column_name": "mes",
+                    "data_type": "integer",
+                    "ordinal_position": 2
+                },
+                {
+                    "column_name": "magnitud",
+                    "data_type": "integer",
+                    "ordinal_position": 3
+                },
+                {
+                    "column_name": "registros",
+                    "data_type": "bigint",
+                    "ordinal_position": 4
+                },
+                {
+                    "column_name": "estaciones",
+                    "data_type": "bigint",
+                    "ordinal_position": 5
+                },
+                {
+                    "column_name": "media",
+                    "data_type": "numeric",
+                    "ordinal_position": 6
+                },
+                {
+                    "column_name": "mediana",
+                    "data_type": "numeric",
+                    "ordinal_position": 7
+                },
+                {
+                    "column_name": "minimo",
+                    "data_type": "numeric",
+                    "ordinal_position": 8
+                },
+                {
+                    "column_name": "maximo",
+                    "data_type": "numeric",
+                    "ordinal_position": 9
+                },
+                {
+                    "column_name": "atipicos_iqr",
+                    "data_type": "bigint",
+                    "ordinal_position": 10
+                }
+            ],
+            "clave_primaria": [],
+            "definicion_sql": " SELECT anio,\n    mes,\n    magnitud,\n    count(*) AS registros,\n    count(DISTINCT estacion) AS estaciones,\n    round(avg(valor), 4) AS media,\n    round(percentile_cont(0.50::double precision) WITHIN GROUP (ORDER BY (valor::double precision))::numeric, 4) AS mediana,\n    min(valor) AS minimo,\n    max(valor) AS maximo,\n    count(*) FILTER (WHERE es_atipico_iqr) AS atipicos_iqr\n   FROM aire_madrid.mediciones_diarias\n  GROUP BY anio, mes, magnitud;",
+            "estado": "OK",
+            "fecha_migracion": "2026-11-24T17:09:56.649305"
+        },
+        {
+            "esquema": "aire_madrid",
+            "objeto": "vw_ranking_estaciones",
+            "tipo": "vista",
+            "coleccion": "aire_madrid__vw_ranking_estaciones",
+            "coleccion_staging": "__staging__aire_madrid__vw_ranking_estaciones",
+            "registros_postgresql": 131,
+            "registros_mongodb": 131,
+            "columnas": [
+                {
+                    "column_name": "magnitud",
+                    "data_type": "integer",
+                    "ordinal_position": 1
+                },
+                {
+                    "column_name": "estacion",
+                    "data_type": "integer",
+                    "ordinal_position": 2
+                },
+                {
+                    "column_name": "registros",
+                    "data_type": "bigint",
+                    "ordinal_position": 3
+                },
+                {
+                    "column_name": "media",
+                    "data_type": "numeric",
+                    "ordinal_position": 4
+                },
+                {
+                    "column_name": "mediana",
+                    "data_type": "numeric",
+                    "ordinal_position": 5
+                },
+                {
+                    "column_name": "maximo",
+                    "data_type": "numeric",
+                    "ordinal_position": 6
+                },
+                {
+                    "column_name": "atipicos_iqr",
+                    "data_type": "bigint",
+                    "ordinal_position": 7
+                },
+                {
+                    "column_name": "ranking_media_magnitud",
+                    "data_type": "bigint",
+                    "ordinal_position": 8
+                }
+            ],
+            "clave_primaria": [],
+            "definicion_sql": " WITH resumen AS (\n         SELECT mediciones_diarias.magnitud,\n            mediciones_diarias.estacion,\n            count(*) AS registros,\n            round(avg(mediciones_diarias.valor), 4) AS media,\n            round(percentile_cont(0.50::double precision) WITHIN GROUP (ORDER BY (mediciones_diarias.valor::double precision))::numeric, 4) AS mediana,\n            max(mediciones_diarias.valor) AS maximo,\n            count(*) FILTER (WHERE mediciones_diarias.es_atipico_iqr) AS atipicos_iqr\n           FROM aire_madrid.mediciones_diarias\n          GROUP BY mediciones_diarias.magnitud, mediciones_diarias.estacion\n        )\n SELECT magnitud,\n    estacion,\n    registros,\n    media,\n    mediana,\n    maximo,\n    atipicos_iqr,\n    dense_rank() OVER (PARTITION BY magnitud ORDER BY media DESC) AS ranking_media_magnitud\n   FROM resumen;",
+            "estado": "OK",
+            "fecha_migracion": "2026-11-24T17:09:56.674427"
+        },
+        {
+            "esquema": "aire_madrid",
+            "objeto": "vw_resumen_magnitudes",
+            "tipo": "vista",
+            "coleccion": "aire_madrid__vw_resumen_magnitudes",
+            "coleccion_staging": "__staging__aire_madrid__vw_resumen_magnitudes",
+            "registros_postgresql": 11,
+            "registros_mongodb": 11,
+            "columnas": [
+                {
+                    "column_name": "magnitud",
+                    "data_type": "integer",
+                    "ordinal_position": 1
+                },
+                {
+                    "column_name": "registros",
+                    "data_type": "bigint",
+                    "ordinal_position": 2
+                },
+                {
+                    "column_name": "estaciones",
+                    "data_type": "bigint",
+                    "ordinal_position": 3
+                },
+                {
+                    "column_name": "puntos_muestreo",
+                    "data_type": "bigint",
+                    "ordinal_position": 4
+                },
+                {
+                    "column_name": "media",
+                    "data_type": "numeric",
+                    "ordinal_position": 5
+                },
+                {
+                    "column_name": "desviacion",
+                    "data_type": "numeric",
+                    "ordinal_position": 6
+                },
+                {
+                    "column_name": "minimo",
+                    "data_type": "numeric",
+                    "ordinal_position": 7
+                },
+                {
+                    "column_name": "q1",
+                    "data_type": "numeric",
+                    "ordinal_position": 8
+                },
+                {
+                    "column_name": "mediana",
+                    "data_type": "numeric",
+                    "ordinal_position": 9
+                },
+                {
+                    "column_name": "q3",
+                    "data_type": "numeric",
+                    "ordinal_position": 10
+                },
+                {
+                    "column_name": "maximo",
+                    "data_type": "numeric",
+                    "ordinal_position": 11
+                },
+                {
+                    "column_name": "atipicos_iqr",
+                    "data_type": "bigint",
+                    "ordinal_position": 12
+                },
+                {
+                    "column_name": "porcentaje_atipicos",
+                    "data_type": "numeric",
+                    "ordinal_position": 13
+                }
+            ],
+            "clave_primaria": [],
+            "definicion_sql": " SELECT magnitud,\n    count(*) AS registros,\n    count(DISTINCT estacion) AS estaciones,\n    count(DISTINCT punto_muestreo) AS puntos_muestreo,\n    round(avg(valor), 4) AS media,\n    round(stddev_samp(valor), 4) AS desviacion,\n    min(valor) AS minimo,\n    round(percentile_cont(0.25::double precision) WITHIN GROUP (ORDER BY (valor::double precision))::numeric, 4) AS q1,\n    round(percentile_cont(0.50::double precision) WITHIN GROUP (ORDER BY (valor::double precision))::numeric, 4) AS mediana,\n    round(percentile_cont(0.75::double precision) WITHIN GROUP (ORDER BY (valor::double precision))::numeric, 4) AS q3,\n    max(valor) AS maximo,\n    count(*) FILTER (WHERE es_atipico_iqr) AS atipicos_iqr,\n    round(100.0 * count(*) FILTER (WHERE es_atipico_iqr)::numeric / NULLIF(count(*), 0)::numeric, 4) AS porcentaje_atipicos\n   FROM aire_madrid.mediciones_diarias\n  GROUP BY magnitud;",
+            "estado": "OK",
+            "fecha_migracion": "2026-11-24T17:09:56.704451"
+        },
+        {
+            "esquema": "movielens",
+            "objeto": "genres",
+            "tipo": "tabla",
+            "coleccion": "movielens__genres",
+            "coleccion_staging": "__staging__movielens__genres",
+            "registros_postgresql": 20,
+            "registros_mongodb": 20,
+            "columnas": [
+                {
+                    "column_name": "genre_id",
+                    "data_type": "integer",
+                    "ordinal_position": 1
+                },
+                {
+                    "column_name": "genre",
+                    "data_type": "text",
+                    "ordinal_position": 2
+                }
+            ],
+            "clave_primaria": [
+                "genre_id"
+            ],
+            "definicion_sql": null,
+            "estado": "OK",
+            "fecha_migracion": "2026-11-24T17:09:56.722692"
+        },
+        {
+            "esquema": "movielens",
+            "objeto": "links",
+            "tipo": "tabla",
+            "coleccion": "movielens__links",
+            "coleccion_staging": "__staging__movielens__links",
+            "registros_postgresql": 9742,
+            "registros_mongodb": 9742,
+            "columnas": [
+                {
+                    "column_name": "movie_id",
+                    "data_type": "bigint",
+                    "ordinal_position": 1
+                },
+                {
+                    "column_name": "imdb_id",
+                    "data_type": "bigint",
+                    "ordinal_position": 2
+                },
+                {
+                    "column_name": "tmdb_id",
+                    "data_type": "bigint",
+                    "ordinal_position": 3
+                }
+            ],
+            "clave_primaria": [
+                "movie_id"
+            ],
+            "definicion_sql": null,
+            "estado": "OK",
+            "fecha_migracion": "2026-11-24T17:09:56.814597"
+        },
+        {
+            "esquema": "movielens",
+            "objeto": "movie_genres",
+            "tipo": "tabla",
+            "coleccion": "movielens__movie_genres",
+            "coleccion_staging": "__staging__movielens__movie_genres",
+            "registros_postgresql": 22084,
+            "registros_mongodb": 22084,
+            "columnas": [
+                {
+                    "column_name": "movie_id",
+                    "data_type": "bigint",
+                    "ordinal_position": 1
+                },
+                {
+                    "column_name": "genre_id",
+                    "data_type": "integer",
+                    "ordinal_position": 2
+                }
+            ],
+            "clave_primaria": [
+                "movie_id",
+                "genre_id"
+            ],
+            "definicion_sql": null,
+            "estado": "OK",
+            "fecha_migracion": "2026-11-24T17:09:56.933260"
+        },
+        {
+            "esquema": "movielens",
+            "objeto": "movies",
+            "tipo": "tabla",
+            "coleccion": "movielens__movies",
+            "coleccion_staging": "__staging__movielens__movies",
+            "registros_postgresql": 9742,
+            "registros_mongodb": 9742,
+            "columnas": [
+                {
+                    "column_name": "movie_id",
+                    "data_type": "bigint",
+                    "ordinal_position": 1
+                },
+                {
+                    "column_name": "title",
+                    "data_type": "text",
+                    "ordinal_position": 2
+                },
+                {
+                    "column_name": "genres_original",
+                    "data_type": "text",
+                    "ordinal_position": 3
+                }
+            ],
+            "clave_primaria": [
+                "movie_id"
+            ],
+            "definicion_sql": null,
+            "estado": "OK",
+            "fecha_migracion": "2026-11-24T17:09:57.005398"
+        },
+        {
+            "esquema": "movielens",
+            "objeto": "ratings",
+            "tipo": "tabla",
+            "coleccion": "movielens__ratings",
+            "coleccion_staging": "__staging__movielens__ratings",
+            "registros_postgresql": 100836,
+            "registros_mongodb": 100836,
+            "columnas": [
+                {
+                    "column_name": "user_id",
+                    "data_type": "integer",
+                    "ordinal_position": 1
+                },
+                {
+                    "column_name": "movie_id",
+                    "data_type": "bigint",
+                    "ordinal_position": 2
+                },
+                {
+                    "column_name": "rating",
+                    "data_type": "numeric(2,1)",
+                    "ordinal_position": 3
+                },
+                {
+                    "column_name": "rating_timestamp",
+                    "data_type": "bigint",
+                    "ordinal_position": 4
+                }
+            ],
+            "clave_primaria": [
+                "user_id",
+                "movie_id"
+            ],
+            "definicion_sql": null,
+            "estado": "OK",
+            "fecha_migracion": "2026-11-24T17:09:57.809095"
+        },
+        {
+            "esquema": "movielens",
+            "objeto": "tags",
+            "tipo": "tabla",
+            "coleccion": "movielens__tags",
+            "coleccion_staging": "__staging__movielens__tags",
+            "registros_postgresql": 3683,
+            "registros_mongodb": 3683,
+            "columnas": [
+                {
+                    "column_name": "tag_id",
+                    "data_type": "bigint",
+                    "ordinal_position": 1
+                },
+                {
+                    "column_name": "user_id",
+                    "data_type": "integer",
+                    "ordinal_position": 2
+                },
+                {
+                    "column_name": "movie_id",
+                    "data_type": "bigint",
+                    "ordinal_position": 3
+                },
+                {
+                    "column_name": "tag",
+                    "data_type": "text",
+                    "ordinal_position": 4
+                },
+                {
+                    "column_name": "tag_timestamp",
+                    "data_type": "bigint",
+                    "ordinal_position": 5
+                }
+            ],
+            "clave_primaria": [
+                "tag_id"
+            ],
+            "definicion_sql": null,
+            "estado": "OK",
+            "fecha_migracion": "2026-11-24T17:09:57.847253"
+        },
+        {
+            "esquema": "movielens",
+            "objeto": "vw_peliculas_ratings",
+            "tipo": "vista",
+            "coleccion": "movielens__vw_peliculas_ratings",
+            "coleccion_staging": "__staging__movielens__vw_peliculas_ratings",
+            "registros_postgresql": 9742,
+            "registros_mongodb": 9742,
+            "columnas": [
+                {
+                    "column_name": "movie_id",
+                    "data_type": "bigint",
+                    "ordinal_position": 1
+                },
+                {
+                    "column_name": "title",
+                    "data_type": "text",
+                    "ordinal_position": 2
+                },
+                {
+                    "column_name": "generos",
+                    "data_type": "text",
+                    "ordinal_position": 3
+                },
+                {
+                    "column_name": "numero_ratings",
+                    "data_type": "bigint",
+                    "ordinal_position": 4
+                },
+                {
+                    "column_name": "usuarios_distintos",
+                    "data_type": "bigint",
+                    "ordinal_position": 5
+                },
+                {
+                    "column_name": "rating_medio",
+                    "data_type": "numeric",
+                    "ordinal_position": 6
+                },
+                {
+                    "column_name": "rating_minimo",
+                    "data_type": "numeric",
+                    "ordinal_position": 7
+                },
+                {
+                    "column_name": "rating_maximo",
+                    "data_type": "numeric",
+                    "ordinal_position": 8
+                },
+                {
+                    "column_name": "desviacion_rating",
+                    "data_type": "numeric",
+                    "ordinal_position": 9
+                },
+                {
+                    "column_name": "ratings_positivos",
+                    "data_type": "bigint",
+                    "ordinal_position": 10
+                },
+                {
+                    "column_name": "ratings_bajos",
+                    "data_type": "bigint",
+                    "ordinal_position": 11
+                }
+            ],
+            "clave_primaria": [],
+            "definicion_sql": " SELECT m.movie_id,\n    m.title,\n    m.genres_original AS generos,\n    count(r.rating) AS numero_ratings,\n    count(DISTINCT r.user_id) AS usuarios_distintos,\n    round(avg(r.rating), 4) AS rating_medio,\n    round(min(r.rating), 2) AS rating_minimo,\n    round(max(r.rating), 2) AS rating_maximo,\n    round(stddev_pop(r.rating), 4) AS desviacion_rating,\n    count(*) FILTER (WHERE r.rating >= 4.0) AS ratings_positivos,\n    count(*) FILTER (WHERE r.rating <= 2.0) AS ratings_bajos\n   FROM movielens.movies m\n     LEFT JOIN movielens.ratings r ON m.movie_id = r.movie_id\n  GROUP BY m.movie_id, m.title, m.genres_original;",
+            "estado": "OK",
+            "fecha_migracion": "2026-11-24T17:09:58.100765"
+        },
+        {
+            "esquema": "nyc_taxi",
+            "objeto": "mv_dashboard_ejecutivo_2024",
+            "tipo": "vista_materializada",
+            "coleccion": "nyc_taxi__mv_dashboard_ejecutivo_2024",
+            "coleccion_staging": "__staging__nyc_taxi__mv_dashboard_ejecutivo_2024",
+            "registros_postgresql": 908,
+            "registros_mongodb": 908,
+            "columnas": [
+                {
+                    "column_name": "mes",
+                    "data_type": "date",
+                    "ordinal_position": 1
+                },
+                {
+                    "column_name": "mes_num",
+                    "data_type": "integer",
+                    "ordinal_position": 2
+                },
+                {
+                    "column_name": "periodo",
+                    "data_type": "text",
+                    "ordinal_position": 3
+                },
+                {
+                    "column_name": "nombre_mes",
+                    "data_type": "text",
+                    "ordinal_position": 4
+                },
+                {
+                    "column_name": "borough",
+                    "data_type": "text",
+                    "ordinal_position": 5
+                },
+                {
+                    "column_name": "proveedor_id",
+                    "data_type": "integer",
+                    "ordinal_position": 6
+                },
+                {
+                    "column_name": "proveedor",
+                    "data_type": "text",
+                    "ordinal_position": 7
+                },
+                {
+                    "column_name": "tipo_pago_id",
+                    "data_type": "bigint",
+                    "ordinal_position": 8
+                },
+                {
+                    "column_name": "tipo_pago",
+                    "data_type": "text",
+                    "ordinal_position": 9
+                },
+                {
+                    "column_name": "numero_viajes",
+                    "data_type": "bigint",
+                    "ordinal_position": 10
+                },
+                {
+                    "column_name": "viajes_con_propina",
+                    "data_type": "bigint",
+                    "ordinal_position": 11
+                },
+                {
+                    "column_name": "suma_importe_total",
+                    "data_type": "double precision",
+                    "ordinal_position": 12
+                },
+                {
+                    "column_name": "suma_distancia",
+                    "data_type": "double precision",
+                    "ordinal_position": 13
+                },
+                {
+                    "column_name": "suma_duracion_min",
+                    "data_type": "double precision",
+                    "ordinal_position": 14
+                },
+                {
+                    "column_name": "suma_propina",
+                    "data_type": "double precision",
+                    "ordinal_position": 15
+                },
+                {
+                    "column_name": "suma_pasajeros",
+                    "data_type": "double precision",
+                    "ordinal_position": 16
+                },
+                {
+                    "column_name": "registros_importe",
+                    "data_type": "bigint",
+                    "ordinal_position": 17
+                },
+                {
+                    "column_name": "registros_distancia",
+                    "data_type": "bigint",
+                    "ordinal_position": 18
+                },
+                {
+                    "column_name": "registros_duracion",
+                    "data_type": "bigint",
+                    "ordinal_position": 19
+                },
+                {
+                    "column_name": "registros_propina",
+                    "data_type": "bigint",
+                    "ordinal_position": 20
+                },
+                {
+                    "column_name": "registros_pasajeros",
+                    "data_type": "bigint",
+                    "ordinal_position": 21
+                }
+            ],
+            "clave_primaria": [],
+            "definicion_sql": " SELECT date_trunc('month'::text, tpep_pickup_datetime)::date AS mes,\n    EXTRACT(month FROM tpep_pickup_datetime)::integer AS mes_num,\n    to_char(tpep_pickup_datetime, 'YYYY-MM'::text) AS periodo,\n        CASE EXTRACT(month FROM tpep_pickup_datetime)::integer\n            WHEN 1 THEN 'Enero'::text\n            WHEN 2 THEN 'Febrero'::text\n            WHEN 3 THEN 'Marzo'::text\n            WHEN 4 THEN 'Abril'::text\n            WHEN 5 THEN 'Mayo'::text\n            WHEN 6 THEN 'Junio'::text\n            WHEN 7 THEN 'Julio'::text\n            WHEN 8 THEN 'Agosto'::text\n            WHEN 9 THEN 'Septiembre'::text\n            WHEN 10 THEN 'Octubre'::text\n            WHEN 11 THEN 'Noviembre'::text\n            WHEN 12 THEN 'Diciembre'::text\n            ELSE NULL::text\n        END AS nombre_mes,\n    COALESCE(borough_origen, 'Desconocido'::text) AS borough,\n    COALESCE(vendor_id, '-1'::integer) AS proveedor_id,\n        CASE COALESCE(vendor_id, '-1'::integer)\n            WHEN 1 THEN 'Creative Mobile Technologies'::text\n            WHEN 2 THEN 'Curb Mobility'::text\n            WHEN 6 THEN 'Myle Technologies'::text\n            WHEN 7 THEN 'Helix'::text\n            ELSE 'Proveedor desconocido'::text\n        END AS proveedor,\n    COALESCE(payment_type, '-1'::integer::bigint) AS tipo_pago_id,\n        CASE COALESCE(payment_type, '-1'::integer::bigint)\n            WHEN 0 THEN 'Flex Fare'::text\n            WHEN 1 THEN 'Tarjeta'::text\n            WHEN 2 THEN 'Efectivo'::text\n            WHEN 3 THEN 'Sin cargo'::text\n            WHEN 4 THEN 'Disputa'::text\n            WHEN 5 THEN 'Desconocido'::text\n            WHEN 6 THEN 'Viaje anulado'::text\n            ELSE 'Pago desconocido'::text\n        END AS tipo_pago,\n    count(*) AS numero_viajes,\n    count(*) FILTER (WHERE tip_amount > 0::double precision) AS viajes_con_propina,\n    sum(total_amount) AS suma_importe_total,\n    sum(trip_distance) AS suma_distancia,\n    sum(duracion_min) AS suma_duracion_min,\n    sum(tip_amount) AS suma_propina,\n    sum(passenger_count) AS suma_pasajeros,\n    count(total_amount) AS registros_importe,\n    count(trip_distance) AS registros_distancia,\n    count(duracion_min) AS registros_duracion,\n    count(tip_amount) AS registros_propina,\n    count(passenger_count) AS registros_pasajeros\n   FROM nyc_taxi.viajes_limpios\n  WHERE tpep_pickup_datetime >= '2024-01-01 00:00:00'::timestamp without time zone AND tpep_pickup_datetime < '2025-01-01 00:00:00'::timestamp without time zone\n  GROUP BY (date_trunc('month'::text, tpep_pickup_datetime)::date), (EXTRACT(month FROM tpep_pickup_datetime)::integer), (to_char(tpep_pickup_datetime, 'YYYY-MM'::text)), (\n        CASE EXTRACT(month FROM tpep_pickup_datetime)::integer\n            WHEN 1 THEN 'Enero'::text\n            WHEN 2 THEN 'Febrero'::text\n            WHEN 3 THEN 'Marzo'::text\n            WHEN 4 THEN 'Abril'::text\n            WHEN 5 THEN 'Mayo'::text\n            WHEN 6 THEN 'Junio'::text\n            WHEN 7 THEN 'Julio'::text\n            WHEN 8 THEN 'Agosto'::text\n            WHEN 9 THEN 'Septiembre'::text\n            WHEN 10 THEN 'Octubre'::text\n            WHEN 11 THEN 'Noviembre'::text\n            WHEN 12 THEN 'Diciembre'::text\n            ELSE NULL::text\n        END), (COALESCE(borough_origen, 'Desconocido'::text)), (COALESCE(vendor_id, '-1'::integer)), (\n        CASE COALESCE(vendor_id, '-1'::integer)\n            WHEN 1 THEN 'Creative Mobile Technologies'::text\n            WHEN 2 THEN 'Curb Mobility'::text\n            WHEN 6 THEN 'Myle Technologies'::text\n            WHEN 7 THEN 'Helix'::text\n            ELSE 'Proveedor desconocido'::text\n        END), (COALESCE(payment_type, '-1'::integer::bigint)), (\n        CASE COALESCE(payment_type, '-1'::integer::bigint)\n            WHEN 0 THEN 'Flex Fare'::text\n            WHEN 1 THEN 'Tarjeta'::text\n            WHEN 2 THEN 'Efectivo'::text\n            WHEN 3 THEN 'Sin cargo'::text\n            WHEN 4 THEN 'Disputa'::text\n            WHEN 5 THEN 'Desconocido'::text\n            WHEN 6 THEN 'Viaje anulado'::text\n            ELSE 'Pago desconocido'::text\n        END);",
+            "estado": "OK",
+            "fecha_migracion": "2026-11-24T17:09:58.123599"
+        },
+        {
+            "esquema": "nyc_taxi",
+            "objeto": "viajes_limpios",
+            "tipo": "tabla",
+            "coleccion": "nyc_taxi__viajes_limpios",
+            "coleccion_staging": "__staging__nyc_taxi__viajes_limpios",
+            "registros_postgresql": 39692181,
+            "registros_mongodb": 39692181,
+            "columnas": [
+                {
+                    "column_name": "vendor_id",
+                    "data_type": "integer",
+                    "ordinal_position": 1
+                },
+                {
+                    "column_name": "tpep_pickup_datetime",
+                    "data_type": "timestamp without time zone",
+                    "ordinal_position": 2
+                },
+                {
+                    "column_name": "tpep_dropoff_datetime",
+                    "data_type": "timestamp without time zone",
+                    "ordinal_position": 3
+                },
+                {
+                    "column_name": "passenger_count",
+                    "data_type": "double precision",
+                    "ordinal_position": 4
+                },
+                {
+                    "column_name": "trip_distance",
+                    "data_type": "double precision",
+                    "ordinal_position": 5
+                },
+                {
+                    "column_name": "ratecode_id",
+                    "data_type": "double precision",
+                    "ordinal_position": 6
+                },
+                {
+                    "column_name": "store_and_fwd_flag",
+                    "data_type": "text",
+                    "ordinal_position": 7
+                },
+                {
+                    "column_name": "pu_location_id",
+                    "data_type": "integer",
+                    "ordinal_position": 8
+                },
+                {
+                    "column_name": "do_location_id",
+                    "data_type": "integer",
+                    "ordinal_position": 9
+                },
+                {
+                    "column_name": "payment_type",
+                    "data_type": "bigint",
+                    "ordinal_position": 10
+                },
+                {
+                    "column_name": "fare_amount",
+                    "data_type": "double precision",
+                    "ordinal_position": 11
+                },
+                {
+                    "column_name": "extra",
+                    "data_type": "double precision",
+                    "ordinal_position": 12
+                },
+                {
+                    "column_name": "mta_tax",
+                    "data_type": "double precision",
+                    "ordinal_position": 13
+                },
+                {
+                    "column_name": "tip_amount",
+                    "data_type": "double precision",
+                    "ordinal_position": 14
+                },
+                {
+                    "column_name": "tolls_amount",
+                    "data_type": "double precision",
+                    "ordinal_position": 15
+                },
+                {
+                    "column_name": "improvement_surcharge",
+                    "data_type": "double precision",
+                    "ordinal_position": 16
+                },
+                {
+                    "column_name": "total_amount",
+                    "data_type": "double precision",
+                    "ordinal_position": 17
+                },
+                {
+                    "column_name": "congestion_surcharge",
+                    "data_type": "double precision",
+                    "ordinal_position": 18
+                },
+                {
+                    "column_name": "airport_fee",
+                    "data_type": "double precision",
+                    "ordinal_position": 19
+                },
+                {
+                    "column_name": "duracion_min",
+                    "data_type": "double precision",
+                    "ordinal_position": 20
+                },
+                {
+                    "column_name": "velocidad_mph",
+                    "data_type": "double precision",
+                    "ordinal_position": 21
+                },
+                {
+                    "column_name": "fecha",
+                    "data_type": "timestamp without time zone",
+                    "ordinal_position": 22
+                },
+                {
+                    "column_name": "hora",
+                    "data_type": "integer",
+                    "ordinal_position": 23
+                },
+                {
+                    "column_name": "dia_semana_num",
+                    "data_type": "integer",
+                    "ordinal_position": 24
+                },
+                {
+                    "column_name": "dia_semana",
+                    "data_type": "text",
+                    "ordinal_position": 25
+                },
+                {
+                    "column_name": "fin_semana",
+                    "data_type": "boolean",
+                    "ordinal_position": 26
+                },
+                {
+                    "column_name": "mes_origen",
+                    "data_type": "text",
+                    "ordinal_position": 27
+                },
+                {
+                    "column_name": "archivo_origen",
+                    "data_type": "text",
+                    "ordinal_position": 28
+                },
+                {
+                    "column_name": "borough_origen",
+                    "data_type": "text",
+                    "ordinal_position": 29
+                },
+                {
+                    "column_name": "zona_origen",
+                    "data_type": "text",
+                    "ordinal_position": 30
+                },
+                {
+                    "column_name": "zona_servicio_origen",
+                    "data_type": "text",
+                    "ordinal_position": 31
+                },
+                {
+                    "column_name": "borough_destino",
+                    "data_type": "text",
+                    "ordinal_position": 32
+                },
+                {
+                    "column_name": "zona_destino",
+                    "data_type": "text",
+                    "ordinal_position": 33
+                },
+                {
+                    "column_name": "zona_servicio_destino",
+                    "data_type": "text",
+                    "ordinal_position": 34
+                }
+            ],
+            "clave_primaria": [],
+            "definicion_sql": null,
+            "estado": "OK",
+            "fecha_migracion": "2026-11-24T17:23:07.882898"
+        },
+        {
+            "esquema": "nyc_taxi",
+            "objeto": "zonas_taxi",
+            "tipo": "tabla",
+            "coleccion": "nyc_taxi__zonas_taxi",
+            "coleccion_staging": "__staging__nyc_taxi__zonas_taxi",
+            "registros_postgresql": 265,
+            "registros_mongodb": 265,
+            "columnas": [
+                {
+                    "column_name": "location_id",
+                    "data_type": "bigint",
+                    "ordinal_position": 1
+                },
+                {
+                    "column_name": "borough",
+                    "data_type": "text",
+                    "ordinal_position": 2
+                },
+                {
+                    "column_name": "zona",
+                    "data_type": "text",
+                    "ordinal_position": 3
+                },
+                {
+                    "column_name": "zona_servicio",
+                    "data_type": "text",
+                    "ordinal_position": 4
+                }
+            ],
+            "clave_primaria": [],
+            "definicion_sql": null,
+            "estado": "OK",
+            "fecha_migracion": "2026-11-24T17:23:09.130534"
+        },
+        {
+            "esquema": "penguins",
+            "objeto": "observaciones",
+            "tipo": "tabla",
+            "coleccion": "penguins__observaciones",
+            "coleccion_staging": "__staging__penguins__observaciones",
+            "registros_postgresql": 344,
+            "registros_mongodb": 344,
+            "columnas": [
+                {
+                    "column_name": "penguin_id",
+                    "data_type": "bigint",
+                    "ordinal_position": 1
+                },
+                {
+                    "column_name": "species",
+                    "data_type": "text",
+                    "ordinal_position": 2
+                },
+                {
+                    "column_name": "island",
+                    "data_type": "text",
+                    "ordinal_position": 3
+                },
+                {
+                    "column_name": "bill_length_mm",
+                    "data_type": "double precision",
+                    "ordinal_position": 4
+                },
+                {
+                    "column_name": "bill_depth_mm",
+                    "data_type": "double precision",
+                    "ordinal_position": 5
+                },
+                {
+                    "column_name": "flipper_length_mm",
+                    "data_type": "double precision",
+                    "ordinal_position": 6
+                },
+                {
+                    "column_name": "body_mass_g",
+                    "data_type": "double precision",
+                    "ordinal_position": 7
+                },
+                {
+                    "column_name": "sex",
+                    "data_type": "text",
+                    "ordinal_position": 8
+                },
+                {
+                    "column_name": "year",
+                    "data_type": "integer",
+                    "ordinal_position": 9
+                },
+                {
+                    "column_name": "n_biometricas_disponibles",
+                    "data_type": "integer",
+                    "ordinal_position": 10
+                },
+                {
+                    "column_name": "biometria_completa",
+                    "data_type": "boolean",
+                    "ordinal_position": 11
+                },
+                {
+                    "column_name": "sex_informado",
+                    "data_type": "boolean",
+                    "ordinal_position": 12
+                },
+                {
+                    "column_name": "registro_completo",
+                    "data_type": "boolean",
+                    "ordinal_position": 13
+                }
+            ],
+            "clave_primaria": [
+                "penguin_id"
+            ],
+            "definicion_sql": null,
+            "estado": "OK",
+            "fecha_migracion": "2026-11-24T17:23:09.207523"
+        },
+        {
+            "esquema": "penguins",
+            "objeto": "vw_resumen_especie",
+            "tipo": "vista",
+            "coleccion": "penguins__vw_resumen_especie",
+            "coleccion_staging": "__staging__penguins__vw_resumen_especie",
+            "registros_postgresql": 3,
+            "registros_mongodb": 3,
+            "columnas": [
+                {
+                    "column_name": "species",
+                    "data_type": "text",
+                    "ordinal_position": 1
+                },
+                {
+                    "column_name": "registros",
+                    "data_type": "bigint",
+                    "ordinal_position": 2
+                },
+                {
+                    "column_name": "numero_islas",
+                    "data_type": "bigint",
+                    "ordinal_position": 3
+                },
+                {
+                    "column_name": "longitud_pico_media_mm",
+                    "data_type": "numeric",
+                    "ordinal_position": 4
+                },
+                {
+                    "column_name": "profundidad_pico_media_mm",
+                    "data_type": "numeric",
+                    "ordinal_position": 5
+                },
+                {
+                    "column_name": "longitud_aleta_media_mm",
+                    "data_type": "numeric",
+                    "ordinal_position": 6
+                },
+                {
+                    "column_name": "masa_media_g",
+                    "data_type": "numeric",
+                    "ordinal_position": 7
+                },
+                {
+                    "column_name": "year_medio",
+                    "data_type": "numeric",
+                    "ordinal_position": 8
+                },
+                {
+                    "column_name": "machos",
+                    "data_type": "bigint",
+                    "ordinal_position": 9
+                },
+                {
+                    "column_name": "hembras",
+                    "data_type": "bigint",
+                    "ordinal_position": 10
+                },
+                {
+                    "column_name": "registros_biometria_completa",
+                    "data_type": "bigint",
+                    "ordinal_position": 11
+                },
+                {
+                    "column_name": "registros_completos",
+                    "data_type": "bigint",
+                    "ordinal_position": 12
+                },
+                {
+                    "column_name": "porcentaje_registros_completos",
+                    "data_type": "numeric",
+                    "ordinal_position": 13
+                }
+            ],
+            "clave_primaria": [],
+            "definicion_sql": " SELECT species,\n    count(*) AS registros,\n    count(DISTINCT island) AS numero_islas,\n    round(avg(bill_length_mm)::numeric, 2) AS longitud_pico_media_mm,\n    round(avg(bill_depth_mm)::numeric, 2) AS profundidad_pico_media_mm,\n    round(avg(flipper_length_mm)::numeric, 2) AS longitud_aleta_media_mm,\n    round(avg(body_mass_g)::numeric, 2) AS masa_media_g,\n    round(avg(year), 2) AS year_medio,\n    count(*) FILTER (WHERE sex = 'male'::text) AS machos,\n    count(*) FILTER (WHERE sex = 'female'::text) AS hembras,\n    count(*) FILTER (WHERE biometria_completa) AS registros_biometria_completa,\n    count(*) FILTER (WHERE registro_completo) AS registros_completos,\n    round(100.0 * count(*) FILTER (WHERE registro_completo)::numeric / NULLIF(count(*), 0)::numeric, 2) AS porcentaje_registros_completos\n   FROM penguins.observaciones\n  GROUP BY species;",
+            "estado": "OK",
+            "fecha_migracion": "2026-11-24T17:23:09.406198"
+        },
+        {
+            "esquema": "retail",
+            "objeto": "online_retail_ii",
+            "tipo": "tabla",
+            "coleccion": "retail__online_retail_ii",
+            "coleccion_staging": "__staging__retail__online_retail_ii",
+            "registros_postgresql": 1067371,
+            "registros_mongodb": 1067371,
+            "columnas": [
+                {
+                    "column_name": "invoice_no",
+                    "data_type": "text",
+                    "ordinal_position": 1
+                },
+                {
+                    "column_name": "stock_code",
+                    "data_type": "text",
+                    "ordinal_position": 2
+                },
+                {
+                    "column_name": "description",
+                    "data_type": "text",
+                    "ordinal_position": 3
+                },
+                {
+                    "column_name": "quantity",
+                    "data_type": "bigint",
+                    "ordinal_position": 4
+                },
+                {
+                    "column_name": "invoice_date",
+                    "data_type": "timestamp without time zone",
+                    "ordinal_position": 5
+                },
+                {
+                    "column_name": "unit_price",
+                    "data_type": "double precision",
+                    "ordinal_position": 6
+                },
+                {
+                    "column_name": "customer_id",
+                    "data_type": "text",
+                    "ordinal_position": 7
+                },
+                {
+                    "column_name": "country",
+                    "data_type": "text",
+                    "ordinal_position": 8
+                },
+                {
+                    "column_name": "hoja_origen",
+                    "data_type": "text",
+                    "ordinal_position": 9
+                },
+                {
+                    "column_name": "is_cancelled",
+                    "data_type": "boolean",
+                    "ordinal_position": 10
+                },
+                {
+                    "column_name": "total_amount",
+                    "data_type": "double precision",
+                    "ordinal_position": 11
+                },
+                {
+                    "column_name": "invoice_year",
+                    "data_type": "bigint",
+                    "ordinal_position": 12
+                },
+                {
+                    "column_name": "invoice_month",
+                    "data_type": "bigint",
+                    "ordinal_position": 13
+                },
+                {
+                    "column_name": "invoice_day",
+                    "data_type": "bigint",
+                    "ordinal_position": 14
+                },
+                {
+                    "column_name": "invoice_hour",
+                    "data_type": "bigint",
+                    "ordinal_position": 15
+                }
+            ],
+            "clave_primaria": [],
+            "definicion_sql": null,
+            "estado": "OK",
+            "fecha_migracion": "2026-11-24T17:23:20.750794"
+        },
+        {
+            "esquema": "wine",
+            "objeto": "h4_eda_calidad",
+            "tipo": "tabla",
+            "coleccion": "wine__h4_eda_calidad",
+            "coleccion_staging": "__staging__wine__h4_eda_calidad",
+            "registros_postgresql": 13,
+            "registros_mongodb": 13,
+            "columnas": [
+                {
+                    "column_name": "tipo_vino",
+                    "data_type": "text",
+                    "ordinal_position": 1
+                },
+                {
+                    "column_name": "quality",
+                    "data_type": "bigint",
+                    "ordinal_position": 2
+                },
+                {
+                    "column_name": "registros",
+                    "data_type": "bigint",
+                    "ordinal_position": 3
+                }
+            ],
+            "clave_primaria": [],
+            "definicion_sql": null,
+            "estado": "OK",
+            "fecha_migracion": "2026-11-24T17:23:20.767485"
+        },
+        {
+            "esquema": "wine",
+            "objeto": "h4_eda_correlaciones",
+            "tipo": "tabla",
+            "coleccion": "wine__h4_eda_correlaciones",
+            "coleccion_staging": "__staging__wine__h4_eda_correlaciones",
+            "registros_postgresql": 288,
+            "registros_mongodb": 288,
+            "columnas": [
+                {
+                    "column_name": "tipo_vino",
+                    "data_type": "text",
+                    "ordinal_position": 1
+                },
+                {
+                    "column_name": "variable_1",
+                    "data_type": "text",
+                    "ordinal_position": 2
+                },
+                {
+                    "column_name": "variable_2",
+                    "data_type": "text",
+                    "ordinal_position": 3
+                },
+                {
+                    "column_name": "correlacion",
+                    "data_type": "double precision",
+                    "ordinal_position": 4
+                }
+            ],
+            "clave_primaria": [],
+            "definicion_sql": null,
+            "estado": "OK",
+            "fecha_migracion": "2026-11-24T17:23:20.779601"
+        },
+        {
+            "esquema": "wine",
+            "objeto": "h4_eda_nulos",
+            "tipo": "tabla",
+            "coleccion": "wine__h4_eda_nulos",
+            "coleccion_staging": "__staging__wine__h4_eda_nulos",
+            "registros_postgresql": 14,
+            "registros_mongodb": 14,
+            "columnas": [
+                {
+                    "column_name": "variable",
+                    "data_type": "text",
+                    "ordinal_position": 1
+                },
+                {
+                    "column_name": "nulos",
+                    "data_type": "bigint",
+                    "ordinal_position": 2
+                }
+            ],
+            "clave_primaria": [],
+            "definicion_sql": null,
+            "estado": "OK",
+            "fecha_migracion": "2026-11-24T17:23:20.792578"
+        },
+        {
+            "esquema": "wine",
+            "objeto": "h4_eda_resumen_tipo",
+            "tipo": "tabla",
+            "coleccion": "wine__h4_eda_resumen_tipo",
+            "coleccion_staging": "__staging__wine__h4_eda_resumen_tipo",
+            "registros_postgresql": 2,
+            "registros_mongodb": 2,
+            "columnas": [
+                {
+                    "column_name": "tipo_vino",
+                    "data_type": "text",
+                    "ordinal_position": 1
+                },
+                {
+                    "column_name": "registros",
+                    "data_type": "bigint",
+                    "ordinal_position": 2
+                },
+                {
+                    "column_name": "fixed_acidity_count",
+                    "data_type": "bigint",
+                    "ordinal_position": 3
+                },
+                {
+                    "column_name": "fixed_acidity_mean",
+                    "data_type": "double precision",
+                    "ordinal_position": 4
+                },
+                {
+                    "column_name": "fixed_acidity_std",
+                    "data_type": "double precision",
+                    "ordinal_position": 5
+                },
+                {
+                    "column_name": "fixed_acidity_min",
+                    "data_type": "double precision",
+                    "ordinal_position": 6
+                },
+                {
+                    "column_name": "fixed_acidity_median",
+                    "data_type": "double precision",
+                    "ordinal_position": 7
+                },
+                {
+                    "column_name": "fixed_acidity_max",
+                    "data_type": "double precision",
+                    "ordinal_position": 8
+                },
+                {
+                    "column_name": "volatile_acidity_count",
+                    "data_type": "bigint",
+                    "ordinal_position": 9
+                },
+                {
+                    "column_name": "volatile_acidity_mean",
+                    "data_type": "double precision",
+                    "ordinal_position": 10
+                },
+                {
+                    "column_name": "volatile_acidity_std",
+                    "data_type": "double precision",
+                    "ordinal_position": 11
+                },
+                {
+                    "column_name": "volatile_acidity_min",
+                    "data_type": "double precision",
+                    "ordinal_position": 12
+                },
+                {
+                    "column_name": "volatile_acidity_median",
+                    "data_type": "double precision",
+                    "ordinal_position": 13
+                },
+                {
+                    "column_name": "volatile_acidity_max",
+                    "data_type": "double precision",
+                    "ordinal_position": 14
+                },
+                {
+                    "column_name": "citric_acid_count",
+                    "data_type": "bigint",
+                    "ordinal_position": 15
+                },
+                {
+                    "column_name": "citric_acid_mean",
+                    "data_type": "double precision",
+                    "ordinal_position": 16
+                },
+                {
+                    "column_name": "citric_acid_std",
+                    "data_type": "double precision",
+                    "ordinal_position": 17
+                },
+                {
+                    "column_name": "citric_acid_min",
+                    "data_type": "double precision",
+                    "ordinal_position": 18
+                },
+                {
+                    "column_name": "citric_acid_median",
+                    "data_type": "double precision",
+                    "ordinal_position": 19
+                },
+                {
+                    "column_name": "citric_acid_max",
+                    "data_type": "double precision",
+                    "ordinal_position": 20
+                },
+                {
+                    "column_name": "residual_sugar_count",
+                    "data_type": "bigint",
+                    "ordinal_position": 21
+                },
+                {
+                    "column_name": "residual_sugar_mean",
+                    "data_type": "double precision",
+                    "ordinal_position": 22
+                },
+                {
+                    "column_name": "residual_sugar_std",
+                    "data_type": "double precision",
+                    "ordinal_position": 23
+                },
+                {
+                    "column_name": "residual_sugar_min",
+                    "data_type": "double precision",
+                    "ordinal_position": 24
+                },
+                {
+                    "column_name": "residual_sugar_median",
+                    "data_type": "double precision",
+                    "ordinal_position": 25
+                },
+                {
+                    "column_name": "residual_sugar_max",
+                    "data_type": "double precision",
+                    "ordinal_position": 26
+                },
+                {
+                    "column_name": "chlorides_count",
+                    "data_type": "bigint",
+                    "ordinal_position": 27
+                },
+                {
+                    "column_name": "chlorides_mean",
+                    "data_type": "double precision",
+                    "ordinal_position": 28
+                },
+                {
+                    "column_name": "chlorides_std",
+                    "data_type": "double precision",
+                    "ordinal_position": 29
+                },
+                {
+                    "column_name": "chlorides_min",
+                    "data_type": "double precision",
+                    "ordinal_position": 30
+                },
+                {
+                    "column_name": "chlorides_median",
+                    "data_type": "double precision",
+                    "ordinal_position": 31
+                },
+                {
+                    "column_name": "chlorides_max",
+                    "data_type": "double precision",
+                    "ordinal_position": 32
+                },
+                {
+                    "column_name": "free_sulfur_dioxide_count",
+                    "data_type": "bigint",
+                    "ordinal_position": 33
+                },
+                {
+                    "column_name": "free_sulfur_dioxide_mean",
+                    "data_type": "double precision",
+                    "ordinal_position": 34
+                },
+                {
+                    "column_name": "free_sulfur_dioxide_std",
+                    "data_type": "double precision",
+                    "ordinal_position": 35
+                },
+                {
+                    "column_name": "free_sulfur_dioxide_min",
+                    "data_type": "double precision",
+                    "ordinal_position": 36
+                },
+                {
+                    "column_name": "free_sulfur_dioxide_median",
+                    "data_type": "double precision",
+                    "ordinal_position": 37
+                },
+                {
+                    "column_name": "free_sulfur_dioxide_max",
+                    "data_type": "double precision",
+                    "ordinal_position": 38
+                },
+                {
+                    "column_name": "total_sulfur_dioxide_count",
+                    "data_type": "bigint",
+                    "ordinal_position": 39
+                },
+                {
+                    "column_name": "total_sulfur_dioxide_mean",
+                    "data_type": "double precision",
+                    "ordinal_position": 40
+                },
+                {
+                    "column_name": "total_sulfur_dioxide_std",
+                    "data_type": "double precision",
+                    "ordinal_position": 41
+                },
+                {
+                    "column_name": "total_sulfur_dioxide_min",
+                    "data_type": "double precision",
+                    "ordinal_position": 42
+                },
+                {
+                    "column_name": "total_sulfur_dioxide_median",
+                    "data_type": "double precision",
+                    "ordinal_position": 43
+                },
+                {
+                    "column_name": "total_sulfur_dioxide_max",
+                    "data_type": "double precision",
+                    "ordinal_position": 44
+                },
+                {
+                    "column_name": "density_count",
+                    "data_type": "bigint",
+                    "ordinal_position": 45
+                },
+                {
+                    "column_name": "density_mean",
+                    "data_type": "double precision",
+                    "ordinal_position": 46
+                },
+                {
+                    "column_name": "density_std",
+                    "data_type": "double precision",
+                    "ordinal_position": 47
+                },
+                {
+                    "column_name": "density_min",
+                    "data_type": "double precision",
+                    "ordinal_position": 48
+                },
+                {
+                    "column_name": "density_median",
+                    "data_type": "double precision",
+                    "ordinal_position": 49
+                },
+                {
+                    "column_name": "density_max",
+                    "data_type": "double precision",
+                    "ordinal_position": 50
+                },
+                {
+                    "column_name": "ph_count",
+                    "data_type": "bigint",
+                    "ordinal_position": 51
+                },
+                {
+                    "column_name": "ph_mean",
+                    "data_type": "double precision",
+                    "ordinal_position": 52
+                },
+                {
+                    "column_name": "ph_std",
+                    "data_type": "double precision",
+                    "ordinal_position": 53
+                },
+                {
+                    "column_name": "ph_min",
+                    "data_type": "double precision",
+                    "ordinal_position": 54
+                },
+                {
+                    "column_name": "ph_median",
+                    "data_type": "double precision",
+                    "ordinal_position": 55
+                },
+                {
+                    "column_name": "ph_max",
+                    "data_type": "double precision",
+                    "ordinal_position": 56
+                },
+                {
+                    "column_name": "sulphates_count",
+                    "data_type": "bigint",
+                    "ordinal_position": 57
+                },
+                {
+                    "column_name": "sulphates_mean",
+                    "data_type": "double precision",
+                    "ordinal_position": 58
+                },
+                {
+                    "column_name": "sulphates_std",
+                    "data_type": "double precision",
+                    "ordinal_position": 59
+                },
+                {
+                    "column_name": "sulphates_min",
+                    "data_type": "double precision",
+                    "ordinal_position": 60
+                },
+                {
+                    "column_name": "sulphates_median",
+                    "data_type": "double precision",
+                    "ordinal_position": 61
+                },
+                {
+                    "column_name": "sulphates_max",
+                    "data_type": "double precision",
+                    "ordinal_position": 62
+                },
+                {
+                    "column_name": "alcohol_count",
+                    "data_type": "bigint",
+                    "ordinal_position": 63
+                },
+                {
+                    "column_name": "alcohol_mean",
+                    "data_type": "double precision",
+                    "ordinal_position": 64
+                },
+                {
+                    "column_name": "alcohol_std",
+                    "data_type": "double precision",
+                    "ordinal_position": 65
+                },
+                {
+                    "column_name": "alcohol_min",
+                    "data_type": "double precision",
+                    "ordinal_position": 66
+                },
+                {
+                    "column_name": "alcohol_median",
+                    "data_type": "double precision",
+                    "ordinal_position": 67
+                },
+                {
+                    "column_name": "alcohol_max",
+                    "data_type": "double precision",
+                    "ordinal_position": 68
+                },
+                {
+                    "column_name": "quality_count",
+                    "data_type": "bigint",
+                    "ordinal_position": 69
+                },
+                {
+                    "column_name": "quality_mean",
+                    "data_type": "double precision",
+                    "ordinal_position": 70
+                },
+                {
+                    "column_name": "quality_std",
+                    "data_type": "double precision",
+                    "ordinal_position": 71
+                },
+                {
+                    "column_name": "quality_min",
+                    "data_type": "double precision",
+                    "ordinal_position": 72
+                },
+                {
+                    "column_name": "quality_median",
+                    "data_type": "double precision",
+                    "ordinal_position": 73
+                },
+                {
+                    "column_name": "quality_max",
+                    "data_type": "double precision",
+                    "ordinal_position": 74
+                }
+            ],
+            "clave_primaria": [],
+            "definicion_sql": null,
+            "estado": "OK",
+            "fecha_migracion": "2026-11-24T17:23:20.810683"
+        },
+        {
+            "esquema": "wine",
+            "objeto": "mediciones",
+            "tipo": "tabla",
+            "coleccion": "wine__mediciones",
+            "coleccion_staging": "__staging__wine__mediciones",
+            "registros_postgresql": 6497,
+            "registros_mongodb": 6497,
+            "columnas": [
+                {
+                    "column_name": "wine_id",
+                    "data_type": "bigint",
+                    "ordinal_position": 1
+                },
+                {
+                    "column_name": "tipo_vino",
+                    "data_type": "text",
+                    "ordinal_position": 2
+                },
+                {
+                    "column_name": "fixed_acidity",
+                    "data_type": "double precision",
+                    "ordinal_position": 3
+                },
+                {
+                    "column_name": "volatile_acidity",
+                    "data_type": "double precision",
+                    "ordinal_position": 4
+                },
+                {
+                    "column_name": "citric_acid",
+                    "data_type": "double precision",
+                    "ordinal_position": 5
+                },
+                {
+                    "column_name": "residual_sugar",
+                    "data_type": "double precision",
+                    "ordinal_position": 6
+                },
+                {
+                    "column_name": "chlorides",
+                    "data_type": "double precision",
+                    "ordinal_position": 7
+                },
+                {
+                    "column_name": "free_sulfur_dioxide",
+                    "data_type": "double precision",
+                    "ordinal_position": 8
+                },
+                {
+                    "column_name": "total_sulfur_dioxide",
+                    "data_type": "double precision",
+                    "ordinal_position": 9
+                },
+                {
+                    "column_name": "density",
+                    "data_type": "double precision",
+                    "ordinal_position": 10
+                },
+                {
+                    "column_name": "ph",
+                    "data_type": "double precision",
+                    "ordinal_position": 11
+                },
+                {
+                    "column_name": "sulphates",
+                    "data_type": "double precision",
+                    "ordinal_position": 12
+                },
+                {
+                    "column_name": "alcohol",
+                    "data_type": "double precision",
+                    "ordinal_position": 13
+                },
+                {
+                    "column_name": "quality",
+                    "data_type": "integer",
+                    "ordinal_position": 14
+                }
+            ],
+            "clave_primaria": [
+                "wine_id"
+            ],
+            "definicion_sql": null,
+            "estado": "OK",
+            "fecha_migracion": "2026-11-24T17:23:20.911786"
+        },
+        {
+            "esquema": "wine",
+            "objeto": "particiones_h4",
+            "tipo": "tabla",
+            "coleccion": "wine__particiones_h4",
+            "coleccion_staging": "__staging__wine__particiones_h4",
+            "registros_postgresql": 6497,
+            "registros_mongodb": 6497,
+            "columnas": [
+                {
+                    "column_name": "wine_id",
+                    "data_type": "bigint",
+                    "ordinal_position": 1
+                },
+                {
+                    "column_name": "particion",
+                    "data_type": "text",
+                    "ordinal_position": 2
+                },
+                {
+                    "column_name": "grupo_hash",
+                    "data_type": "text",
+                    "ordinal_position": 3
+                }
+            ],
+            "clave_primaria": [],
+            "definicion_sql": null,
+            "estado": "OK",
+            "fecha_migracion": "2026-11-24T17:23:20.952558"
+        },
+        {
+            "esquema": "wine",
+            "objeto": "vw_h4_calidad_tipo",
+            "tipo": "vista",
+            "coleccion": "wine__vw_h4_calidad_tipo",
+            "coleccion_staging": "__staging__wine__vw_h4_calidad_tipo",
+            "registros_postgresql": 13,
+            "registros_mongodb": 13,
+            "columnas": [
+                {
+                    "column_name": "tipo_vino",
+                    "data_type": "text",
+                    "ordinal_position": 1
+                },
+                {
+                    "column_name": "calidad",
+                    "data_type": "integer",
+                    "ordinal_position": 2
+                },
+                {
+                    "column_name": "registros",
+                    "data_type": "bigint",
+                    "ordinal_position": 3
+                },
+                {
+                    "column_name": "alcohol_medio",
+                    "data_type": "numeric",
+                    "ordinal_position": 4
+                }
+            ],
+            "clave_primaria": [],
+            "definicion_sql": " SELECT tipo_vino,\n    quality AS calidad,\n    count(*) AS registros,\n    round(avg(alcohol)::numeric, 4) AS alcohol_medio\n   FROM wine.mediciones\n  GROUP BY tipo_vino, quality;",
+            "estado": "OK",
+            "fecha_migracion": "2026-11-24T17:23:20.963291"
+        },
+        {
+            "esquema": "wine",
+            "objeto": "vw_h4_correlaciones",
+            "tipo": "vista",
+            "coleccion": "wine__vw_h4_correlaciones",
+            "coleccion_staging": "__staging__wine__vw_h4_correlaciones",
+            "registros_postgresql": 288,
+            "registros_mongodb": 288,
+            "columnas": [
+                {
+                    "column_name": "tipo_vino",
+                    "data_type": "text",
+                    "ordinal_position": 1
+                },
+                {
+                    "column_name": "variable_1",
+                    "data_type": "text",
+                    "ordinal_position": 2
+                },
+                {
+                    "column_name": "variable_2",
+                    "data_type": "text",
+                    "ordinal_position": 3
+                },
+                {
+                    "column_name": "correlacion",
+                    "data_type": "double precision",
+                    "ordinal_position": 4
+                }
+            ],
+            "clave_primaria": [],
+            "definicion_sql": " SELECT tipo_vino,\n    variable_1,\n    variable_2,\n    correlacion\n   FROM wine.h4_eda_correlaciones;",
+            "estado": "OK",
+            "fecha_migracion": "2026-11-24T17:23:20.977309"
+        },
+        {
+            "esquema": "wine",
+            "objeto": "vw_h4_eda_resumen",
+            "tipo": "vista",
+            "coleccion": "wine__vw_h4_eda_resumen",
+            "coleccion_staging": "__staging__wine__vw_h4_eda_resumen",
+            "registros_postgresql": 2,
+            "registros_mongodb": 2,
+            "columnas": [
+                {
+                    "column_name": "tipo_vino",
+                    "data_type": "text",
+                    "ordinal_position": 1
+                },
+                {
+                    "column_name": "registros",
+                    "data_type": "bigint",
+                    "ordinal_position": 2
+                },
+                {
+                    "column_name": "fixed_acidity_count",
+                    "data_type": "bigint",
+                    "ordinal_position": 3
+                },
+                {
+                    "column_name": "fixed_acidity_mean",
+                    "data_type": "double precision",
+                    "ordinal_position": 4
+                },
+                {
+                    "column_name": "fixed_acidity_std",
+                    "data_type": "double precision",
+                    "ordinal_position": 5
+                },
+                {
+                    "column_name": "fixed_acidity_min",
+                    "data_type": "double precision",
+                    "ordinal_position": 6
+                },
+                {
+                    "column_name": "fixed_acidity_median",
+                    "data_type": "double precision",
+                    "ordinal_position": 7
+                },
+                {
+                    "column_name": "fixed_acidity_max",
+                    "data_type": "double precision",
+                    "ordinal_position": 8
+                },
+                {
+                    "column_name": "volatile_acidity_count",
+                    "data_type": "bigint",
+                    "ordinal_position": 9
+                },
+                {
+                    "column_name": "volatile_acidity_mean",
+                    "data_type": "double precision",
+                    "ordinal_position": 10
+                },
+                {
+                    "column_name": "volatile_acidity_std",
+                    "data_type": "double precision",
+                    "ordinal_position": 11
+                },
+                {
+                    "column_name": "volatile_acidity_min",
+                    "data_type": "double precision",
+                    "ordinal_position": 12
+                },
+                {
+                    "column_name": "volatile_acidity_median",
+                    "data_type": "double precision",
+                    "ordinal_position": 13
+                },
+                {
+                    "column_name": "volatile_acidity_max",
+                    "data_type": "double precision",
+                    "ordinal_position": 14
+                },
+                {
+                    "column_name": "citric_acid_count",
+                    "data_type": "bigint",
+                    "ordinal_position": 15
+                },
+                {
+                    "column_name": "citric_acid_mean",
+                    "data_type": "double precision",
+                    "ordinal_position": 16
+                },
+                {
+                    "column_name": "citric_acid_std",
+                    "data_type": "double precision",
+                    "ordinal_position": 17
+                },
+                {
+                    "column_name": "citric_acid_min",
+                    "data_type": "double precision",
+                    "ordinal_position": 18
+                },
+                {
+                    "column_name": "citric_acid_median",
+                    "data_type": "double precision",
+                    "ordinal_position": 19
+                },
+                {
+                    "column_name": "citric_acid_max",
+                    "data_type": "double precision",
+                    "ordinal_position": 20
+                },
+                {
+                    "column_name": "residual_sugar_count",
+                    "data_type": "bigint",
+                    "ordinal_position": 21
+                },
+                {
+                    "column_name": "residual_sugar_mean",
+                    "data_type": "double precision",
+                    "ordinal_position": 22
+                },
+                {
+                    "column_name": "residual_sugar_std",
+                    "data_type": "double precision",
+                    "ordinal_position": 23
+                },
+                {
+                    "column_name": "residual_sugar_min",
+                    "data_type": "double precision",
+                    "ordinal_position": 24
+                },
+                {
+                    "column_name": "residual_sugar_median",
+                    "data_type": "double precision",
+                    "ordinal_position": 25
+                },
+                {
+                    "column_name": "residual_sugar_max",
+                    "data_type": "double precision",
+                    "ordinal_position": 26
+                },
+                {
+                    "column_name": "chlorides_count",
+                    "data_type": "bigint",
+                    "ordinal_position": 27
+                },
+                {
+                    "column_name": "chlorides_mean",
+                    "data_type": "double precision",
+                    "ordinal_position": 28
+                },
+                {
+                    "column_name": "chlorides_std",
+                    "data_type": "double precision",
+                    "ordinal_position": 29
+                },
+                {
+                    "column_name": "chlorides_min",
+                    "data_type": "double precision",
+                    "ordinal_position": 30
+                },
+                {
+                    "column_name": "chlorides_median",
+                    "data_type": "double precision",
+                    "ordinal_position": 31
+                },
+                {
+                    "column_name": "chlorides_max",
+                    "data_type": "double precision",
+                    "ordinal_position": 32
+                },
+                {
+                    "column_name": "free_sulfur_dioxide_count",
+                    "data_type": "bigint",
+                    "ordinal_position": 33
+                },
+                {
+                    "column_name": "free_sulfur_dioxide_mean",
+                    "data_type": "double precision",
+                    "ordinal_position": 34
+                },
+                {
+                    "column_name": "free_sulfur_dioxide_std",
+                    "data_type": "double precision",
+                    "ordinal_position": 35
+                },
+                {
+                    "column_name": "free_sulfur_dioxide_min",
+                    "data_type": "double precision",
+                    "ordinal_position": 36
+                },
+                {
+                    "column_name": "free_sulfur_dioxide_median",
+                    "data_type": "double precision",
+                    "ordinal_position": 37
+                },
+                {
+                    "column_name": "free_sulfur_dioxide_max",
+                    "data_type": "double precision",
+                    "ordinal_position": 38
+                },
+                {
+                    "column_name": "total_sulfur_dioxide_count",
+                    "data_type": "bigint",
+                    "ordinal_position": 39
+                },
+                {
+                    "column_name": "total_sulfur_dioxide_mean",
+                    "data_type": "double precision",
+                    "ordinal_position": 40
+                },
+                {
+                    "column_name": "total_sulfur_dioxide_std",
+                    "data_type": "double precision",
+                    "ordinal_position": 41
+                },
+                {
+                    "column_name": "total_sulfur_dioxide_min",
+                    "data_type": "double precision",
+                    "ordinal_position": 42
+                },
+                {
+                    "column_name": "total_sulfur_dioxide_median",
+                    "data_type": "double precision",
+                    "ordinal_position": 43
+                },
+                {
+                    "column_name": "total_sulfur_dioxide_max",
+                    "data_type": "double precision",
+                    "ordinal_position": 44
+                },
+                {
+                    "column_name": "density_count",
+                    "data_type": "bigint",
+                    "ordinal_position": 45
+                },
+                {
+                    "column_name": "density_mean",
+                    "data_type": "double precision",
+                    "ordinal_position": 46
+                },
+                {
+                    "column_name": "density_std",
+                    "data_type": "double precision",
+                    "ordinal_position": 47
+                },
+                {
+                    "column_name": "density_min",
+                    "data_type": "double precision",
+                    "ordinal_position": 48
+                },
+                {
+                    "column_name": "density_median",
+                    "data_type": "double precision",
+                    "ordinal_position": 49
+                },
+                {
+                    "column_name": "density_max",
+                    "data_type": "double precision",
+                    "ordinal_position": 50
+                },
+                {
+                    "column_name": "ph_count",
+                    "data_type": "bigint",
+                    "ordinal_position": 51
+                },
+                {
+                    "column_name": "ph_mean",
+                    "data_type": "double precision",
+                    "ordinal_position": 52
+                },
+                {
+                    "column_name": "ph_std",
+                    "data_type": "double precision",
+                    "ordinal_position": 53
+                },
+                {
+                    "column_name": "ph_min",
+                    "data_type": "double precision",
+                    "ordinal_position": 54
+                },
+                {
+                    "column_name": "ph_median",
+                    "data_type": "double precision",
+                    "ordinal_position": 55
+                },
+                {
+                    "column_name": "ph_max",
+                    "data_type": "double precision",
+                    "ordinal_position": 56
+                },
+                {
+                    "column_name": "sulphates_count",
+                    "data_type": "bigint",
+                    "ordinal_position": 57
+                },
+                {
+                    "column_name": "sulphates_mean",
+                    "data_type": "double precision",
+                    "ordinal_position": 58
+                },
+                {
+                    "column_name": "sulphates_std",
+                    "data_type": "double precision",
+                    "ordinal_position": 59
+                },
+                {
+                    "column_name": "sulphates_min",
+                    "data_type": "double precision",
+                    "ordinal_position": 60
+                },
+                {
+                    "column_name": "sulphates_median",
+                    "data_type": "double precision",
+                    "ordinal_position": 61
+                },
+                {
+                    "column_name": "sulphates_max",
+                    "data_type": "double precision",
+                    "ordinal_position": 62
+                },
+                {
+                    "column_name": "alcohol_count",
+                    "data_type": "bigint",
+                    "ordinal_position": 63
+                },
+                {
+                    "column_name": "alcohol_mean",
+                    "data_type": "double precision",
+                    "ordinal_position": 64
+                },
+                {
+                    "column_name": "alcohol_std",
+                    "data_type": "double precision",
+                    "ordinal_position": 65
+                },
+                {
+                    "column_name": "alcohol_min",
+                    "data_type": "double precision",
+                    "ordinal_position": 66
+                },
+                {
+                    "column_name": "alcohol_median",
+                    "data_type": "double precision",
+                    "ordinal_position": 67
+                },
+                {
+                    "column_name": "alcohol_max",
+                    "data_type": "double precision",
+                    "ordinal_position": 68
+                },
+                {
+                    "column_name": "quality_count",
+                    "data_type": "bigint",
+                    "ordinal_position": 69
+                },
+                {
+                    "column_name": "quality_mean",
+                    "data_type": "double precision",
+                    "ordinal_position": 70
+                },
+                {
+                    "column_name": "quality_std",
+                    "data_type": "double precision",
+                    "ordinal_position": 71
+                },
+                {
+                    "column_name": "quality_min",
+                    "data_type": "double precision",
+                    "ordinal_position": 72
+                },
+                {
+                    "column_name": "quality_median",
+                    "data_type": "double precision",
+                    "ordinal_position": 73
+                },
+                {
+                    "column_name": "quality_max",
+                    "data_type": "double precision",
+                    "ordinal_position": 74
+                }
+            ],
+            "clave_primaria": [],
+            "definicion_sql": " SELECT tipo_vino,\n    registros,\n    fixed_acidity_count,\n    fixed_acidity_mean,\n    fixed_acidity_std,\n    fixed_acidity_min,\n    fixed_acidity_median,\n    fixed_acidity_max,\n    volatile_acidity_count,\n    volatile_acidity_mean,\n    volatile_acidity_std,\n    volatile_acidity_min,\n    volatile_acidity_median,\n    volatile_acidity_max,\n    citric_acid_count,\n    citric_acid_mean,\n    citric_acid_std,\n    citric_acid_min,\n    citric_acid_median,\n    citric_acid_max,\n    residual_sugar_count,\n    residual_sugar_mean,\n    residual_sugar_std,\n    residual_sugar_min,\n    residual_sugar_median,\n    residual_sugar_max,\n    chlorides_count,\n    chlorides_mean,\n    chlorides_std,\n    chlorides_min,\n    chlorides_median,\n    chlorides_max,\n    free_sulfur_dioxide_count,\n    free_sulfur_dioxide_mean,\n    free_sulfur_dioxide_std,\n    free_sulfur_dioxide_min,\n    free_sulfur_dioxide_median,\n    free_sulfur_dioxide_max,\n    total_sulfur_dioxide_count,\n    total_sulfur_dioxide_mean,\n    total_sulfur_dioxide_std,\n    total_sulfur_dioxide_min,\n    total_sulfur_dioxide_median,\n    total_sulfur_dioxide_max,\n    density_count,\n    density_mean,\n    density_std,\n    density_min,\n    density_median,\n    density_max,\n    ph_count,\n    ph_mean,\n    ph_std,\n    ph_min,\n    ph_median,\n    ph_max,\n    sulphates_count,\n    sulphates_mean,\n    sulphates_std,\n    sulphates_min,\n    sulphates_median,\n    sulphates_max,\n    alcohol_count,\n    alcohol_mean,\n    alcohol_std,\n    alcohol_min,\n    alcohol_median,\n    alcohol_max,\n    quality_count,\n    quality_mean,\n    quality_std,\n    quality_min,\n    quality_median,\n    quality_max\n   FROM wine.h4_eda_resumen_tipo;",
+            "estado": "OK",
+            "fecha_migracion": "2026-11-24T17:23:20.992820"
+        },
+        {
+            "esquema": "wine",
+            "objeto": "vw_h4_kpis",
+            "tipo": "vista",
+            "coleccion": "wine__vw_h4_kpis",
+            "coleccion_staging": "__staging__wine__vw_h4_kpis",
+            "registros_postgresql": 1,
+            "registros_mongodb": 1,
+            "columnas": [
+                {
+                    "column_name": "registros",
+                    "data_type": "bigint",
+                    "ordinal_position": 1
+                },
+                {
+                    "column_name": "calidad_media",
+                    "data_type": "numeric",
+                    "ordinal_position": 2
+                },
+                {
+                    "column_name": "alcohol_medio",
+                    "data_type": "numeric",
+                    "ordinal_position": 3
+                },
+                {
+                    "column_name": "densidad_media",
+                    "data_type": "numeric",
+                    "ordinal_position": 4
+                },
+                {
+                    "column_name": "vinos_calidad_alta",
+                    "data_type": "bigint",
+                    "ordinal_position": 5
+                },
+                {
+                    "column_name": "tintos",
+                    "data_type": "bigint",
+                    "ordinal_position": 6
+                },
+                {
+                    "column_name": "blancos",
+                    "data_type": "bigint",
+                    "ordinal_position": 7
+                }
+            ],
+            "clave_primaria": [],
+            "definicion_sql": " SELECT count(*) AS registros,\n    round(avg(quality), 4) AS calidad_media,\n    round(avg(alcohol)::numeric, 4) AS alcohol_medio,\n    round(avg(density)::numeric, 6) AS densidad_media,\n    count(*) FILTER (WHERE quality >= 7) AS vinos_calidad_alta,\n    count(*) FILTER (WHERE tipo_vino = 'red'::text) AS tintos,\n    count(*) FILTER (WHERE tipo_vino = 'white'::text) AS blancos\n   FROM wine.mediciones;",
+            "estado": "OK",
+            "fecha_migracion": "2026-11-24T17:23:21.018338"
+        },
+        {
+            "esquema": "wine",
+            "objeto": "vw_h4_nulos",
+            "tipo": "vista",
+            "coleccion": "wine__vw_h4_nulos",
+            "coleccion_staging": "__staging__wine__vw_h4_nulos",
+            "registros_postgresql": 14,
+            "registros_mongodb": 14,
+            "columnas": [
+                {
+                    "column_name": "variable",
+                    "data_type": "text",
+                    "ordinal_position": 1
+                },
+                {
+                    "column_name": "nulos",
+                    "data_type": "bigint",
+                    "ordinal_position": 2
+                }
+            ],
+            "clave_primaria": [],
+            "definicion_sql": " SELECT variable,\n    nulos\n   FROM wine.h4_eda_nulos;",
+            "estado": "OK",
+            "fecha_migracion": "2026-11-24T17:23:21.038293"
+        },
+        {
+            "esquema": "wine",
+            "objeto": "vw_h4_particiones",
+            "tipo": "vista",
+            "coleccion": "wine__vw_h4_particiones",
+            "coleccion_staging": "__staging__wine__vw_h4_particiones",
+            "registros_postgresql": 6,
+            "registros_mongodb": 6,
+            "columnas": [
+                {
+                    "column_name": "particion",
+                    "data_type": "text",
+                    "ordinal_position": 1
+                },
+                {
+                    "column_name": "tipo_vino",
+                    "data_type": "text",
+                    "ordinal_position": 2
+                },
+                {
+                    "column_name": "registros",
+                    "data_type": "bigint",
+                    "ordinal_position": 3
+                },
+                {
+                    "column_name": "calidad_media",
+                    "data_type": "numeric",
+                    "ordinal_position": 4
+                },
+                {
+                    "column_name": "alcohol_medio",
+                    "data_type": "numeric",
+                    "ordinal_position": 5
+                }
+            ],
+            "clave_primaria": [],
+            "definicion_sql": " SELECT p.particion,\n    m.tipo_vino,\n    count(*) AS registros,\n    round(avg(m.quality), 4) AS calidad_media,\n    round(avg(m.alcohol)::numeric, 4) AS alcohol_medio\n   FROM wine.mediciones m\n     JOIN wine.particiones_h4 p USING (wine_id)\n  GROUP BY p.particion, m.tipo_vino;",
+            "estado": "OK",
+            "fecha_migracion": "2026-11-24T17:23:21.054877"
+        },
+        {
+            "esquema": "wine",
+            "objeto": "vw_resumen_tipo",
+            "tipo": "vista",
+            "coleccion": "wine__vw_resumen_tipo",
+            "coleccion_staging": "__staging__wine__vw_resumen_tipo",
+            "registros_postgresql": 2,
+            "registros_mongodb": 2,
+            "columnas": [
+                {
+                    "column_name": "tipo_vino",
+                    "data_type": "text",
+                    "ordinal_position": 1
+                },
+                {
+                    "column_name": "registros",
+                    "data_type": "bigint",
+                    "ordinal_position": 2
+                },
+                {
+                    "column_name": "quality_media",
+                    "data_type": "numeric",
+                    "ordinal_position": 3
+                },
+                {
+                    "column_name": "alcohol_medio",
+                    "data_type": "numeric",
+                    "ordinal_position": 4
+                },
+                {
+                    "column_name": "density_media",
+                    "data_type": "numeric",
+                    "ordinal_position": 5
+                },
+                {
+                    "column_name": "volatile_acidity_media",
+                    "data_type": "numeric",
+                    "ordinal_position": 6
+                },
+                {
+                    "column_name": "sulphates_media",
+                    "data_type": "numeric",
+                    "ordinal_position": 7
+                },
+                {
+                    "column_name": "quality_min",
+                    "data_type": "integer",
+                    "ordinal_position": 8
+                },
+                {
+                    "column_name": "quality_max",
+                    "data_type": "integer",
+                    "ordinal_position": 9
+                }
+            ],
+            "clave_primaria": [],
+            "definicion_sql": " SELECT tipo_vino,\n    count(*) AS registros,\n    round(avg(quality), 4) AS quality_media,\n    round(avg(alcohol)::numeric, 4) AS alcohol_medio,\n    round(avg(density)::numeric, 6) AS density_media,\n    round(avg(volatile_acidity)::numeric, 4) AS volatile_acidity_media,\n    round(avg(sulphates)::numeric, 4) AS sulphates_media,\n    min(quality) AS quality_min,\n    max(quality) AS quality_max\n   FROM wine.mediciones\n  GROUP BY tipo_vino;",
+            "estado": "OK",
+            "fecha_migracion": "2026-11-24T17:23:21.066739"
+        }
+    ]
+}

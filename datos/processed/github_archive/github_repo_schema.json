@@ -1,0 +1,22 @@
+{
+    "repo_id": {
+        "tipo": "integer",
+        "nullable": false
+    },
+    "id": {
+        "tipo": "integer",
+        "nullable": false
+    },
+    "name": {
+        "tipo": "string",
+        "nullable": false
+    },
+    "url": {
+        "tipo": "string",
+        "nullable": false
+    },
+    "github_id": {
+        "tipo": "integer",
+        "nullable": false
+    }
+}

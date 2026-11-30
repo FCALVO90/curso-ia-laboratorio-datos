@@ -1,7 +1,7 @@
 ========================================================================
 ANALISIS EXPLORATORIO PALMER PENGUINS
 ========================================================================
-Inicio: 2026-11-18T21:56:16
+Inicio: 2026-11-23T18:16:21
 Dataset: datos/processed/penguins/penguins_procesado.csv
 Dimensiones: 344 x 12
 Nulos: 19
@@ -32,5 +32,5 @@ ANALISIS COMPLETADO
 CSV: salidas/penguins/python/csv
 Graficos: salidas/penguins/python/graficos
 JSON: salidas/penguins/python/json
-Fin: 2026-11-18T21:56:18
+Fin: 2026-11-23T18:16:23
 ========================================================================
