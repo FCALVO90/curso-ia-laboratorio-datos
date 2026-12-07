@@ -1,0 +1,14 @@
+{
+  "run_id": "20261201_092058",
+  "inicio": "2026-12-01T09:20:58",
+  "configuracion": {
+    "random_state": 42,
+    "test_size": 0.25,
+    "cv_folds": 5,
+    "target": "species",
+    "show_plots": true
+  },
+  "estado": "ERROR",
+  "error": "Execution failed on sql '\n        SELECT penguin_id, species, island, bill_length_mm, bill_depth_mm,\n               flipper_length_mm, body_mass_g, sex, year\n        FROM penguins.observaciones\n        ORDER BY penguin_id\n    ': (psycopg2.errors.InsufficientPrivilege) permission denied for schema penguins\nLINE 4:         FROM penguins.observaciones\n                     ^\n\n[SQL: \n        SELECT penguin_id, species, island, bill_length_mm, bill_depth_mm,\n               flipper_length_mm, body_mass_g, sex, year\n        FROM penguins.observaciones\n        ORDER BY penguin_id\n    ]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+  "fin": "2026-12-01T09:20:58"
+}

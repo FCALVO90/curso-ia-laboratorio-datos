@@ -1,0 +1,13 @@
+h,stage,instruments
+60,Universe with forecast,350
+60,Positive model forecast and probability,243
+60,Consensus: at least 4/5 models positive,212
+60,"Operating company, price, liquidity, history and clean data",81
+60,Volatility and drawdown safety limits,71
+60,"Positive trend: price>SMA50, return60>0 and SMA50>SMA200",35
+5,Universe with forecast,350
+5,Positive model forecast and probability,62
+5,Consensus: at least 4/5 models positive,48
+5,"Operating company, price, liquidity, history and clean data",18
+5,Volatility and drawdown safety limits,16
+5,"Positive trend: price>SMA50, return60>0 and SMA50>SMA200",4

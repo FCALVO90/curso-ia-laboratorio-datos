@@ -1,0 +1,60 @@
+{
+  "hito": "H4",
+  "lenguaje": "R",
+  "dataset": "Wine Quality",
+  "fecha_ejecucion": "2026-11-22T07:25:38",
+  "origen_particiones": "Particiones congeladas generadas por Python",
+  "filas_totales": 6497,
+  "objetivo": "quality",
+  "estrategia": "regresion",
+  "anti_fuga": {
+    "wine_id_compartidos": 0,
+    "grupos_duplicados_compartidos": 0
+  },
+  "pipeline": {
+    "ajuste": "solo_train",
+    "normalizacion": "step_normalize",
+    "categoricas": "step_dummy"
+  },
+  "particiones": {
+    "1": [
+      {
+        "particion": "train",
+        "filas": 4543,
+        "porcentaje": 69.9246,
+        "grupos_unicos": 3725,
+        "quality_media": 5.8193,
+        "quality_min": 3,
+        "quality_max": 9,
+        "red": 1115,
+        "white": 3428
+      }
+    ],
+    "2": [
+      {
+        "particion": "validation",
+        "filas": 985,
+        "porcentaje": 15.1608,
+        "grupos_unicos": 800,
+        "quality_media": 5.8081,
+        "quality_min": 3,
+        "quality_max": 9,
+        "red": 251,
+        "white": 734
+      }
+    ],
+    "3": [
+      {
+        "particion": "test",
+        "filas": 969,
+        "porcentaje": 14.9146,
+        "grupos_unicos": 795,
+        "quality_media": 5.8246,
+        "quality_min": 3,
+        "quality_max": 9,
+        "red": 233,
+        "white": 736
+      }
+    ]
+  }
+}

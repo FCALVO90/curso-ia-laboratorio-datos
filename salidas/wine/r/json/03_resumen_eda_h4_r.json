@@ -1,0 +1,19 @@
+{
+  "hito": "H4",
+  "dataset": "Wine Quality",
+  "lenguaje": "R",
+  "filas": 6497,
+  "grupos_unicos": 5320,
+  "grupos_con_fuga": 0,
+  "top_correlacion": {
+    "variable": "alcohol",
+    "correlacion": 0.4461
+  },
+  "mayor_deriva": {
+    "variable": "pH",
+    "comparacion": "validation_vs_train",
+    "desviaciones_train": 0.0706
+  },
+  "fecha": "2026-11-22T07:46:53",
+  "estado": "OK"
+}

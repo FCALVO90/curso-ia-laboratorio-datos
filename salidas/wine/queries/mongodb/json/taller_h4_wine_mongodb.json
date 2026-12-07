@@ -1,0 +1,2621 @@
+{
+  "Q01": [
+    {
+      "filas_totales": 6497,
+      "wine_id_unicos": 6497,
+      "grupos_unicos": 5320,
+      "duplicados_adicionales": 1177,
+      "particiones": 3
+    }
+  ],
+  "Q02": [
+    {
+      "particion": "train",
+      "filas": 4543,
+      "porcentaje": 69.9246,
+      "wine_id_unicos": 4543,
+      "grupos_unicos": 3725,
+      "quality_media": 5.819282,
+      "quality_min": 3,
+      "quality_max": 9,
+      "vino_red": 1115,
+      "vino_white": 3428,
+      "quality_mediana": 6,
+      "quality_std": 0.8731312510523408
+    },
+    {
+      "particion": "validation",
+      "filas": 985,
+      "porcentaje": 15.1608,
+      "wine_id_unicos": 985,
+      "grupos_unicos": 800,
+      "quality_media": 5.808122,
+      "quality_min": 3,
+      "quality_max": 9,
+      "vino_red": 251,
+      "vino_white": 734,
+      "quality_mediana": 6,
+      "quality_std": 0.8746282749198911
+    },
+    {
+      "particion": "test",
+      "filas": 969,
+      "porcentaje": 14.9146,
+      "wine_id_unicos": 969,
+      "grupos_unicos": 795,
+      "quality_media": 5.824561,
+      "quality_min": 3,
+      "quality_max": 9,
+      "vino_red": 233,
+      "vino_white": 736,
+      "quality_mediana": 6,
+      "quality_std": 0.873257082670619
+    }
+  ],
+  "Q03": [
+    {
+      "filas": 21,
+      "particion": "train",
+      "quality": 3
+    },
+    {
+      "filas": 149,
+      "particion": "train",
+      "quality": 4
+    },
+    {
+      "filas": 1498,
+      "particion": "train",
+      "quality": 5
+    },
+    {
+      "filas": 1979,
+      "particion": "train",
+      "quality": 6
+    },
+    {
+      "filas": 757,
+      "particion": "train",
+      "quality": 7
+    },
+    {
+      "filas": 136,
+      "particion": "train",
+      "quality": 8
+    },
+    {
+      "filas": 3,
+      "particion": "train",
+      "quality": 9
+    },
+    {
+      "filas": 5,
+      "particion": "validation",
+      "quality": 3
+    },
+    {
+      "filas": 33,
+      "particion": "validation",
+      "quality": 4
+    },
+    {
+      "filas": 325,
+      "particion": "validation",
+      "quality": 5
+    },
+    {
+      "filas": 439,
+      "particion": "validation",
+      "quality": 6
+    },
+    {
+      "filas": 150,
+      "particion": "validation",
+      "quality": 7
+    },
+    {
+      "filas": 32,
+      "particion": "validation",
+      "quality": 8
+    },
+    {
+      "filas": 1,
+      "particion": "validation",
+      "quality": 9
+    },
+    {
+      "filas": 4,
+      "particion": "test",
+      "quality": 3
+    },
+    {
+      "filas": 34,
+      "particion": "test",
+      "quality": 4
+    },
+    {
+      "filas": 315,
+      "particion": "test",
+      "quality": 5
+    },
+    {
+      "filas": 418,
+      "particion": "test",
+      "quality": 6
+    },
+    {
+      "filas": 172,
+      "particion": "test",
+      "quality": 7
+    },
+    {
+      "filas": 25,
+      "particion": "test",
+      "quality": 8
+    },
+    {
+      "filas": 1,
+      "particion": "test",
+      "quality": 9
+    }
+  ],
+  "Q04": [
+    {
+      "particion": "train",
+      "tipo_vino": "red",
+      "quality": 3,
+      "filas": 7,
+      "porcentaje_particion_tipo": 0.6278
+    },
+    {
+      "particion": "train",
+      "tipo_vino": "red",
+      "quality": 4,
+      "filas": 37,
+      "porcentaje_particion_tipo": 3.3184
+    },
+    {
+      "particion": "train",
+      "tipo_vino": "red",
+      "quality": 5,
+      "filas": 469,
+      "porcentaje_particion_tipo": 42.0628
+    },
+    {
+      "particion": "train",
+      "tipo_vino": "red",
+      "quality": 6,
+      "filas": 449,
+      "porcentaje_particion_tipo": 40.2691
+    },
+    {
+      "particion": "train",
+      "tipo_vino": "red",
+      "quality": 7,
+      "filas": 140,
+      "porcentaje_particion_tipo": 12.5561
+    },
+    {
+      "particion": "train",
+      "tipo_vino": "red",
+      "quality": 8,
+      "filas": 13,
+      "porcentaje_particion_tipo": 1.1659
+    },
+    {
+      "particion": "train",
+      "tipo_vino": "white",
+      "quality": 3,
+      "filas": 14,
+      "porcentaje_particion_tipo": 0.4084
+    },
+    {
+      "particion": "train",
+      "tipo_vino": "white",
+      "quality": 4,
+      "filas": 112,
+      "porcentaje_particion_tipo": 3.2672
+    },
+    {
+      "particion": "train",
+      "tipo_vino": "white",
+      "quality": 5,
+      "filas": 1029,
+      "porcentaje_particion_tipo": 30.0175
+    },
+    {
+      "particion": "train",
+      "tipo_vino": "white",
+      "quality": 6,
+      "filas": 1530,
+      "porcentaje_particion_tipo": 44.6324
+    },
+    {
+      "particion": "train",
+      "tipo_vino": "white",
+      "quality": 7,
+      "filas": 617,
+      "porcentaje_particion_tipo": 17.9988
+    },
+    {
+      "particion": "train",
+      "tipo_vino": "white",
+      "quality": 8,
+      "filas": 123,
+      "porcentaje_particion_tipo": 3.5881
+    },
+    {
+      "particion": "train",
+      "tipo_vino": "white",
+      "quality": 9,
+      "filas": 3,
+      "porcentaje_particion_tipo": 0.0875
+    },
+    {
+      "particion": "validation",
+      "tipo_vino": "red",
+      "quality": 3,
+      "filas": 2,
+      "porcentaje_particion_tipo": 0.7968
+    },
+    {
+      "particion": "validation",
+      "tipo_vino": "red",
+      "quality": 4,
+      "filas": 8,
+      "porcentaje_particion_tipo": 3.1873
+    },
+    {
+      "particion": "validation",
+      "tipo_vino": "red",
+      "quality": 5,
+      "filas": 113,
+      "porcentaje_particion_tipo": 45.0199
+    },
+    {
+      "particion": "validation",
+      "tipo_vino": "red",
+      "quality": 6,
+      "filas": 97,
+      "porcentaje_particion_tipo": 38.6454
+    },
+    {
+      "particion": "validation",
+      "tipo_vino": "red",
+      "quality": 7,
+      "filas": 28,
+      "porcentaje_particion_tipo": 11.1554
+    },
+    {
+      "particion": "validation",
+      "tipo_vino": "red",
+      "quality": 8,
+      "filas": 3,
+      "porcentaje_particion_tipo": 1.1952
+    },
+    {
+      "particion": "validation",
+      "tipo_vino": "white",
+      "quality": 3,
+      "filas": 3,
+      "porcentaje_particion_tipo": 0.4087
+    },
+    {
+      "particion": "validation",
+      "tipo_vino": "white",
+      "quality": 4,
+      "filas": 25,
+      "porcentaje_particion_tipo": 3.406
+    },
+    {
+      "particion": "validation",
+      "tipo_vino": "white",
+      "quality": 5,
+      "filas": 212,
+      "porcentaje_particion_tipo": 28.8828
+    },
+    {
+      "particion": "validation",
+      "tipo_vino": "white",
+      "quality": 6,
+      "filas": 342,
+      "porcentaje_particion_tipo": 46.594
+    },
+    {
+      "particion": "validation",
+      "tipo_vino": "white",
+      "quality": 7,
+      "filas": 122,
+      "porcentaje_particion_tipo": 16.6213
+    },
+    {
+      "particion": "validation",
+      "tipo_vino": "white",
+      "quality": 8,
+      "filas": 29,
+      "porcentaje_particion_tipo": 3.951
+    },
+    {
+      "particion": "validation",
+      "tipo_vino": "white",
+      "quality": 9,
+      "filas": 1,
+      "porcentaje_particion_tipo": 0.1362
+    },
+    {
+      "particion": "test",
+      "tipo_vino": "red",
+      "quality": 3,
+      "filas": 1,
+      "porcentaje_particion_tipo": 0.4292
+    },
+    {
+      "particion": "test",
+      "tipo_vino": "red",
+      "quality": 4,
+      "filas": 8,
+      "porcentaje_particion_tipo": 3.4335
+    },
+    {
+      "particion": "test",
+      "tipo_vino": "red",
+      "quality": 5,
+      "filas": 99,
+      "porcentaje_particion_tipo": 42.4893
+    },
+    {
+      "particion": "test",
+      "tipo_vino": "red",
+      "quality": 6,
+      "filas": 92,
+      "porcentaje_particion_tipo": 39.485
+    },
+    {
+      "particion": "test",
+      "tipo_vino": "red",
+      "quality": 7,
+      "filas": 31,
+      "porcentaje_particion_tipo": 13.3047
+    },
+    {
+      "particion": "test",
+      "tipo_vino": "red",
+      "quality": 8,
+      "filas": 2,
+      "porcentaje_particion_tipo": 0.8584
+    },
+    {
+      "particion": "test",
+      "tipo_vino": "white",
+      "quality": 3,
+      "filas": 3,
+      "porcentaje_particion_tipo": 0.4076
+    },
+    {
+      "particion": "test",
+      "tipo_vino": "white",
+      "quality": 4,
+      "filas": 26,
+      "porcentaje_particion_tipo": 3.5326
+    },
+    {
+      "particion": "test",
+      "tipo_vino": "white",
+      "quality": 5,
+      "filas": 216,
+      "porcentaje_particion_tipo": 29.3478
+    },
+    {
+      "particion": "test",
+      "tipo_vino": "white",
+      "quality": 6,
+      "filas": 326,
+      "porcentaje_particion_tipo": 44.2935
+    },
+    {
+      "particion": "test",
+      "tipo_vino": "white",
+      "quality": 7,
+      "filas": 141,
+      "porcentaje_particion_tipo": 19.1576
+    },
+    {
+      "particion": "test",
+      "tipo_vino": "white",
+      "quality": 8,
+      "filas": 23,
+      "porcentaje_particion_tipo": 3.125
+    },
+    {
+      "particion": "test",
+      "tipo_vino": "white",
+      "quality": 9,
+      "filas": 1,
+      "porcentaje_particion_tipo": 0.1359
+    }
+  ],
+  "Q05": [
+    {
+      "particion": "train",
+      "variable": "alcohol",
+      "n": 4543,
+      "media": 10.488236847897864,
+      "mediana": 10.3,
+      "desviacion_estandar": 1.1926887700222604,
+      "minimo": 8,
+      "q25": 9.5,
+      "q75": 11.3,
+      "maximo": 14.2,
+      "iqr": 1.8000000000000007
+    },
+    {
+      "particion": "train",
+      "variable": "chlorides",
+      "n": 4543,
+      "media": 0.05612150561303104,
+      "mediana": 0.047,
+      "desviacion_estandar": 0.03458465554464438,
+      "minimo": 0.012,
+      "q25": 0.038,
+      "q75": 0.065,
+      "maximo": 0.61,
+      "iqr": 0.027000000000000003
+    },
+    {
+      "particion": "train",
+      "variable": "citric acid",
+      "n": 4543,
+      "media": 0.32047105436935946,
+      "mediana": 0.31,
+      "desviacion_estandar": 0.1485348908980702,
+      "minimo": 0,
+      "q25": 0.25,
+      "q75": 0.4,
+      "maximo": 1.66,
+      "iqr": 0.15000000000000002
+    },
+    {
+      "particion": "train",
+      "variable": "density",
+      "n": 4543,
+      "media": 0.9947246158925819,
+      "mediana": 0.99489,
+      "desviacion_estandar": 0.0029823289701954203,
+      "minimo": 0.98711,
+      "q25": 0.99232,
+      "q75": 0.997,
+      "maximo": 1.0103,
+      "iqr": 0.0046800000000000175
+    },
+    {
+      "particion": "train",
+      "variable": "fixed acidity",
+      "n": 4543,
+      "media": 7.227900066035659,
+      "mediana": 7,
+      "desviacion_estandar": 1.310747680472795,
+      "minimo": 3.8,
+      "q25": 6.4,
+      "q75": 7.7,
+      "maximo": 15.6,
+      "iqr": 1.2999999999999998
+    },
+    {
+      "particion": "train",
+      "variable": "free sulfur dioxide",
+      "n": 4543,
+      "media": 30.546775258639666,
+      "mediana": 29,
+      "desviacion_estandar": 17.445586350243936,
+      "minimo": 1,
+      "q25": 17,
+      "q75": 41,
+      "maximo": 131,
+      "iqr": 24
+    },
+    {
+      "particion": "train",
+      "variable": "pH",
+      "n": 4543,
+      "media": 3.216845696676205,
+      "mediana": 3.2,
+      "desviacion_estandar": 0.1615311607815285,
+      "minimo": 2.72,
+      "q25": 3.11,
+      "q75": 3.32,
+      "maximo": 4.01,
+      "iqr": 0.20999999999999996
+    },
+    {
+      "particion": "train",
+      "variable": "quality",
+      "n": 4543,
+      "media": 5.819282412502751,
+      "mediana": 6,
+      "desviacion_estandar": 0.8731312510523465,
+      "minimo": 3,
+      "q25": 5,
+      "q75": 6,
+      "maximo": 9,
+      "iqr": 1
+    },
+    {
+      "particion": "train",
+      "variable": "residual sugar",
+      "n": 4543,
+      "media": 5.510334580673564,
+      "mediana": 3,
+      "desviacion_estandar": 4.797252908391552,
+      "minimo": 0.6,
+      "q25": 1.8,
+      "q75": 8.2,
+      "maximo": 31.6,
+      "iqr": 6.3999999999999995
+    },
+    {
+      "particion": "train",
+      "variable": "sulphates",
+      "n": 4543,
+      "media": 0.5312965001100594,
+      "mediana": 0.51,
+      "desviacion_estandar": 0.147213411598464,
+      "minimo": 0.22,
+      "q25": 0.43,
+      "q75": 0.6,
+      "maximo": 2,
+      "iqr": 0.16999999999999998
+    },
+    {
+      "particion": "train",
+      "variable": "total sulfur dioxide",
+      "n": 4543,
+      "media": 115.68291877613912,
+      "mediana": 118,
+      "desviacion_estandar": 56.72292288991321,
+      "minimo": 6,
+      "q25": 76,
+      "q75": 156,
+      "maximo": 366.5,
+      "iqr": 80
+    },
+    {
+      "particion": "train",
+      "variable": "volatile acidity",
+      "n": 4543,
+      "media": 0.3397215496368039,
+      "mediana": 0.29,
+      "desviacion_estandar": 0.165389085809916,
+      "minimo": 0.09,
+      "q25": 0.23,
+      "q75": 0.4,
+      "maximo": 1.58,
+      "iqr": 0.17
+    },
+    {
+      "particion": "validation",
+      "variable": "alcohol",
+      "n": 985,
+      "media": 10.499949238578681,
+      "mediana": 10.3,
+      "desviacion_estandar": 1.1960459489730342,
+      "minimo": 8,
+      "q25": 9.5,
+      "q75": 11.4,
+      "maximo": 14,
+      "iqr": 1.9000000000000004
+    },
+    {
+      "particion": "validation",
+      "variable": "chlorides",
+      "n": 985,
+      "media": 0.05649543147208122,
+      "mediana": 0.047,
+      "desviacion_estandar": 0.03961943235540172,
+      "minimo": 0.013,
+      "q25": 0.038,
+      "q75": 0.063,
+      "maximo": 0.611,
+      "iqr": 0.025
+    },
+    {
+      "particion": "validation",
+      "variable": "citric acid",
+      "n": 985,
+      "media": 0.3141015228426396,
+      "mediana": 0.31,
+      "desviacion_estandar": 0.1336564802891665,
+      "minimo": 0,
+      "q25": 0.24,
+      "q75": 0.38,
+      "maximo": 0.76,
+      "iqr": 0.14
+    },
+    {
+      "particion": "validation",
+      "variable": "density",
+      "n": 985,
+      "media": 0.9946728172588833,
+      "mediana": 0.9948,
+      "desviacion_estandar": 0.0032268570167283757,
+      "minimo": 0.98836,
+      "q25": 0.9924,
+      "q75": 0.99682,
+      "maximo": 1.03898,
+      "iqr": 0.0044200000000000905
+    },
+    {
+      "particion": "validation",
+      "variable": "fixed acidity",
+      "n": 985,
+      "media": 7.188426395939087,
+      "mediana": 6.9,
+      "desviacion_estandar": 1.337205275222557,
+      "minimo": 4.5,
+      "q25": 6.4,
+      "q75": 7.7,
+      "maximo": 14.2,
+      "iqr": 1.2999999999999998
+    },
+    {
+      "particion": "validation",
+      "variable": "free sulfur dioxide",
+      "n": 985,
+      "media": 30.563451776649746,
+      "mediana": 28,
+      "desviacion_estandar": 19.683723421851013,
+      "minimo": 3,
+      "q25": 17,
+      "q75": 41,
+      "maximo": 289,
+      "iqr": 24
+    },
+    {
+      "particion": "validation",
+      "variable": "pH",
+      "n": 985,
+      "media": 3.228253807106599,
+      "mediana": 3.22,
+      "desviacion_estandar": 0.1641434918691302,
+      "minimo": 2.85,
+      "q25": 3.11,
+      "q75": 3.32,
+      "maximo": 4.01,
+      "iqr": 0.20999999999999996
+    },
+    {
+      "particion": "validation",
+      "variable": "quality",
+      "n": 985,
+      "media": 5.808121827411168,
+      "mediana": 6,
+      "desviacion_estandar": 0.8746282749198886,
+      "minimo": 3,
+      "q25": 5,
+      "q75": 6,
+      "maximo": 9,
+      "iqr": 1
+    },
+    {
+      "particion": "validation",
+      "variable": "residual sugar",
+      "n": 985,
+      "media": 5.264162436548223,
+      "mediana": 2.9,
+      "desviacion_estandar": 4.868981059621552,
+      "minimo": 0.8,
+      "q25": 1.8,
+      "q75": 7.9,
+      "maximo": 65.8,
+      "iqr": 6.1000000000000005
+    },
+    {
+      "particion": "validation",
+      "variable": "sulphates",
+      "n": 985,
+      "media": 0.5292182741116751,
+      "mediana": 0.5,
+      "desviacion_estandar": 0.14714594433422265,
+      "minimo": 0.26,
+      "q25": 0.43,
+      "q75": 0.6,
+      "maximo": 1.59,
+      "iqr": 0.16999999999999998
+    },
+    {
+      "particion": "validation",
+      "variable": "total sulfur dioxide",
+      "n": 985,
+      "media": 115.23553299492386,
+      "mediana": 116,
+      "desviacion_estandar": 57.004451369700476,
+      "minimo": 8,
+      "q25": 77,
+      "q75": 154,
+      "maximo": 440,
+      "iqr": 77
+    },
+    {
+      "particion": "validation",
+      "variable": "volatile acidity",
+      "n": 985,
+      "media": 0.3397766497461929,
+      "mediana": 0.3,
+      "desviacion_estandar": 0.16276729380894167,
+      "minimo": 0.08,
+      "q25": 0.23,
+      "q75": 0.4,
+      "maximo": 1.24,
+      "iqr": 0.17
+    },
+    {
+      "particion": "test",
+      "variable": "alcohol",
+      "n": 969,
+      "media": 10.500227038183695,
+      "mediana": 10.4,
+      "desviacion_estandar": 1.1905726330206612,
+      "minimo": 8.5,
+      "q25": 9.5,
+      "q75": 11.3,
+      "maximo": 14.9,
+      "iqr": 1.8000000000000007
+    },
+    {
+      "particion": "test",
+      "variable": "chlorides",
+      "n": 969,
+      "media": 0.055153766769865845,
+      "mediana": 0.048,
+      "desviacion_estandar": 0.03205477119163428,
+      "minimo": 0.009,
+      "q25": 0.038,
+      "q75": 0.065,
+      "maximo": 0.413,
+      "iqr": 0.027000000000000003
+    },
+    {
+      "particion": "test",
+      "variable": "citric acid",
+      "n": 969,
+      "media": 0.3146233230134159,
+      "mediana": 0.3,
+      "desviacion_estandar": 0.1413486089385514,
+      "minimo": 0,
+      "q25": 0.25,
+      "q75": 0.39,
+      "maximo": 1,
+      "iqr": 0.14
+    },
+    {
+      "particion": "test",
+      "variable": "density",
+      "n": 969,
+      "media": 0.9945896542827657,
+      "mediana": 0.99496,
+      "desviacion_estandar": 0.0028301127231997775,
+      "minimo": 0.9874,
+      "q25": 0.9924,
+      "q75": 0.9968,
+      "maximo": 1.00196,
+      "iqr": 0.0044000000000000705
+    },
+    {
+      "particion": "test",
+      "variable": "fixed acidity",
+      "n": 969,
+      "media": 7.18359133126935,
+      "mediana": 7,
+      "desviacion_estandar": 1.1821455412728255,
+      "minimo": 4.4,
+      "q25": 6.4,
+      "q75": 7.7,
+      "maximo": 15.9,
+      "iqr": 1.2999999999999998
+    },
+    {
+      "particion": "test",
+      "variable": "free sulfur dioxide",
+      "n": 969,
+      "media": 30.385964912280702,
+      "mediana": 29,
+      "desviacion_estandar": 17.09491760060559,
+      "minimo": 2,
+      "q25": 17,
+      "q75": 41,
+      "maximo": 146.5,
+      "iqr": 24
+    },
+    {
+      "particion": "test",
+      "variable": "pH",
+      "n": 969,
+      "media": 3.2163467492260063,
+      "mediana": 3.21,
+      "desviacion_estandar": 0.15348589825478617,
+      "minimo": 2.84,
+      "q25": 3.11,
+      "q75": 3.32,
+      "maximo": 3.68,
+      "iqr": 0.20999999999999996
+    },
+    {
+      "particion": "test",
+      "variable": "quality",
+      "n": 969,
+      "media": 5.824561403508772,
+      "mediana": 6,
+      "desviacion_estandar": 0.8732570826706142,
+      "minimo": 3,
+      "q25": 5,
+      "q75": 6,
+      "maximo": 9,
+      "iqr": 1
+    },
+    {
+      "particion": "test",
+      "variable": "residual sugar",
+      "n": 969,
+      "media": 5.310681114551084,
+      "mediana": 3,
+      "desviacion_estandar": 4.44471514468834,
+      "minimo": 0.7,
+      "q25": 1.8,
+      "q75": 8,
+      "maximo": 20.8,
+      "iqr": 6.2
+    },
+    {
+      "particion": "test",
+      "variable": "sulphates",
+      "n": 969,
+      "media": 0.5332198142414861,
+      "mediana": 0.5,
+      "desviacion_estandar": 0.1577723088034528,
+      "minimo": 0.25,
+      "q25": 0.43,
+      "q75": 0.6,
+      "maximo": 1.95,
+      "iqr": 0.16999999999999998
+    },
+    {
+      "particion": "test",
+      "variable": "total sulfur dioxide",
+      "n": 969,
+      "media": 116.55108359133126,
+      "mediana": 119,
+      "desviacion_estandar": 55.11674050641864,
+      "minimo": 8,
+      "q25": 82,
+      "q75": 153,
+      "maximo": 344,
+      "iqr": 71
+    },
+    {
+      "particion": "test",
+      "variable": "volatile acidity",
+      "n": 969,
+      "media": 0.33929308565531474,
+      "mediana": 0.29,
+      "desviacion_estandar": 0.16314918249135357,
+      "minimo": 0.085,
+      "q25": 0.23,
+      "q75": 0.41,
+      "maximo": 1.005,
+      "iqr": 0.17999999999999997
+    }
+  ],
+  "Q06": [
+    {
+      "particion": "train",
+      "tipo_vino": "red",
+      "filas": 1115,
+      "quality_media": 5.64304932735426,
+      "quality_mediana": 6,
+      "quality_std": 0.8094668947884879,
+      "quality_min": 3,
+      "quality_max": 8,
+      "alcohol_medio": 10.413139013452914,
+      "density_media": 0.996768403587444,
+      "volatile_acidity_media": 0.5277578475336323,
+      "chlorides_media": 0.08732825112107623
+    },
+    {
+      "particion": "train",
+      "tipo_vino": "white",
+      "filas": 3428,
+      "quality_media": 5.876604434072346,
+      "quality_mediana": 6,
+      "quality_std": 0.8854436233653363,
+      "quality_min": 3,
+      "quality_max": 9,
+      "alcohol_medio": 10.512663360560094,
+      "density_media": 0.9940598483080514,
+      "volatile_acidity_media": 0.27856038506417735,
+      "chlorides_media": 0.04597112018669778
+    },
+    {
+      "particion": "validation",
+      "tipo_vino": "red",
+      "filas": 251,
+      "quality_media": 5.597609561752988,
+      "quality_mediana": 6,
+      "quality_std": 0.8058748432282802,
+      "quality_min": 3,
+      "quality_max": 8,
+      "alcohol_medio": 10.444422310756973,
+      "density_media": 0.9967198007968128,
+      "volatile_acidity_media": 0.5276494023904382,
+      "chlorides_media": 0.09054581673306773
+    },
+    {
+      "particion": "validation",
+      "tipo_vino": "white",
+      "filas": 734,
+      "quality_media": 5.880108991825613,
+      "quality_mediana": 6,
+      "quality_std": 0.8860365872488527,
+      "quality_min": 3,
+      "quality_max": 9,
+      "alcohol_medio": 10.518937329700272,
+      "density_media": 0.9939728269754768,
+      "volatile_acidity_media": 0.2755313351498638,
+      "chlorides_media": 0.044851498637602176
+    },
+    {
+      "particion": "test",
+      "tipo_vino": "red",
+      "filas": 233,
+      "quality_media": 5.643776824034335,
+      "quality_mediana": 6,
+      "quality_std": 0.8025645220459019,
+      "quality_min": 3,
+      "quality_max": 8,
+      "alcohol_medio": 10.446995708154507,
+      "density_media": 0.9966716738197425,
+      "volatile_acidity_media": 0.5283047210300429,
+      "chlorides_media": 0.08481115879828326
+    },
+    {
+      "particion": "test",
+      "tipo_vino": "white",
+      "filas": 736,
+      "quality_media": 5.881793478260869,
+      "quality_mediana": 6,
+      "quality_std": 0.8873380144277427,
+      "quality_min": 3,
+      "quality_max": 9,
+      "alcohol_medio": 10.517078804347825,
+      "density_media": 0.9939305366847826,
+      "volatile_acidity_media": 0.27945652173913044,
+      "chlorides_media": 0.04576494565217391
+    }
+  ],
+  "Q07": [
+    {
+      "particion": "train",
+      "variable": "alcohol",
+      "correlacion_quality": 0.44614055447599726,
+      "abs_correlacion_quality": 0.44614055447599726
+    },
+    {
+      "particion": "train",
+      "variable": "density",
+      "correlacion_quality": -0.311950255926777,
+      "abs_correlacion_quality": 0.311950255926777
+    },
+    {
+      "particion": "train",
+      "variable": "volatile acidity",
+      "correlacion_quality": -0.2700111122115071,
+      "abs_correlacion_quality": 0.2700111122115071
+    },
+    {
+      "particion": "train",
+      "variable": "chlorides",
+      "correlacion_quality": -0.2020075194302566,
+      "abs_correlacion_quality": 0.2020075194302566
+    },
+    {
+      "particion": "train",
+      "variable": "citric acid",
+      "correlacion_quality": 0.08362006148184994,
+      "abs_correlacion_quality": 0.08362006148184994
+    },
+    {
+      "particion": "train",
+      "variable": "fixed acidity",
+      "correlacion_quality": -0.07230393173719975,
+      "abs_correlacion_quality": 0.07230393173719975
+    },
+    {
+      "particion": "train",
+      "variable": "free sulfur dioxide",
+      "correlacion_quality": 0.063784050875246,
+      "abs_correlacion_quality": 0.063784050875246
+    },
+    {
+      "particion": "train",
+      "variable": "residual sugar",
+      "correlacion_quality": -0.05052179941522985,
+      "abs_correlacion_quality": 0.05052179941522985
+    },
+    {
+      "particion": "train",
+      "variable": "sulphates",
+      "correlacion_quality": 0.045758503923983306,
+      "abs_correlacion_quality": 0.045758503923983306
+    },
+    {
+      "particion": "train",
+      "variable": "total sulfur dioxide",
+      "correlacion_quality": -0.03644293187797838,
+      "abs_correlacion_quality": 0.03644293187797838
+    },
+    {
+      "particion": "train",
+      "variable": "pH",
+      "correlacion_quality": 0.01614175960523071,
+      "abs_correlacion_quality": 0.01614175960523071
+    },
+    {
+      "particion": "validation",
+      "variable": "alcohol",
+      "correlacion_quality": 0.43137603590607315,
+      "abs_correlacion_quality": 0.43137603590607315
+    },
+    {
+      "particion": "validation",
+      "variable": "density",
+      "correlacion_quality": -0.2662312973137321,
+      "abs_correlacion_quality": 0.2662312973137321
+    },
+    {
+      "particion": "validation",
+      "variable": "volatile acidity",
+      "correlacion_quality": -0.25839813889024044,
+      "abs_correlacion_quality": 0.25839813889024044
+    },
+    {
+      "particion": "validation",
+      "variable": "chlorides",
+      "correlacion_quality": -0.18518368230768803,
+      "abs_correlacion_quality": 0.18518368230768803
+    },
+    {
+      "particion": "validation",
+      "variable": "citric acid",
+      "correlacion_quality": 0.0899352089427891,
+      "abs_correlacion_quality": 0.0899352089427891
+    },
+    {
+      "particion": "validation",
+      "variable": "fixed acidity",
+      "correlacion_quality": -0.0849701247803828,
+      "abs_correlacion_quality": 0.0849701247803828
+    },
+    {
+      "particion": "validation",
+      "variable": "pH",
+      "correlacion_quality": 0.056842296871477495,
+      "abs_correlacion_quality": 0.056842296871477495
+    },
+    {
+      "particion": "validation",
+      "variable": "sulphates",
+      "correlacion_quality": -0.024145406764472393,
+      "abs_correlacion_quality": 0.024145406764472393
+    },
+    {
+      "particion": "validation",
+      "variable": "free sulfur dioxide",
+      "correlacion_quality": 0.023729684361125637,
+      "abs_correlacion_quality": 0.023729684361125637
+    },
+    {
+      "particion": "validation",
+      "variable": "total sulfur dioxide",
+      "correlacion_quality": -0.01939430532347767,
+      "abs_correlacion_quality": 0.01939430532347767
+    },
+    {
+      "particion": "validation",
+      "variable": "residual sugar",
+      "correlacion_quality": 0.005662140630480469,
+      "abs_correlacion_quality": 0.005662140630480469
+    },
+    {
+      "particion": "test",
+      "variable": "alcohol",
+      "correlacion_quality": 0.44911474237134164,
+      "abs_correlacion_quality": 0.44911474237134164
+    },
+    {
+      "particion": "test",
+      "variable": "density",
+      "correlacion_quality": -0.32338287594611975,
+      "abs_correlacion_quality": 0.32338287594611975
+    },
+    {
+      "particion": "test",
+      "variable": "volatile acidity",
+      "correlacion_quality": -0.25266220355109437,
+      "abs_correlacion_quality": 0.25266220355109437
+    },
+    {
+      "particion": "test",
+      "variable": "chlorides",
+      "correlacion_quality": -0.21585446908229786,
+      "abs_correlacion_quality": 0.21585446908229786
+    },
+    {
+      "particion": "test",
+      "variable": "citric acid",
+      "correlacion_quality": 0.09102460122227081,
+      "abs_correlacion_quality": 0.09102460122227081
+    },
+    {
+      "particion": "test",
+      "variable": "fixed acidity",
+      "correlacion_quality": -0.09095470423966874,
+      "abs_correlacion_quality": 0.09095470423966874
+    },
+    {
+      "particion": "test",
+      "variable": "total sulfur dioxide",
+      "correlacion_quality": -0.08863998624324437,
+      "abs_correlacion_quality": 0.08863998624324437
+    },
+    {
+      "particion": "test",
+      "variable": "sulphates",
+      "correlacion_quality": 0.06596362665812913,
+      "abs_correlacion_quality": 0.06596362665812913
+    },
+    {
+      "particion": "test",
+      "variable": "free sulfur dioxide",
+      "correlacion_quality": 0.05332764787609437,
+      "abs_correlacion_quality": 0.05332764787609437
+    },
+    {
+      "particion": "test",
+      "variable": "residual sugar",
+      "correlacion_quality": -0.016484250253613268,
+      "abs_correlacion_quality": 0.016484250253613268
+    },
+    {
+      "particion": "test",
+      "variable": "pH",
+      "correlacion_quality": -0.0035535673503035267,
+      "abs_correlacion_quality": 0.0035535673503035267
+    }
+  ],
+  "Q08": [
+    {
+      "filas": 7,
+      "fixed_acidity_media": 8.485714285714286,
+      "volatile_acidity_media": 0.9428571428571428,
+      "citric_acid_media": 0.16428571428571428,
+      "residual_sugar_media": 2.392857142857143,
+      "chlorides_media": 0.12357142857142857,
+      "free_sulfur_dioxide_media": 13.714285714285714,
+      "total_sulfur_dioxide_media": 29.571428571428573,
+      "density_media": 0.9973085714285714,
+      "ph_media": 3.41,
+      "sulphates_media": 0.5599999999999999,
+      "alcohol_media": 10.142857142857142,
+      "particion": "train",
+      "tipo_vino": "red",
+      "quality": 3
+    },
+    {
+      "filas": 37,
+      "fixed_acidity_media": 7.978378378378378,
+      "volatile_acidity_media": 0.7002702702702702,
+      "citric_acid_media": 0.1891891891891892,
+      "residual_sugar_media": 2.6783783783783783,
+      "chlorides_media": 0.09783783783783784,
+      "free_sulfur_dioxide_media": 12.54054054054054,
+      "total_sulfur_dioxide_media": 35.189189189189186,
+      "density_media": 0.9966872972972972,
+      "ph_media": 3.3645945945945943,
+      "sulphates_media": 0.6224324324324325,
+      "alcohol_media": 10.294594594594594,
+      "particion": "train",
+      "tipo_vino": "red",
+      "quality": 4
+    },
+    {
+      "filas": 469,
+      "fixed_acidity_media": 8.177398720682302,
+      "volatile_acidity_media": 0.5763965884861407,
+      "citric_acid_media": 0.23925373134328357,
+      "residual_sugar_media": 2.5046908315565033,
+      "chlorides_media": 0.09183582089552238,
+      "free_sulfur_dioxide_media": 16.84008528784648,
+      "total_sulfur_dioxide_media": 54.33262260127932,
+      "density_media": 0.9971064818763327,
+      "ph_media": 3.3000639658848616,
+      "sulphates_media": 0.6150106609808103,
+      "alcohol_media": 9.863965884861408,
+      "particion": "train",
+      "tipo_vino": "red",
+      "quality": 5
+    },
+    {
+      "filas": 449,
+      "fixed_acidity_media": 8.361024498886414,
+      "volatile_acidity_media": 0.4994097995545657,
+      "citric_acid_media": 0.27503340757238304,
+      "residual_sugar_media": 2.5610244988864146,
+      "chlorides_media": 0.08500445434298441,
+      "free_sulfur_dioxide_media": 15.528953229398663,
+      "total_sulfur_dioxide_media": 39.44988864142539,
+      "density_media": 0.9966674610244989,
+      "ph_media": 3.3196213808463253,
+      "sulphates_media": 0.673630289532294,
+      "alcohol_media": 10.641722345953971,
+      "particion": "train",
+      "tipo_vino": "red",
+      "quality": 6
+    },
+    {
+      "filas": 140,
+      "fixed_acidity_media": 9.016428571428571,
+      "volatile_acidity_media": 0.40039285714285716,
+      "citric_acid_media": 0.3801428571428571,
+      "residual_sugar_media": 2.65,
+      "chlorides_media": 0.07707142857142857,
+      "free_sulfur_dioxide_media": 14.232142857142858,
+      "total_sulfur_dioxide_media": 34.42857142857143,
+      "density_media": 0.9961200714285714,
+      "ph_media": 3.2736428571428573,
+      "sulphates_media": 0.7439285714285715,
+      "alcohol_media": 11.425119047619047,
+      "particion": "train",
+      "tipo_vino": "red",
+      "quality": 7
+    },
+    {
+      "filas": 13,
+      "fixed_acidity_media": 8.515384615384615,
+      "volatile_acidity_media": 0.40923076923076923,
+      "citric_acid_media": 0.3861538461538462,
+      "residual_sugar_media": 2.4384615384615382,
+      "chlorides_media": 0.066,
+      "free_sulfur_dioxide_media": 12.307692307692308,
+      "total_sulfur_dioxide_media": 35.46153846153846,
+      "density_media": 0.99498,
+      "ph_media": 3.256153846153846,
+      "sulphates_media": 0.78,
+      "alcohol_media": 11.915384615384616,
+      "particion": "train",
+      "tipo_vino": "red",
+      "quality": 8
+    },
+    {
+      "filas": 14,
+      "fixed_acidity_media": 7.471428571428571,
+      "volatile_acidity_media": 0.2982142857142857,
+      "citric_acid_media": 0.3314285714285714,
+      "residual_sugar_media": 6.817857142857143,
+      "chlorides_media": 0.047,
+      "free_sulfur_dioxide_media": 40.92857142857143,
+      "total_sulfur_dioxide_media": 159.89285714285714,
+      "density_media": 0.9950057142857143,
+      "ph_media": 3.207857142857143,
+      "sulphates_media": 0.44857142857142857,
+      "alcohol_media": 10.257142857142856,
+      "particion": "train",
+      "tipo_vino": "white",
+      "quality": 3
+    },
+    {
+      "filas": 112,
+      "fixed_acidity_media": 7.101785714285714,
+      "volatile_acidity_media": 0.38973214285714286,
+      "citric_acid_media": 0.29776785714285714,
+      "residual_sugar_media": 4.668303571428572,
+      "chlorides_media": 0.05102678571428571,
+      "free_sulfur_dioxide_media": 22.651785714285715,
+      "total_sulfur_dioxide_media": 125.25446428571429,
+      "density_media": 0.994205,
+      "ph_media": 3.187857142857143,
+      "sulphates_media": 0.48151785714285716,
+      "alcohol_media": 10.209375,
+      "particion": "train",
+      "tipo_vino": "white",
+      "quality": 4
+    },
+    {
+      "filas": 1029,
+      "fixed_acidity_media": 6.9367346938775505,
+      "volatile_acidity_media": 0.302891156462585,
+      "citric_acid_media": 0.3402332361516035,
+      "residual_sugar_media": 7.525072886297377,
+      "chlorides_media": 0.051818270165208936,
+      "free_sulfur_dioxide_media": 36.26967930029154,
+      "total_sulfur_dioxide_media": 150.790573372206,
+      "density_media": 0.9953114382896014,
+      "ph_media": 3.16865889212828,
+      "sulphates_media": 0.48165208940719145,
+      "alcohol_media": 9.811448007774539,
+      "particion": "train",
+      "tipo_vino": "white",
+      "quality": 5
+    },
+    {
+      "filas": 1530,
+      "fixed_acidity_media": 6.857320261437909,
+      "volatile_acidity_media": 0.2609607843137255,
+      "citric_acid_media": 0.3424444444444445,
+      "residual_sugar_media": 6.499771241830065,
+      "chlorides_media": 0.04535947712418301,
+      "free_sulfur_dioxide_media": 36.065032679738565,
+      "total_sulfur_dioxide_media": 137.6408496732026,
+      "density_media": 0.9940105620915033,
+      "ph_media": 3.1866535947712418,
+      "sulphates_media": 0.49217647058823527,
+      "alcohol_media": 10.559771241830065,
+      "particion": "train",
+      "tipo_vino": "white",
+      "quality": 6
+    },
+    {
+      "filas": 617,
+      "fixed_acidity_media": 6.7268233387358185,
+      "volatile_acidity_media": 0.26320097244732577,
+      "citric_acid_media": 0.326482982171799,
+      "residual_sugar_media": 5.196029173419773,
+      "chlorides_media": 0.038461912479740686,
+      "free_sulfur_dioxide_media": 34.07131280388979,
+      "total_sulfur_dioxide_media": 125.99270664505673,
+      "density_media": 0.9924507617504053,
+      "ph_media": 3.21452188006483,
+      "sulphates_media": 0.5056564019448947,
+      "alcohol_media": 11.388541329011346,
+      "particion": "train",
+      "tipo_vino": "white",
+      "quality": 7
+    },
+    {
+      "filas": 123,
+      "fixed_acidity_media": 6.634146341463414,
+      "volatile_acidity_media": 0.26723577235772356,
+      "citric_acid_media": 0.3186178861788618,
+      "residual_sugar_media": 5.376422764227642,
+      "chlorides_media": 0.03804878048780488,
+      "free_sulfur_dioxide_media": 36.146341463414636,
+      "total_sulfur_dioxide_media": 125.3821138211382,
+      "density_media": 0.9920733333333334,
+      "ph_media": 3.216991869918699,
+      "sulphates_media": 0.48284552845528456,
+      "alcohol_media": 11.671544715447153,
+      "particion": "train",
+      "tipo_vino": "white",
+      "quality": 8
+    },
+    {
+      "filas": 3,
+      "fixed_acidity_media": 7.8,
+      "volatile_acidity_media": 0.29,
+      "citric_acid_media": 0.3833333333333333,
+      "residual_sugar_media": 5.6000000000000005,
+      "chlorides_media": 0.028,
+      "free_sulfur_dioxide_media": 37.333333333333336,
+      "total_sulfur_dioxide_media": 127.33333333333333,
+      "density_media": 0.9924499999999999,
+      "ph_media": 3.2533333333333334,
+      "sulphates_media": 0.43333333333333335,
+      "alcohol_media": 11.866666666666667,
+      "particion": "train",
+      "tipo_vino": "white",
+      "quality": 9
+    },
+    {
+      "filas": 2,
+      "fixed_acidity_media": 8.55,
+      "volatile_acidity_media": 0.685,
+      "citric_acid_media": 0.255,
+      "residual_sugar_media": 1.9500000000000002,
+      "chlorides_media": 0.139,
+      "free_sulfur_dioxide_media": 5.5,
+      "total_sulfur_dioxide_media": 14,
+      "density_media": 0.9977,
+      "ph_media": 3.355,
+      "sulphates_media": 0.63,
+      "alcohol_media": 9.175,
+      "particion": "validation",
+      "tipo_vino": "red",
+      "quality": 3
+    },
+    {
+      "filas": 8,
+      "fixed_acidity_media": 6.9,
+      "volatile_acidity_media": 0.8,
+      "citric_acid_media": 0.07,
+      "residual_sugar_media": 2.1625,
+      "chlorides_media": 0.069,
+      "free_sulfur_dioxide_media": 13,
+      "total_sulfur_dioxide_media": 39.625,
+      "density_media": 0.9954375,
+      "ph_media": 3.4175,
+      "sulphates_media": 0.47375,
+      "alcohol_media": 10.10625,
+      "particion": "validation",
+      "tipo_vino": "red",
+      "quality": 4
+    },
+    {
+      "filas": 113,
+      "fixed_acidity_media": 8.284070796460178,
+      "volatile_acidity_media": 0.57570796460177,
+      "citric_acid_media": 0.270353982300885,
+      "residual_sugar_media": 2.575663716814159,
+      "chlorides_media": 0.09989380530973452,
+      "free_sulfur_dioxide_media": 17.194690265486727,
+      "total_sulfur_dioxide_media": 60.9646017699115,
+      "density_media": 0.9972672566371681,
+      "ph_media": 3.3019469026548673,
+      "sulphates_media": 0.6520353982300886,
+      "alcohol_media": 9.934513274336283,
+      "particion": "validation",
+      "tipo_vino": "red",
+      "quality": 5
+    },
+    {
+      "filas": 97,
+      "fixed_acidity_media": 8.35257731958763,
+      "volatile_acidity_media": 0.4841752577319588,
+      "citric_acid_media": 0.2831958762886598,
+      "residual_sugar_media": 2.229896907216495,
+      "chlorides_media": 0.08397938144329897,
+      "free_sulfur_dioxide_media": 15.695876288659793,
+      "total_sulfur_dioxide_media": 43.350515463917525,
+      "density_media": 0.996381443298969,
+      "ph_media": 3.323505154639175,
+      "sulphates_media": 0.6623711340206185,
+      "alcohol_media": 10.675773195876289,
+      "particion": "validation",
+      "tipo_vino": "red",
+      "quality": 6
+    },
+    {
+      "filas": 28,
+      "fixed_acidity_media": 8.632142857142856,
+      "volatile_acidity_media": 0.4060714285714286,
+      "citric_acid_media": 0.3710714285714286,
+      "residual_sugar_media": 3.0785714285714287,
+      "chlorides_media": 0.08021428571428571,
+      "free_sulfur_dioxide_media": 10.839285714285714,
+      "total_sulfur_dioxide_media": 35.964285714285715,
+      "density_media": 0.9961396428571428,
+      "ph_media": 3.323928571428571,
+      "sulphates_media": 0.7267857142857144,
+      "alcohol_media": 11.689285714285715,
+      "particion": "validation",
+      "tipo_vino": "red",
+      "quality": 7
+    },
+    {
+      "filas": 3,
+      "fixed_acidity_media": 7.7,
+      "volatile_acidity_media": 0.4266666666666666,
+      "citric_acid_media": 0.2833333333333333,
+      "residual_sugar_media": 2.566666666666667,
+      "chlorides_media": 0.07233333333333333,
+      "free_sulfur_dioxide_media": 22,
+      "total_sulfur_dioxide_media": 35.333333333333336,
+      "density_media": 0.9952200000000001,
+      "ph_media": 3.35,
+      "sulphates_media": 0.7666666666666666,
+      "alcohol_media": 12.299999999999999,
+      "particion": "validation",
+      "tipo_vino": "red",
+      "quality": 8
+    },
+    {
+      "filas": 3,
+      "fixed_acidity_media": 6.866666666666667,
+      "volatile_acidity_media": 0.37666666666666665,
+      "citric_acid_media": 0.34,
+      "residual_sugar_media": 2.9,
+      "chlorides_media": 0.034333333333333334,
+      "free_sulfur_dioxide_media": 99.66666666666667,
+      "total_sulfur_dioxide_media": 172,
+      "density_media": 0.9924,
+      "ph_media": 3.266666666666667,
+      "sulphates_media": 0.5166666666666667,
+      "alcohol_media": 11.166666666666666,
+      "particion": "validation",
+      "tipo_vino": "white",
+      "quality": 3
+    },
+    {
+      "filas": 25,
+      "fixed_acidity_media": 7.184,
+      "volatile_acidity_media": 0.3406,
+      "citric_acid_media": 0.3308,
+      "residual_sugar_media": 5.334,
+      "chlorides_media": 0.04556,
+      "free_sulfur_dioxide_media": 28.48,
+      "total_sulfur_dioxide_media": 117.4,
+      "density_media": 0.9946556,
+      "ph_media": 3.1428000000000003,
+      "sulphates_media": 0.4732,
+      "alcohol_media": 10.1,
+      "particion": "validation",
+      "tipo_vino": "white",
+      "quality": 4
+    },
+    {
+      "filas": 212,
+      "fixed_acidity_media": 6.880188679245283,
+      "volatile_acidity_media": 0.2915801886792453,
+      "citric_acid_media": 0.3236320754716981,
+      "residual_sugar_media": 6.666981132075472,
+      "chlorides_media": 0.05016509433962264,
+      "free_sulfur_dioxide_media": 37.17216981132076,
+      "total_sulfur_dioxide_media": 150.5259433962264,
+      "density_media": 0.9950640330188679,
+      "ph_media": 3.1825943396226415,
+      "sulphates_media": 0.49320754716981136,
+      "alcohol_media": 9.825471698113208,
+      "particion": "validation",
+      "tipo_vino": "white",
+      "quality": 5
+    },
+    {
+      "filas": 342,
+      "fixed_acidity_media": 6.775730994152047,
+      "volatile_acidity_media": 0.26162280701754387,
+      "citric_acid_media": 0.3267836257309942,
+      "residual_sugar_media": 6.578947368421052,
+      "chlorides_media": 0.04544444444444445,
+      "free_sulfur_dioxide_media": 34.83625730994152,
+      "total_sulfur_dioxide_media": 136.58187134502924,
+      "density_media": 0.994013947368421,
+      "ph_media": 3.1890643274853803,
+      "sulphates_media": 0.4797953216374269,
+      "alcohol_media": 10.552631578947368,
+      "particion": "validation",
+      "tipo_vino": "white",
+      "quality": 6
+    },
+    {
+      "filas": 122,
+      "fixed_acidity_media": 6.686065573770493,
+      "volatile_acidity_media": 0.2714344262295082,
+      "citric_acid_media": 0.3179508196721311,
+      "residual_sugar_media": 4.470901639344262,
+      "chlorides_media": 0.03482786885245901,
+      "free_sulfur_dioxide_media": 33.99590163934426,
+      "total_sulfur_dioxide_media": 121.81557377049181,
+      "density_media": 0.991928606557377,
+      "ph_media": 3.248770491803279,
+      "sulphates_media": 0.4751639344262295,
+      "alcohol_media": 11.572950819672132,
+      "particion": "validation",
+      "tipo_vino": "white",
+      "quality": 7
+    },
+    {
+      "filas": 29,
+      "fixed_acidity_media": 6.855172413793104,
+      "volatile_acidity_media": 0.27,
+      "citric_acid_media": 0.35586206896551725,
+      "residual_sugar_media": 7.25,
+      "chlorides_media": 0.042482758620689655,
+      "free_sulfur_dioxide_media": 40.62068965517241,
+      "total_sulfur_dioxide_media": 135.68965517241378,
+      "density_media": 0.9938337931034482,
+      "ph_media": 3.229655172413793,
+      "sulphates_media": 0.5186206896551724,
+      "alcohol_media": 10.986206896551725,
+      "particion": "validation",
+      "tipo_vino": "white",
+      "quality": 8
+    },
+    {
+      "filas": 1,
+      "fixed_acidity_media": 6.6,
+      "volatile_acidity_media": 0.36,
+      "citric_acid_media": 0.29,
+      "residual_sugar_media": 1.6,
+      "chlorides_media": 0.021,
+      "free_sulfur_dioxide_media": 24,
+      "total_sulfur_dioxide_media": 85,
+      "density_media": 0.98965,
+      "ph_media": 3.41,
+      "sulphates_media": 0.61,
+      "alcohol_media": 12.4,
+      "particion": "validation",
+      "tipo_vino": "white",
+      "quality": 9
+    },
+    {
+      "filas": 1,
+      "fixed_acidity_media": 7.1,
+      "volatile_acidity_media": 0.875,
+      "citric_acid_media": 0.05,
+      "residual_sugar_media": 5.7,
+      "chlorides_media": 0.082,
+      "free_sulfur_dioxide_media": 3,
+      "total_sulfur_dioxide_media": 14,
+      "density_media": 0.99808,
+      "ph_media": 3.4,
+      "sulphates_media": 0.52,
+      "alcohol_media": 10.2,
+      "particion": "test",
+      "tipo_vino": "red",
+      "quality": 3
+    },
+    {
+      "filas": 8,
+      "fixed_acidity_media": 7.7375,
+      "volatile_acidity_media": 0.55875,
+      "citric_acid_media": 0.20875,
+      "residual_sugar_media": 3.3,
+      "chlorides_media": 0.07925,
+      "free_sulfur_dioxide_media": 10.25,
+      "total_sulfur_dioxide_media": 37.75,
+      "density_media": 0.9969775,
+      "ph_media": 3.42375,
+      "sulphates_media": 0.59875,
+      "alcohol_media": 10.2875,
+      "particion": "test",
+      "tipo_vino": "red",
+      "quality": 4
+    },
+    {
+      "filas": 99,
+      "fixed_acidity_media": 7.985858585858586,
+      "volatile_acidity_media": 0.5816161616161616,
+      "citric_acid_media": 0.23424242424242425,
+      "residual_sugar_media": 2.5898989898989897,
+      "chlorides_media": 0.08882828282828284,
+      "free_sulfur_dioxide_media": 17.424242424242426,
+      "total_sulfur_dioxide_media": 61.76767676767677,
+      "density_media": 0.9969033333333334,
+      "ph_media": 3.3315151515151515,
+      "sulphates_media": 0.6137373737373737,
+      "alcohol_media": 10.029292929292929,
+      "particion": "test",
+      "tipo_vino": "red",
+      "quality": 5
+    },
+    {
+      "filas": 92,
+      "fixed_acidity_media": 8.273913043478261,
+      "volatile_acidity_media": 0.5021195652173913,
+      "citric_acid_media": 0.2580434782608696,
+      "residual_sugar_media": 2.328804347826087,
+      "chlorides_media": 0.08575,
+      "free_sulfur_dioxide_media": 16.619565217391305,
+      "total_sulfur_dioxide_media": 45.18478260869565,
+      "density_media": 0.9966056521739131,
+      "ph_media": 3.3047826086956524,
+      "sulphates_media": 0.6972826086956523,
+      "alcohol_media": 10.521195652173914,
+      "particion": "test",
+      "tipo_vino": "red",
+      "quality": 6
+    },
+    {
+      "filas": 31,
+      "fixed_acidity_media": 8.438709677419356,
+      "volatile_acidity_media": 0.4179032258064516,
+      "citric_acid_media": 0.35645161290322586,
+      "residual_sugar_media": 2.7161290322580647,
+      "chlorides_media": 0.07112903225806452,
+      "free_sulfur_dioxide_media": 16.096774193548388,
+      "total_sulfur_dioxide_media": 36.83870967741935,
+      "density_media": 0.9960009677419355,
+      "ph_media": 3.3380645161290325,
+      "sulphates_media": 0.7422580645161291,
+      "alcohol_media": 11.448387096774193,
+      "particion": "test",
+      "tipo_vino": "red",
+      "quality": 7
+    },
+    {
+      "filas": 2,
+      "fixed_acidity_media": 10.2,
+      "volatile_acidity_media": 0.51,
+      "citric_acid_media": 0.585,
+      "residual_sugar_media": 3.5,
+      "chlorides_media": 0.07849999999999999,
+      "free_sulfur_dioxide_media": 6.5,
+      "total_sulfur_dioxide_media": 17.5,
+      "density_media": 0.99671,
+      "ph_media": 3.215,
+      "sulphates_media": 0.69,
+      "alcohol_media": 12.95,
+      "particion": "test",
+      "tipo_vino": "red",
+      "quality": 8
+    },
+    {
+      "filas": 3,
+      "fixed_acidity_media": 8.933333333333334,
+      "volatile_acidity_media": 0.45333333333333337,
+      "citric_acid_media": 0.35333333333333333,
+      "residual_sugar_media": 7.8999999999999995,
+      "chlorides_media": 0.10833333333333334,
+      "free_sulfur_dioxide_media": 64.83333333333333,
+      "total_sulfur_dioxide_media": 219.16666666666666,
+      "density_media": 0.9968,
+      "ph_media": 3.0133333333333336,
+      "sulphates_media": 0.5533333333333333,
+      "alcohol_media": 9.933333333333332,
+      "particion": "test",
+      "tipo_vino": "white",
+      "quality": 3
+    },
+    {
+      "filas": 26,
+      "fixed_acidity_media": 7.196153846153846,
+      "volatile_acidity_media": 0.3836538461538461,
+      "citric_acid_media": 0.30653846153846154,
+      "residual_sugar_media": 3.776923076923077,
+      "chlorides_media": 0.05046153846153846,
+      "free_sulfur_dioxide_media": 21.48076923076923,
+      "total_sulfur_dioxide_media": 132.96153846153845,
+      "density_media": 0.9942211538461538,
+      "ph_media": 3.2,
+      "sulphates_media": 0.45576923076923076,
+      "alcohol_media": 9.957692307692307,
+      "particion": "test",
+      "tipo_vino": "white",
+      "quality": 4
+    },
+    {
+      "filas": 216,
+      "fixed_acidity_media": 6.9736111111111105,
+      "volatile_acidity_media": 0.3080555555555556,
+      "citric_acid_media": 0.33912037037037035,
+      "residual_sugar_media": 7.084953703703703,
+      "chlorides_media": 0.05160648148148148,
+      "free_sulfur_dioxide_media": 36.479166666666664,
+      "total_sulfur_dioxide_media": 151.81944444444446,
+      "density_media": 0.9952246296296297,
+      "ph_media": 3.1561574074074077,
+      "sulphates_media": 0.47402777777777777,
+      "alcohol_media": 9.780092592592593,
+      "particion": "test",
+      "tipo_vino": "white",
+      "quality": 5
+    },
+    {
+      "filas": 326,
+      "fixed_acidity_media": 6.81042944785276,
+      "volatile_acidity_media": 0.2575920245398773,
+      "citric_acid_media": 0.329079754601227,
+      "residual_sugar_media": 6.024539877300613,
+      "chlorides_media": 0.044312883435582824,
+      "free_sulfur_dioxide_media": 34.559815950920246,
+      "total_sulfur_dioxide_media": 134.75,
+      "density_media": 0.9936751993865031,
+      "ph_media": 3.197239263803681,
+      "sulphates_media": 0.49794478527607366,
+      "alcohol_media": 10.672443762781187,
+      "particion": "test",
+      "tipo_vino": "white",
+      "quality": 6
+    },
+    {
+      "filas": 141,
+      "fixed_acidity_media": 6.811347517730496,
+      "volatile_acidity_media": 0.25336879432624115,
+      "citric_acid_media": 0.32851063829787236,
+      "residual_sugar_media": 5.763829787234043,
+      "chlorides_media": 0.039914893617021274,
+      "free_sulfur_dioxide_media": 34.47517730496454,
+      "total_sulfur_dioxide_media": 124.12765957446808,
+      "density_media": 0.9929127659574468,
+      "ph_media": 3.1809929078014183,
+      "sulphates_media": 0.5160992907801418,
+      "alcohol_media": 11.100378250591016,
+      "particion": "test",
+      "tipo_vino": "white",
+      "quality": 7
+    },
+    {
+      "filas": 23,
+      "fixed_acidity_media": 6.530434782608695,
+      "volatile_acidity_media": 0.3410869565217391,
+      "citric_acid_media": 0.3317391304347826,
+      "residual_sugar_media": 5.258695652173913,
+      "chlorides_media": 0.03447826086956522,
+      "free_sulfur_dioxide_media": 34.869565217391305,
+      "total_sulfur_dioxide_media": 118.34782608695652,
+      "density_media": 0.9910908695652175,
+      "ph_media": 3.213913043478261,
+      "sulphates_media": 0.46347826086956523,
+      "alcohol_media": 12.265217391304349,
+      "particion": "test",
+      "tipo_vino": "white",
+      "quality": 8
+    },
+    {
+      "filas": 1,
+      "fixed_acidity_media": 7.1,
+      "volatile_acidity_media": 0.26,
+      "citric_acid_media": 0.49,
+      "residual_sugar_media": 2.2,
+      "chlorides_media": 0.032,
+      "free_sulfur_dioxide_media": 31,
+      "total_sulfur_dioxide_media": 113,
+      "density_media": 0.9903,
+      "ph_media": 3.37,
+      "sulphates_media": 0.42,
+      "alcohol_media": 12.9,
+      "particion": "test",
+      "tipo_vino": "white",
+      "quality": 9
+    }
+  ],
+  "Q09": [
+    {
+      "filas": 21,
+      "particion": "train",
+      "quality": 3
+    },
+    {
+      "filas": 136,
+      "particion": "train",
+      "quality": 8
+    },
+    {
+      "filas": 3,
+      "particion": "train",
+      "quality": 9
+    },
+    {
+      "filas": 5,
+      "particion": "validation",
+      "quality": 3
+    },
+    {
+      "filas": 32,
+      "particion": "validation",
+      "quality": 8
+    },
+    {
+      "filas": 1,
+      "particion": "validation",
+      "quality": 9
+    },
+    {
+      "filas": 4,
+      "particion": "test",
+      "quality": 3
+    },
+    {
+      "filas": 25,
+      "particion": "test",
+      "quality": 8
+    },
+    {
+      "filas": 1,
+      "particion": "test",
+      "quality": 9
+    }
+  ],
+  "Q10": [
+    {
+      "particion": "train",
+      "filas": 4543,
+      "grupos_unicos": 3725,
+      "duplicados_adicionales": 818
+    },
+    {
+      "particion": "validation",
+      "filas": 985,
+      "grupos_unicos": 800,
+      "duplicados_adicionales": 185
+    },
+    {
+      "particion": "test",
+      "filas": 969,
+      "grupos_unicos": 795,
+      "duplicados_adicionales": 174
+    }
+  ],
+  "Q11": [
+    {
+      "grupos_con_fuga": 0
+    }
+  ],
+  "Q12": [
+    {
+      "variable": "alcohol",
+      "tipo_variable": "numerica",
+      "transformacion": "StandardScaler",
+      "media_train": 10.488236847897864,
+      "escala_train": 1.192557496149206,
+      "origen_ajuste": "train"
+    },
+    {
+      "variable": "chlorides",
+      "tipo_variable": "numerica",
+      "transformacion": "StandardScaler",
+      "media_train": 0.05612150561303104,
+      "escala_train": 0.03458084896760961,
+      "origen_ajuste": "train"
+    },
+    {
+      "variable": "citric acid",
+      "tipo_variable": "numerica",
+      "transformacion": "StandardScaler",
+      "media_train": 0.32047105436935946,
+      "escala_train": 0.14851854233262549,
+      "origen_ajuste": "train"
+    },
+    {
+      "variable": "density",
+      "tipo_variable": "numerica",
+      "transformacion": "StandardScaler",
+      "media_train": 0.9947246158925819,
+      "escala_train": 0.0029820007186980644,
+      "origen_ajuste": "train"
+    },
+    {
+      "variable": "fixed acidity",
+      "tipo_variable": "numerica",
+      "transformacion": "StandardScaler",
+      "media_train": 7.227900066035659,
+      "escala_train": 1.310603412387996,
+      "origen_ajuste": "train"
+    },
+    {
+      "variable": "free sulfur dioxide",
+      "tipo_variable": "numerica",
+      "transformacion": "StandardScaler",
+      "media_train": 30.546775258639666,
+      "escala_train": 17.443666193246184,
+      "origen_ajuste": "train"
+    },
+    {
+      "variable": "pH",
+      "tipo_variable": "numerica",
+      "transformacion": "StandardScaler",
+      "media_train": 3.216845696676205,
+      "escala_train": 0.16151338177528,
+      "origen_ajuste": "train"
+    },
+    {
+      "variable": "residual sugar",
+      "tipo_variable": "numerica",
+      "transformacion": "StandardScaler",
+      "media_train": 5.510334580673564,
+      "escala_train": 4.796724896402897,
+      "origen_ajuste": "train"
+    },
+    {
+      "variable": "sulphates",
+      "tipo_variable": "numerica",
+      "transformacion": "StandardScaler",
+      "media_train": 0.5312965001100594,
+      "escala_train": 0.14719720848228499,
+      "origen_ajuste": "train"
+    },
+    {
+      "variable": "total sulfur dioxide",
+      "tipo_variable": "numerica",
+      "transformacion": "StandardScaler",
+      "media_train": 115.68291877613912,
+      "escala_train": 56.716679653650836,
+      "origen_ajuste": "train"
+    },
+    {
+      "variable": "volatile acidity",
+      "tipo_variable": "numerica",
+      "transformacion": "StandardScaler",
+      "media_train": 0.3397215496368039,
+      "escala_train": 0.16537088217926155,
+      "origen_ajuste": "train"
+    },
+    {
+      "variable": "tipo_vino",
+      "tipo_variable": "categorica",
+      "transformacion": "OneHotEncoder",
+      "media_train": null,
+      "escala_train": null,
+      "origen_ajuste": "train"
+    }
+  ],
+  "Q13": [
+    {
+      "validacion": "filas_test",
+      "resultado": 969,
+      "esperado": 969,
+      "ok": true,
+      "origen": "MongoDB"
+    },
+    {
+      "validacion": "filas_totales",
+      "resultado": 6497,
+      "esperado": 6497,
+      "ok": true,
+      "origen": "MongoDB"
+    },
+    {
+      "validacion": "filas_train",
+      "resultado": 4543,
+      "esperado": 4543,
+      "ok": true,
+      "origen": "MongoDB"
+    },
+    {
+      "validacion": "filas_validation",
+      "resultado": 985,
+      "esperado": 985,
+      "ok": true,
+      "origen": "MongoDB"
+    },
+    {
+      "validacion": "grupos_con_fuga",
+      "resultado": 0,
+      "esperado": 0,
+      "ok": true,
+      "origen": "MongoDB"
+    },
+    {
+      "validacion": "grupos_unicos",
+      "resultado": 5320,
+      "esperado": 5320,
+      "ok": true,
+      "origen": "MongoDB"
+    },
+    {
+      "validacion": "quality9_test",
+      "resultado": 1,
+      "esperado": 1,
+      "ok": true,
+      "origen": "MongoDB"
+    },
+    {
+      "validacion": "quality9_train",
+      "resultado": 3,
+      "esperado": 3,
+      "ok": true,
+      "origen": "MongoDB"
+    },
+    {
+      "validacion": "quality9_validation",
+      "resultado": 1,
+      "esperado": 1,
+      "ok": true,
+      "origen": "MongoDB"
+    },
+    {
+      "validacion": "wine_id_unicos",
+      "resultado": 6497,
+      "esperado": 6497,
+      "ok": true,
+      "origen": "MongoDB"
+    }
+  ],
+  "Q14": [
+    {
+      "filas": 7,
+      "alcohol_medio": 10.142857142857142,
+      "density_media": 0.9973085714285714,
+      "volatile_acidity_media": 0.9428571428571428,
+      "chlorides_media": 0.12357142857142857,
+      "residual_sugar_media": 2.392857142857143,
+      "sulphates_media": 0.5599999999999999,
+      "particion": "train",
+      "tipo_vino": "red",
+      "quality": 3,
+      "grupos_unicos": 7
+    },
+    {
+      "filas": 37,
+      "alcohol_medio": 10.294594594594594,
+      "density_media": 0.9966872972972972,
+      "volatile_acidity_media": 0.7002702702702702,
+      "chlorides_media": 0.09783783783783784,
+      "residual_sugar_media": 2.6783783783783783,
+      "sulphates_media": 0.6224324324324325,
+      "particion": "train",
+      "tipo_vino": "red",
+      "quality": 4,
+      "grupos_unicos": 37
+    },
+    {
+      "filas": 469,
+      "alcohol_medio": 9.863965884861408,
+      "density_media": 0.9971064818763327,
+      "volatile_acidity_media": 0.5763965884861407,
+      "chlorides_media": 0.09183582089552238,
+      "residual_sugar_media": 2.5046908315565033,
+      "sulphates_media": 0.6150106609808103,
+      "particion": "train",
+      "tipo_vino": "red",
+      "quality": 5,
+      "grupos_unicos": 404
+    },
+    {
+      "filas": 449,
+      "alcohol_medio": 10.641722345953971,
+      "density_media": 0.9966674610244989,
+      "volatile_acidity_media": 0.4994097995545657,
+      "chlorides_media": 0.08500445434298441,
+      "residual_sugar_media": 2.5610244988864146,
+      "sulphates_media": 0.673630289532294,
+      "particion": "train",
+      "tipo_vino": "red",
+      "quality": 6,
+      "grupos_unicos": 375
+    },
+    {
+      "filas": 140,
+      "alcohol_medio": 11.425119047619047,
+      "density_media": 0.9961200714285714,
+      "volatile_acidity_media": 0.40039285714285716,
+      "chlorides_media": 0.07707142857142857,
+      "residual_sugar_media": 2.65,
+      "sulphates_media": 0.7439285714285715,
+      "particion": "train",
+      "tipo_vino": "red",
+      "quality": 7,
+      "grupos_unicos": 117
+    },
+    {
+      "filas": 13,
+      "alcohol_medio": 11.915384615384616,
+      "density_media": 0.99498,
+      "volatile_acidity_media": 0.40923076923076923,
+      "chlorides_media": 0.066,
+      "residual_sugar_media": 2.4384615384615382,
+      "sulphates_media": 0.78,
+      "particion": "train",
+      "tipo_vino": "red",
+      "quality": 8,
+      "grupos_unicos": 12
+    },
+    {
+      "filas": 14,
+      "alcohol_medio": 10.257142857142856,
+      "density_media": 0.9950057142857143,
+      "volatile_acidity_media": 0.2982142857142857,
+      "chlorides_media": 0.047,
+      "residual_sugar_media": 6.817857142857143,
+      "sulphates_media": 0.44857142857142857,
+      "particion": "train",
+      "tipo_vino": "white",
+      "quality": 3,
+      "grupos_unicos": 14
+    },
+    {
+      "filas": 112,
+      "alcohol_medio": 10.209375,
+      "density_media": 0.994205,
+      "volatile_acidity_media": 0.38973214285714286,
+      "chlorides_media": 0.05102678571428571,
+      "residual_sugar_media": 4.668303571428572,
+      "sulphates_media": 0.48151785714285716,
+      "particion": "train",
+      "tipo_vino": "white",
+      "quality": 4,
+      "grupos_unicos": 107
+    },
+    {
+      "filas": 1029,
+      "alcohol_medio": 9.811448007774539,
+      "density_media": 0.9953114382896014,
+      "volatile_acidity_media": 0.302891156462585,
+      "chlorides_media": 0.051818270165208936,
+      "residual_sugar_media": 7.525072886297377,
+      "sulphates_media": 0.48165208940719145,
+      "particion": "train",
+      "tipo_vino": "white",
+      "quality": 5,
+      "grupos_unicos": 823
+    },
+    {
+      "filas": 1530,
+      "alcohol_medio": 10.559771241830065,
+      "density_media": 0.9940105620915033,
+      "volatile_acidity_media": 0.2609607843137255,
+      "chlorides_media": 0.04535947712418301,
+      "residual_sugar_media": 6.499771241830065,
+      "sulphates_media": 0.49217647058823527,
+      "particion": "train",
+      "tipo_vino": "white",
+      "quality": 6,
+      "grupos_unicos": 1252
+    },
+    {
+      "filas": 617,
+      "alcohol_medio": 11.388541329011346,
+      "density_media": 0.9924507617504053,
+      "volatile_acidity_media": 0.26320097244732577,
+      "chlorides_media": 0.038461912479740686,
+      "residual_sugar_media": 5.196029173419773,
+      "sulphates_media": 0.5056564019448947,
+      "particion": "train",
+      "tipo_vino": "white",
+      "quality": 7,
+      "grupos_unicos": 482
+    },
+    {
+      "filas": 123,
+      "alcohol_medio": 11.671544715447153,
+      "density_media": 0.9920733333333334,
+      "volatile_acidity_media": 0.26723577235772356,
+      "chlorides_media": 0.03804878048780488,
+      "residual_sugar_media": 5.376422764227642,
+      "sulphates_media": 0.48284552845528456,
+      "particion": "train",
+      "tipo_vino": "white",
+      "quality": 8,
+      "grupos_unicos": 92
+    },
+    {
+      "filas": 3,
+      "alcohol_medio": 11.866666666666667,
+      "density_media": 0.9924499999999999,
+      "volatile_acidity_media": 0.29,
+      "chlorides_media": 0.028,
+      "residual_sugar_media": 5.6000000000000005,
+      "sulphates_media": 0.43333333333333335,
+      "particion": "train",
+      "tipo_vino": "white",
+      "quality": 9,
+      "grupos_unicos": 3
+    },
+    {
+      "filas": 2,
+      "alcohol_medio": 9.175,
+      "density_media": 0.9977,
+      "volatile_acidity_media": 0.685,
+      "chlorides_media": 0.139,
+      "residual_sugar_media": 1.9500000000000002,
+      "sulphates_media": 0.63,
+      "particion": "validation",
+      "tipo_vino": "red",
+      "quality": 3,
+      "grupos_unicos": 2
+    },
+    {
+      "filas": 8,
+      "alcohol_medio": 10.10625,
+      "density_media": 0.9954375,
+      "volatile_acidity_media": 0.8,
+      "chlorides_media": 0.069,
+      "residual_sugar_media": 2.1625,
+      "sulphates_media": 0.47375,
+      "particion": "validation",
+      "tipo_vino": "red",
+      "quality": 4,
+      "grupos_unicos": 8
+    },
+    {
+      "filas": 113,
+      "alcohol_medio": 9.934513274336283,
+      "density_media": 0.9972672566371681,
+      "volatile_acidity_media": 0.57570796460177,
+      "chlorides_media": 0.09989380530973452,
+      "residual_sugar_media": 2.575663716814159,
+      "sulphates_media": 0.6520353982300886,
+      "particion": "validation",
+      "tipo_vino": "red",
+      "quality": 5,
+      "grupos_unicos": 87
+    },
+    {
+      "filas": 97,
+      "alcohol_medio": 10.675773195876289,
+      "density_media": 0.996381443298969,
+      "volatile_acidity_media": 0.4841752577319588,
+      "chlorides_media": 0.08397938144329897,
+      "residual_sugar_media": 2.229896907216495,
+      "sulphates_media": 0.6623711340206185,
+      "particion": "validation",
+      "tipo_vino": "red",
+      "quality": 6,
+      "grupos_unicos": 80
+    },
+    {
+      "filas": 28,
+      "alcohol_medio": 11.689285714285715,
+      "density_media": 0.9961396428571428,
+      "volatile_acidity_media": 0.4060714285714286,
+      "chlorides_media": 0.08021428571428571,
+      "residual_sugar_media": 3.0785714285714287,
+      "sulphates_media": 0.7267857142857144,
+      "particion": "validation",
+      "tipo_vino": "red",
+      "quality": 7,
+      "grupos_unicos": 25
+    },
+    {
+      "filas": 3,
+      "alcohol_medio": 12.299999999999999,
+      "density_media": 0.9952200000000001,
+      "volatile_acidity_media": 0.4266666666666666,
+      "chlorides_media": 0.07233333333333333,
+      "residual_sugar_media": 2.566666666666667,
+      "sulphates_media": 0.7666666666666666,
+      "particion": "validation",
+      "tipo_vino": "red",
+      "quality": 8,
+      "grupos_unicos": 3
+    },
+    {
+      "filas": 3,
+      "alcohol_medio": 11.166666666666666,
+      "density_media": 0.9924,
+      "volatile_acidity_media": 0.37666666666666665,
+      "chlorides_media": 0.034333333333333334,
+      "residual_sugar_media": 2.9,
+      "sulphates_media": 0.5166666666666667,
+      "particion": "validation",
+      "tipo_vino": "white",
+      "quality": 3,
+      "grupos_unicos": 3
+    },
+    {
+      "filas": 25,
+      "alcohol_medio": 10.1,
+      "density_media": 0.9946556,
+      "volatile_acidity_media": 0.3406,
+      "chlorides_media": 0.04556,
+      "residual_sugar_media": 5.334,
+      "sulphates_media": 0.4732,
+      "particion": "validation",
+      "tipo_vino": "white",
+      "quality": 4,
+      "grupos_unicos": 23
+    },
+    {
+      "filas": 212,
+      "alcohol_medio": 9.825471698113208,
+      "density_media": 0.9950640330188679,
+      "volatile_acidity_media": 0.2915801886792453,
+      "chlorides_media": 0.05016509433962264,
+      "residual_sugar_media": 6.666981132075472,
+      "sulphates_media": 0.49320754716981136,
+      "particion": "validation",
+      "tipo_vino": "white",
+      "quality": 5,
+      "grupos_unicos": 176
+    },
+    {
+      "filas": 342,
+      "alcohol_medio": 10.552631578947368,
+      "density_media": 0.994013947368421,
+      "volatile_acidity_media": 0.26162280701754387,
+      "chlorides_media": 0.04544444444444445,
+      "residual_sugar_media": 6.578947368421052,
+      "sulphates_media": 0.4797953216374269,
+      "particion": "validation",
+      "tipo_vino": "white",
+      "quality": 6,
+      "grupos_unicos": 268
+    },
+    {
+      "filas": 122,
+      "alcohol_medio": 11.572950819672132,
+      "density_media": 0.991928606557377,
+      "volatile_acidity_media": 0.2714344262295082,
+      "chlorides_media": 0.03482786885245901,
+      "residual_sugar_media": 4.470901639344262,
+      "sulphates_media": 0.4751639344262295,
+      "particion": "validation",
+      "tipo_vino": "white",
+      "quality": 7,
+      "grupos_unicos": 104
+    },
+    {
+      "filas": 29,
+      "alcohol_medio": 10.986206896551725,
+      "density_media": 0.9938337931034482,
+      "volatile_acidity_media": 0.27,
+      "chlorides_media": 0.042482758620689655,
+      "residual_sugar_media": 7.25,
+      "sulphates_media": 0.5186206896551724,
+      "particion": "validation",
+      "tipo_vino": "white",
+      "quality": 8,
+      "grupos_unicos": 20
+    },
+    {
+      "filas": 1,
+      "alcohol_medio": 12.4,
+      "density_media": 0.98965,
+      "volatile_acidity_media": 0.36,
+      "chlorides_media": 0.021,
+      "residual_sugar_media": 1.6,
+      "sulphates_media": 0.61,
+      "particion": "validation",
+      "tipo_vino": "white",
+      "quality": 9,
+      "grupos_unicos": 1
+    },
+    {
+      "filas": 1,
+      "alcohol_medio": 10.2,
+      "density_media": 0.99808,
+      "volatile_acidity_media": 0.875,
+      "chlorides_media": 0.082,
+      "residual_sugar_media": 5.7,
+      "sulphates_media": 0.52,
+      "particion": "test",
+      "tipo_vino": "red",
+      "quality": 3,
+      "grupos_unicos": 1
+    },
+    {
+      "filas": 8,
+      "alcohol_medio": 10.2875,
+      "density_media": 0.9969775,
+      "volatile_acidity_media": 0.55875,
+      "chlorides_media": 0.07925,
+      "residual_sugar_media": 3.3,
+      "sulphates_media": 0.59875,
+      "particion": "test",
+      "tipo_vino": "red",
+      "quality": 4,
+      "grupos_unicos": 8
+    },
+    {
+      "filas": 99,
+      "alcohol_medio": 10.029292929292929,
+      "density_media": 0.9969033333333334,
+      "volatile_acidity_media": 0.5816161616161616,
+      "chlorides_media": 0.08882828282828284,
+      "residual_sugar_media": 2.5898989898989897,
+      "sulphates_media": 0.6137373737373737,
+      "particion": "test",
+      "tipo_vino": "red",
+      "quality": 5,
+      "grupos_unicos": 86
+    },
+    {
+      "filas": 92,
+      "alcohol_medio": 10.521195652173914,
+      "density_media": 0.9966056521739131,
+      "volatile_acidity_media": 0.5021195652173913,
+      "chlorides_media": 0.08575,
+      "residual_sugar_media": 2.328804347826087,
+      "sulphates_media": 0.6972826086956523,
+      "particion": "test",
+      "tipo_vino": "red",
+      "quality": 6,
+      "grupos_unicos": 80
+    },
+    {
+      "filas": 31,
+      "alcohol_medio": 11.448387096774193,
+      "density_media": 0.9960009677419355,
+      "volatile_acidity_media": 0.4179032258064516,
+      "chlorides_media": 0.07112903225806452,
+      "residual_sugar_media": 2.7161290322580647,
+      "sulphates_media": 0.7422580645161291,
+      "particion": "test",
+      "tipo_vino": "red",
+      "quality": 7,
+      "grupos_unicos": 25
+    },
+    {
+      "filas": 2,
+      "alcohol_medio": 12.95,
+      "density_media": 0.99671,
+      "volatile_acidity_media": 0.51,
+      "chlorides_media": 0.07849999999999999,
+      "residual_sugar_media": 3.5,
+      "sulphates_media": 0.69,
+      "particion": "test",
+      "tipo_vino": "red",
+      "quality": 8,
+      "grupos_unicos": 2
+    },
+    {
+      "filas": 3,
+      "alcohol_medio": 9.933333333333332,
+      "density_media": 0.9968,
+      "volatile_acidity_media": 0.45333333333333337,
+      "chlorides_media": 0.10833333333333334,
+      "residual_sugar_media": 7.8999999999999995,
+      "sulphates_media": 0.5533333333333333,
+      "particion": "test",
+      "tipo_vino": "white",
+      "quality": 3,
+      "grupos_unicos": 3
+    },
+    {
+      "filas": 26,
+      "alcohol_medio": 9.957692307692307,
+      "density_media": 0.9942211538461538,
+      "volatile_acidity_media": 0.3836538461538461,
+      "chlorides_media": 0.05046153846153846,
+      "residual_sugar_media": 3.776923076923077,
+      "sulphates_media": 0.45576923076923076,
+      "particion": "test",
+      "tipo_vino": "white",
+      "quality": 4,
+      "grupos_unicos": 23
+    },
+    {
+      "filas": 216,
+      "alcohol_medio": 9.780092592592593,
+      "density_media": 0.9952246296296297,
+      "volatile_acidity_media": 0.3080555555555556,
+      "chlorides_media": 0.05160648148148148,
+      "residual_sugar_media": 7.084953703703703,
+      "sulphates_media": 0.47402777777777777,
+      "particion": "test",
+      "tipo_vino": "white",
+      "quality": 5,
+      "grupos_unicos": 176
+    },
+    {
+      "filas": 326,
+      "alcohol_medio": 10.672443762781187,
+      "density_media": 0.9936751993865031,
+      "volatile_acidity_media": 0.2575920245398773,
+      "chlorides_media": 0.044312883435582824,
+      "residual_sugar_media": 6.024539877300613,
+      "sulphates_media": 0.49794478527607366,
+      "particion": "test",
+      "tipo_vino": "white",
+      "quality": 6,
+      "grupos_unicos": 268
+    },
+    {
+      "filas": 141,
+      "alcohol_medio": 11.100378250591016,
+      "density_media": 0.9929127659574468,
+      "volatile_acidity_media": 0.25336879432624115,
+      "chlorides_media": 0.039914893617021274,
+      "residual_sugar_media": 5.763829787234043,
+      "sulphates_media": 0.5160992907801418,
+      "particion": "test",
+      "tipo_vino": "white",
+      "quality": 7,
+      "grupos_unicos": 103
+    },
+    {
+      "filas": 23,
+      "alcohol_medio": 12.265217391304349,
+      "density_media": 0.9910908695652175,
+      "volatile_acidity_media": 0.3410869565217391,
+      "chlorides_media": 0.03447826086956522,
+      "residual_sugar_media": 5.258695652173913,
+      "sulphates_media": 0.46347826086956523,
+      "particion": "test",
+      "tipo_vino": "white",
+      "quality": 8,
+      "grupos_unicos": 19
+    },
+    {
+      "filas": 1,
+      "alcohol_medio": 12.9,
+      "density_media": 0.9903,
+      "volatile_acidity_media": 0.26,
+      "chlorides_media": 0.032,
+      "residual_sugar_media": 2.2,
+      "sulphates_media": 0.42,
+      "particion": "test",
+      "tipo_vino": "white",
+      "quality": 9,
+      "grupos_unicos": 1
+    }
+  ],
+  "Q15": [
+    {
+      "filas_totales": 6497,
+      "wine_id_unicos": 6497,
+      "grupos_unicos": 5320,
+      "validaciones_ok": 10,
+      "validaciones_error": 0,
+      "perfiles_variables": 36,
+      "parametros_pipeline": 12,
+      "filas_dashboard": 39
+    }
+  ]
+}

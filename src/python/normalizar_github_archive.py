@@ -24,10 +24,29 @@ logger = logging.getLogger(__name__)
 # ============================================================
 # CARGAR VARIABLES DE ENTORNO
 # ============================================================
-# Se cargan las credenciales del proyecto.
-# No se escriben contraseñas directamente en el código.
-RUTA_PROYECTO = Path(__file__).resolve().parents[2]
-load_dotenv(RUTA_PROYECTO / ".env.credentials")
+
+if "__file__" in globals():
+    # Ejecución completa del archivo con F5
+    RUTA_PROYECTO = Path(__file__).resolve().parents[2]
+else:
+    # Ejecución interactiva desde Spyder/IPython
+    RUTA_PROYECTO = Path("/home/fcqdevadmin/curso_ia")
+
+ARCHIVO_CREDENCIALES = RUTA_PROYECTO / ".env.credentials"
+
+if not ARCHIVO_CREDENCIALES.exists():
+    raise FileNotFoundError(
+        f"No existe el archivo de credenciales: {ARCHIVO_CREDENCIALES}"
+    )
+
+credenciales_cargadas = load_dotenv(
+    dotenv_path=ARCHIVO_CREDENCIALES,
+    override=True
+)
+
+print(f"[OK] Proyecto: {RUTA_PROYECTO}")
+print(f"[OK] Credenciales: {ARCHIVO_CREDENCIALES}")
+print(f"[OK] .env cargado: {credenciales_cargadas}")
 # ============================================================
 # CONFIGURACIÓN DE LOGGING
 # ============================================================

@@ -1,0 +1,78 @@
+{
+  "hito": "H4",
+  "dataset": "Wine Quality",
+  "fecha_ejecucion": "2026-11-22T07:23:23",
+  "semilla": 42,
+  "objetivo": "quality",
+  "estrategia": "regresion",
+  "particion_objetivo": {
+    "train": 0.7,
+    "validation": 0.15,
+    "test": 0.15
+  },
+  "filas_totales": 6497,
+  "grupos_unicos": 5320,
+  "duplicados_adicionales": 1177,
+  "particiones": [
+    {
+      "particion": "train",
+      "filas": 4543,
+      "porcentaje": 69.9246,
+      "grupos_unicos": 3725,
+      "quality_media": 5.8193,
+      "quality_min": 3,
+      "quality_max": 9,
+      "red": 1115,
+      "white": 3428
+    },
+    {
+      "particion": "validation",
+      "filas": 985,
+      "porcentaje": 15.1608,
+      "grupos_unicos": 800,
+      "quality_media": 5.8081,
+      "quality_min": 3,
+      "quality_max": 9,
+      "red": 251,
+      "white": 734
+    },
+    {
+      "particion": "test",
+      "filas": 969,
+      "porcentaje": 14.9146,
+      "grupos_unicos": 795,
+      "quality_media": 5.8246,
+      "quality_min": 3,
+      "quality_max": 9,
+      "red": 233,
+      "white": 736
+    }
+  ],
+  "anti_fuga": {
+    "grupos_train_validation": 0,
+    "grupos_train_test": 0,
+    "grupos_validation_test": 0,
+    "wine_id_solapados": 0
+  },
+  "pipeline": {
+    "fit": "solo_train",
+    "numericas": [
+      "fixed acidity",
+      "volatile acidity",
+      "citric acid",
+      "residual sugar",
+      "chlorides",
+      "free sulfur dioxide",
+      "total sulfur dioxide",
+      "density",
+      "pH",
+      "sulphates",
+      "alcohol"
+    ],
+    "categoricas": [
+      "tipo_vino"
+    ],
+    "transformacion_numerica": "StandardScaler",
+    "transformacion_categorica": "OneHotEncoder"
+  }
+}

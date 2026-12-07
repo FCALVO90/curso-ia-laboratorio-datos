@@ -1,0 +1,185 @@
+{
+  "run_id": "20261201_142415",
+  "inicio": "2026-12-01T14:24:15",
+  "configuracion": {
+    "random_state": 42,
+    "test_size": 0.25,
+    "cv_folds": 5,
+    "target": "species",
+    "show_plots": true
+  },
+  "auditoria": {
+    "filas_iniciales": 344,
+    "columnas_iniciales": 9,
+    "duplicados_completos": 0,
+    "ids_duplicados": 0,
+    "nulos": {
+      "penguin_id": 0,
+      "species": 0,
+      "island": 0,
+      "bill_length_mm": 2,
+      "bill_depth_mm": 2,
+      "flipper_length_mm": 2,
+      "body_mass_g": 2,
+      "sex": 11,
+      "year": 0
+    }
+  },
+  "filas_limpias": 344,
+  "pca": {
+    "varianza_explicada": [
+      0.6781806538960642,
+      0.19418303027366296,
+      0.09451634188682667,
+      0.033119973943446186
+    ],
+    "varianza_acumulada": [
+      0.6781806538960642,
+      0.8723636841697271,
+      0.9668800260565538,
+      1.0
+    ],
+    "componentes_80": 2,
+    "componentes_90": 3,
+    "loadings": {
+      "PC1": {
+        "bill_length_mm": 0.46537308608121364,
+        "bill_depth_mm": -0.39236718493665873,
+        "flipper_length_mm": 0.576069549196215,
+        "body_mass_g": 0.5455453761374932
+      },
+      "PC2": {
+        "bill_length_mm": 0.554737739725618,
+        "bill_depth_mm": 0.8240516309649975,
+        "flipper_length_mm": 0.0043854631681471,
+        "body_mass_g": 0.11482907881211926
+      },
+      "PC3": {
+        "bill_length_mm": 0.6706374942027891,
+        "bill_depth_mm": -0.3654560676608205,
+        "flipper_length_mm": -0.21391939961868287,
+        "body_mass_g": -0.6090367020517525
+      },
+      "PC4": {
+        "bill_length_mm": -0.16105676714985684,
+        "bill_depth_mm": 0.18283534750889455,
+        "flipper_length_mm": 0.7888999509877362,
+        "body_mass_g": -0.564153189114522
+      }
+    }
+  },
+  "comparacion_modelos": [
+    {
+      "modelo": "Regresion_logistica",
+      "tiempo_ajuste_medio": 0.12157316207885742,
+      "accuracy_media": 0.996078431372549,
+      "accuracy_std": 0.008768894029410959,
+      "balanced_accuracy_media": 0.9962962962962962,
+      "balanced_accuracy_std": 0.008281733249999208,
+      "f1_macro_media": 0.9966767983789261,
+      "f1_macro_std": 0.007430904727658865
+    },
+    {
+      "modelo": "SVM_RBF",
+      "tiempo_ajuste_medio": 0.10198712348937988,
+      "accuracy_media": 0.9883107088989442,
+      "accuracy_std": 0.010671924357530118,
+      "balanced_accuracy_media": 0.9904991948470208,
+      "balanced_accuracy_std": 0.008827355925066513,
+      "f1_macro_media": 0.9873646290667567,
+      "f1_macro_std": 0.011851001523983336
+    },
+    {
+      "modelo": "Extra_trees",
+      "tiempo_ajuste_medio": 1.0467670917510987,
+      "accuracy_media": 0.9883107088989442,
+      "accuracy_std": 0.010671924357530118,
+      "balanced_accuracy_media": 0.9904991948470208,
+      "balanced_accuracy_std": 0.008827355925066513,
+      "f1_macro_media": 0.9873646290667567,
+      "f1_macro_std": 0.011851001523983336
+    },
+    {
+      "modelo": "Random_forest",
+      "tiempo_ajuste_medio": 1.4756349086761475,
+      "accuracy_media": 0.9845399698340875,
+      "accuracy_std": 0.025088878092216858,
+      "balanced_accuracy_media": 0.9838325281803542,
+      "balanced_accuracy_std": 0.02701683592745849,
+      "f1_macro_media": 0.9827085444106721,
+      "f1_macro_std": 0.030244514033169273
+    }
+  ],
+  "metricas_test": {
+    "modelo_ganador": "Regresion_logistica",
+    "accuracy_test": 0.9883720930232558,
+    "balanced_accuracy_test": 0.9912280701754387,
+    "f1_macro_test": 0.9860317460317459,
+    "f1_weighted_test": 0.9884606866002215,
+    "tiempo_entrenamiento_segundos": 0.12220096700002614
+  },
+  "importancia_variables": [
+    {
+      "variable": "bill_length_mm",
+      "importancia_media": 0.2996096242684212,
+      "importancia_std": 0.05534213882694506
+    },
+    {
+      "variable": "bill_depth_mm",
+      "importancia_media": 0.03709631702810752,
+      "importancia_std": 0.01836974419657795
+    },
+    {
+      "variable": "island",
+      "importancia_media": 0.005388861483546655,
+      "importancia_std": 0.013122131220487396
+    },
+    {
+      "variable": "flipper_length_mm",
+      "importancia_media": 0.0053826059325052245,
+      "importancia_std": 0.006237354287398667
+    },
+    {
+      "variable": "sex",
+      "importancia_media": -0.0005610372277039496,
+      "importancia_std": 0.009726992279962595
+    },
+    {
+      "variable": "body_mass_g",
+      "importancia_media": -0.0011775554291923154,
+      "importancia_std": 0.008444492180501216
+    }
+  ],
+  "validacion_visual": {
+    "modelo": "Regresion_logistica",
+    "observaciones_test": 86,
+    "aciertos": 85,
+    "errores": 1,
+    "accuracy": 0.9883720930232558,
+    "probabilidades": true,
+    "confianza_media_global": 0.9737229187912306,
+    "confianza_media_aciertos": 0.9778708750600238,
+    "confianza_media_errores": 0.6211466359438119,
+    "margen_decision_medio": 0.9512724225677
+  },
+  "prediccion_ejemplo": {
+    "entrada": {
+      "bill_length_mm": 46.5,
+      "bill_depth_mm": 14.5,
+      "flipper_length_mm": 215,
+      "body_mass_g": 5000,
+      "island": "Biscoe",
+      "sex": "male"
+    },
+    "species_predicha": "Gentoo",
+    "probabilidades": {
+      "Adelie": 0.0021878651119907793,
+      "Chinstrap": 0.001477205576888218,
+      "Gentoo": 0.9963349293111209
+    },
+    "confianza_maxima": 0.9963349293111209
+  },
+  "duracion_total_segundos": 18.12904253100004,
+  "fin": "2026-12-01T14:24:33",
+  "estado": "OK"
+}

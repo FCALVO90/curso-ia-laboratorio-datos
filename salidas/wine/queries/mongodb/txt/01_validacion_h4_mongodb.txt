@@ -1,0 +1,8 @@
+H4 - Wine - Validacion MongoDB
+==================================================
+Documentos: 6497
+Grupos con fuga: 0
+wine_id duplicados: 0
+train: 4543 (quality=9: 3)
+validation: 985 (quality=9: 1)
+test: 969 (quality=9: 1)

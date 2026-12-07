@@ -1,0 +1,2148 @@
+============================================================
+AUDITORIA DEL ENTORNO CURSO_IA
+============================================================
+Fecha: 2026-11-21T19:56:44+01:00
+Usuario: fcqdevadmin
+Directorio: /home/fcqdevadmin/curso_ia
+
+============================================================
+1. SISTEMA
+============================================================
+Linux DESKTOP-AGGGH9D 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 GNU/Linux
+
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+NAME="Ubuntu"
+VERSION_ID="26.04"
+VERSION="26.04.1 LTS (Resolute Raccoon)"
+VERSION_CODENAME=resolute
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=resolute
+LOGO=ubuntu-logo
+
+============================================================
+2. GIT
+============================================================
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   README.md
+	modified:   datos/processed/aire_madrid/calidad_aire_madrid_procesado.csv
+	modified:   datos/processed/retail/online_retail_ii_procesado.csv
+	modified:   datos/raw/aire_madrid/calidad_aire_madrid.csv
+	modified:   datos/raw/loghub/Linux.tar.gz
+	modified:   datos/raw/movielens/ml-latest-small.zip
+	modified:   datos/raw/movielens/ml-latest-small/README.txt
+	modified:   datos/raw/movielens/ml-latest-small/links.csv
+	modified:   datos/raw/movielens/ml-latest-small/movies.csv
+	modified:   datos/raw/movielens/ml-latest-small/ratings.csv
+	modified:   datos/raw/movielens/ml-latest-small/tags.csv
+	modified:   datos/raw/newsgroups/twenty_newsgroups.zip
+	modified:   datos/raw/penguins/penguins.csv
+	modified:   datos/raw/penguins/penguins_raw.csv
+	modified:   datos/raw/retail/online_retail_II.xlsx
+	modified:   datos/raw/snap/facebook_combined.txt
+	modified:   datos/raw/snap/facebook_combined.txt.gz
+	modified:   datos/raw/taxi/taxi_zone_lookup.csv
+	modified:   datos/raw/taxi/taxi_zones.zip
+	modified:   datos/raw/taxi/taxi_zones/taxi_zones/taxi_zones.cpg
+	modified:   datos/raw/taxi/taxi_zones/taxi_zones/taxi_zones.dbf
+	modified:   datos/raw/taxi/taxi_zones/taxi_zones/taxi_zones.prj
+	modified:   datos/raw/taxi/taxi_zones/taxi_zones/taxi_zones.shp
+	modified:   datos/raw/taxi/taxi_zones/taxi_zones/taxi_zones.shx
+	modified:   datos/raw/taxi/yellow_tripdata_2024-01.parquet
+	modified:   datos/raw/taxi/yellow_tripdata_2024-02.parquet
+	modified:   datos/raw/taxi/yellow_tripdata_2024-03.parquet
+	modified:   datos/raw/taxi/yellow_tripdata_2024-04.parquet
+	modified:   datos/raw/taxi/yellow_tripdata_2024-05.parquet
+	modified:   datos/raw/taxi/yellow_tripdata_2024-06.parquet
+	modified:   datos/raw/taxi/yellow_tripdata_2024-07.parquet
+	modified:   datos/raw/taxi/yellow_tripdata_2024-08.parquet
+	modified:   datos/raw/taxi/yellow_tripdata_2024-09.parquet
+	modified:   datos/raw/taxi/yellow_tripdata_2024-10.parquet
+	modified:   datos/raw/taxi/yellow_tripdata_2024-11.parquet
+	modified:   datos/raw/taxi/yellow_tripdata_2024-12.parquet
+	modified:   datos/raw/wine/wine_quality.zip
+	modified:   salidas/aire_madrid/python/csv/01_muestra_raw.csv
+	modified:   salidas/aire_madrid/python/csv/02_perfil_columnas_raw.csv
+	modified:   salidas/aire_madrid/python/csv/03_duplicados_completos_raw.csv
+	modified:   salidas/aire_madrid/python/csv/04_resumen_dimensiones_raw.csv
+	modified:   salidas/aire_madrid/python/csv/05_registros_por_estacion_raw.csv
+	modified:   salidas/aire_madrid/python/csv/06_registros_por_magnitud_raw.csv
+	modified:   salidas/aire_madrid/python/csv/07_registros_por_mes_raw.csv
+	modified:   salidas/aire_madrid/python/csv/08_indicadores_validez_raw.csv
+	modified:   salidas/aire_madrid/python/csv/09_fechas_imposibles_raw.csv
+	modified:   salidas/aire_madrid/python/csv/10_muestra_mediciones_validas_raw.csv
+	modified:   salidas/aire_madrid/python/csv/11_muestra_mediciones_no_validas_raw.csv
+	modified:   salidas/aire_madrid/python/csv/12_estadisticos_por_magnitud_raw.csv
+	modified:   salidas/aire_madrid/python/csv/13_valores_negativos_validos_raw.csv
+	modified:   salidas/aire_madrid/python/csv/14_ceros_marcados_validos_raw.csv
+	modified:   salidas/aire_madrid/python/csv/15_calendario_meses_dataset.csv
+	modified:   salidas/aire_madrid/python/csv/16_fechas_imposibles_eliminadas.csv
+	modified:   salidas/aire_madrid/python/csv/17_indicadores_validez_fechas_reales.csv
+	modified:   salidas/aire_madrid/python/csv/18_mediciones_no_validas_eliminadas.csv
+	modified:   salidas/aire_madrid/python/csv/19_valores_no_numericos_eliminados.csv
+	modified:   salidas/aire_madrid/python/csv/20_duplicados_diarios_eliminados.csv
+	modified:   salidas/aire_madrid/python/csv/21_valores_negativos_detectados.csv
+	modified:   salidas/aire_madrid/python/csv/22_resumen_atipicos_iqr.csv
+	modified:   salidas/aire_madrid/python/csv/23_atipicos_iqr_detectados.csv
+	modified:   salidas/aire_madrid/python/csv/24_muestra_dataset_procesado.csv
+	modified:   salidas/aire_madrid/python/csv/25_resumen_dataset_procesado_por_magnitud.csv
+	modified:   salidas/aire_madrid/python/csv/26_resumen_dataset_procesado_por_mes.csv
+	modified:   salidas/aire_madrid/python/csv/27_validaciones_dataset_procesado.csv
+	modified:   salidas/aire_madrid/python/csv/28_calidad_por_columna_procesado.csv
+	modified:   salidas/aire_madrid/python/csv/29_control_temporal_procesado.csv
+	modified:   salidas/aire_madrid/python/csv/30_control_magnitudes_procesado.csv
+	modified:   salidas/aire_madrid/python/csv/31_descriptivos_por_magnitud.csv
+	modified:   salidas/aire_madrid/python/csv/32_evolucion_mensual.csv
+	modified:   salidas/aire_madrid/python/csv/33_evolucion_diaria.csv
+	modified:   salidas/aire_madrid/python/csv/34_resumen_estaciones.csv
+	modified:   salidas/aire_madrid/python/csv/35_atipicos_por_magnitud.csv
+	modified:   salidas/aire_madrid/python/csv/36_ranking_estaciones_magnitud.csv
+	modified:   salidas/aire_madrid/python/graficos/01_distribucion_magnitudes.png
+	modified:   salidas/aire_madrid/python/graficos/02_boxplot_magnitudes.png
+	modified:   salidas/aire_madrid/python/graficos/03_evolucion_mensual.png
+	modified:   salidas/aire_madrid/python/graficos/04_evolucion_diaria.png
+	modified:   salidas/aire_madrid/python/graficos/05_atipicos_por_magnitud.png
+	modified:   salidas/aire_madrid/python/graficos/06_heatmap_mes_magnitud.png
+	modified:   salidas/aire_madrid/python/graficos/07_panel_eda_calidad_aire.png
+	modified:   salidas/aire_madrid/python/json/01_resumen_inspeccion_raw.json
+	modified:   salidas/aire_madrid/python/json/02_resumen_limpieza.json
+	modified:   salidas/aire_madrid/python/json/03_resumen_validacion.json
+	modified:   salidas/aire_madrid/python/json/04_resumen_eda_python.json
+	modified:   salidas/aire_madrid/python/logs/01_inspeccionar_calidad_aire_madrid.log
+	modified:   salidas/aire_madrid/python/logs/02_limpiar_calidad_aire_madrid.log
+	modified:   salidas/aire_madrid/python/logs/03_validar_calidad_aire_madrid.log
+	modified:   salidas/aire_madrid/python/logs/04_analizar_calidad_aire_madrid.log
+	modified:   salidas/aire_madrid/queries/postgresql/csv/01_calidad_datos.csv
+	modified:   salidas/aire_madrid/queries/postgresql/csv/02_resumen_magnitudes.csv
+	modified:   salidas/aire_madrid/queries/postgresql/csv/03_evolucion_mensual.csv
+	modified:   salidas/aire_madrid/queries/postgresql/csv/04_atipicos.csv
+	modified:   salidas/aire_madrid/queries/postgresql/csv/05_ranking_estaciones.csv
+	modified:   salidas/aire_madrid/queries/postgresql/logs/00_ejecucion_completa_aire_madrid.log
+	modified:   salidas/aire_madrid/queries/postgresql/logs/01_analisis_calidad_aire_madrid_postgresql.log
+	modified:   salidas/aire_madrid/queries/postgresql/txt/01_calidad_datos.txt
+	modified:   salidas/aire_madrid/queries/postgresql/txt/02_resumen_magnitudes.txt
+	modified:   salidas/aire_madrid/queries/postgresql/txt/03_atipicos.txt
+	modified:   salidas/aire_madrid/queries/postgresql/txt/04_control_temporal.txt
+	modified:   salidas/aire_madrid/r/csv/01_descriptivos_por_magnitud_r.csv
+	modified:   salidas/aire_madrid/r/csv/02_evolucion_mensual_r.csv
+	modified:   salidas/aire_madrid/r/csv/03_resumen_estaciones_r.csv
+	modified:   salidas/aire_madrid/r/csv/04_atipicos_por_magnitud_r.csv
+	modified:   salidas/aire_madrid/r/csv/05_ranking_estaciones_magnitud_r.csv
+	modified:   salidas/aire_madrid/r/graficos/01_distribucion_magnitudes_r.png
+	modified:   salidas/aire_madrid/r/graficos/02_boxplot_magnitudes_r.png
+	modified:   salidas/aire_madrid/r/graficos/03_evolucion_mensual_r.png
+	modified:   salidas/aire_madrid/r/graficos/04_atipicos_por_magnitud_r.png
+	modified:   salidas/aire_madrid/r/graficos/05_evolucion_diaria_r.png
+	modified:   salidas/aire_madrid/r/graficos/06_panel_eda_calidad_aire_r.png
+	modified:   salidas/aire_madrid/r/json/01_resumen_eda_r.json
+	modified:   salidas/aire_madrid/r/logs/01_analizar_calidad_aire_madrid_r.log
+	modified:   salidas/retail/python/graficos/python_01_top_paises.png
+	modified:   salidas/retail/python/graficos/python_02_facturacion_mensual.png
+	modified:   salidas/retail/python/graficos/python_03_top_productos.png
+	modified:   salidas/retail/python/graficos/python_04_distribucion_precios.png
+	modified:   salidas/retail/queries/mariadb/csv/01_muestra_dataset.csv
+	modified:   salidas/retail/queries/mariadb/csv/02_resumen_general.csv
+	modified:   salidas/retail/queries/mariadb/csv/03_calidad_datos_nulos.csv
+	modified:   salidas/retail/queries/mariadb/csv/04_calidad_datos_anomalias.csv
+	modified:   salidas/retail/queries/mariadb/csv/05_facturacion_por_pais.csv
+	modified:   salidas/retail/queries/mariadb/csv/06_top_productos_facturacion.csv
+	modified:   salidas/retail/queries/mariadb/csv/07_top_productos_unidades.csv
+	modified:   salidas/retail/queries/mariadb/csv/08_top_clientes.csv
+	modified:   salidas/retail/queries/mariadb/csv/09_facturacion_anual.csv
+	modified:   salidas/retail/queries/mariadb/csv/10_facturacion_mensual.csv
+	modified:   salidas/retail/queries/mariadb/csv/11_facturacion_anio_mes.csv
+	modified:   salidas/retail/queries/mariadb/csv/12_actividad_por_hora.csv
+	modified:   salidas/retail/queries/mariadb/csv/13_analisis_cancelaciones.csv
+	modified:   salidas/retail/queries/mariadb/csv/14_cancelaciones_por_pais.csv
+	modified:   salidas/retail/queries/mariadb/csv/15_devoluciones.csv
+	modified:   salidas/retail/queries/mariadb/csv/16_ticket_por_factura.csv
+	modified:   salidas/retail/queries/mariadb/csv/17_ticket_medio.csv
+	modified:   salidas/retail/queries/mariadb/csv/18_ticket_medio_por_pais.csv
+	modified:   salidas/retail/queries/mariadb/csv/19_clientes_por_pais.csv
+	modified:   salidas/retail/queries/mariadb/csv/20_top_productos_por_pais.csv
+	modified:   salidas/retail/queries/mariadb/csv/21_ranking_paises.csv
+	modified:   salidas/retail/queries/mariadb/csv/22_evolucion_mensual.csv
+	modified:   salidas/retail/queries/mariadb/csv/23_crecimiento_mensual.csv
+	modified:   salidas/retail/queries/mariadb/csv/24_facturacion_acumulada.csv
+	modified:   salidas/retail/queries/mariadb/csv/25_ranking_clientes.csv
+	modified:   salidas/retail/queries/mariadb/csv/26_clientes_recurrentes.csv
+	modified:   salidas/retail/queries/mariadb/csv/27_resumen_hoja_origen.csv
+	modified:   salidas/retail/queries/mariadb/csv/28_distribucion_precios.csv
+	modified:   salidas/retail/queries/mariadb/csv/29_top_precios_unitarios.csv
+	modified:   salidas/retail/queries/mariadb/csv/30_resumen_final_anual.csv
+	modified:   salidas/retail/queries/mariadb/txt/01_muestra_dataset.txt
+	modified:   salidas/retail/queries/mariadb/txt/02_resumen_general.txt
+	modified:   salidas/retail/queries/mariadb/txt/03_calidad_datos_nulos.txt
+	modified:   salidas/retail/queries/mariadb/txt/04_calidad_datos_anomalias.txt
+	modified:   salidas/retail/queries/mariadb/txt/05_facturacion_por_pais.txt
+	modified:   salidas/retail/queries/mariadb/txt/06_top_productos_facturacion.txt
+	modified:   salidas/retail/queries/mariadb/txt/07_top_productos_unidades.txt
+	modified:   salidas/retail/queries/mariadb/txt/08_top_clientes.txt
+	modified:   salidas/retail/queries/mariadb/txt/09_facturacion_anual.txt
+	modified:   salidas/retail/queries/mariadb/txt/10_facturacion_mensual.txt
+	modified:   salidas/retail/queries/mariadb/txt/11_facturacion_anio_mes.txt
+	modified:   salidas/retail/queries/mariadb/txt/12_actividad_por_hora.txt
+	modified:   salidas/retail/queries/mariadb/txt/13_analisis_cancelaciones.txt
+	modified:   salidas/retail/queries/mariadb/txt/14_cancelaciones_por_pais.txt
+	modified:   salidas/retail/queries/mariadb/txt/15_devoluciones.txt
+	modified:   salidas/retail/queries/mariadb/txt/16_ticket_por_factura.txt
+	modified:   salidas/retail/queries/mariadb/txt/17_ticket_medio.txt
+	modified:   salidas/retail/queries/mariadb/txt/18_ticket_medio_por_pais.txt
+	modified:   salidas/retail/queries/mariadb/txt/19_clientes_por_pais.txt
+	modified:   salidas/retail/queries/mariadb/txt/20_top_productos_por_pais.txt
+	modified:   salidas/retail/queries/mariadb/txt/21_ranking_paises.txt
+	modified:   salidas/retail/queries/mariadb/txt/22_evolucion_mensual.txt
+	modified:   salidas/retail/queries/mariadb/txt/23_crecimiento_mensual.txt
+	modified:   salidas/retail/queries/mariadb/txt/24_facturacion_acumulada.txt
+	modified:   salidas/retail/queries/mariadb/txt/25_ranking_clientes.txt
+	modified:   salidas/retail/queries/mariadb/txt/26_clientes_recurrentes.txt
+	modified:   salidas/retail/queries/mariadb/txt/27_resumen_hoja_origen.txt
+	modified:   salidas/retail/queries/mariadb/txt/28_distribucion_precios.txt
+	modified:   salidas/retail/queries/mariadb/txt/29_top_precios_unitarios.txt
+	modified:   salidas/retail/queries/mariadb/txt/30_resumen_final_anual.txt
+	modified:   salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv
+	modified:   salidas/retail/queries/mongodb/logs/query_01_error.log
+	modified:   salidas/retail/queries/mongodb/logs/query_02_error.log
+	modified:   salidas/retail/queries/mongodb/logs/query_03_error.log
+	modified:   salidas/retail/queries/mongodb/logs/query_04_error.log
+	modified:   salidas/retail/queries/mongodb/logs/query_05_error.log
+	modified:   salidas/retail/queries/mongodb/logs/query_06_error.log
+	modified:   salidas/retail/queries/mongodb/logs/query_07_error.log
+	modified:   salidas/retail/queries/mongodb/logs/query_08_error.log
+	modified:   salidas/retail/queries/mongodb/logs/query_09_error.log
+	modified:   salidas/retail/queries/mongodb/logs/query_10_error.log
+	modified:   salidas/retail/queries/mongodb/logs/query_11_error.log
+	modified:   salidas/retail/queries/mongodb/logs/query_12_error.log
+	modified:   salidas/retail/queries/mongodb/logs/query_13_error.log
+	modified:   salidas/retail/queries/mongodb/logs/query_14_error.log
+	modified:   salidas/retail/queries/mongodb/logs/query_15_error.log
+	modified:   salidas/retail/queries/mongodb/logs/query_16_error.log
+	modified:   salidas/retail/queries/mongodb/logs/query_17_error.log
+	modified:   salidas/retail/queries/mongodb/logs/query_18_error.log
+	modified:   salidas/retail/queries/mongodb/logs/query_19_error.log
+	modified:   salidas/retail/queries/mongodb/logs/query_20_error.log
+	modified:   salidas/retail/queries/mongodb/logs/query_21_error.log
+	modified:   salidas/retail/queries/mongodb/logs/query_22_error.log
+	modified:   salidas/retail/queries/mongodb/logs/query_23_error.log
+	modified:   salidas/retail/queries/mongodb/logs/query_24_error.log
+	modified:   salidas/retail/queries/mongodb/logs/query_25_error.log
+	modified:   salidas/retail/queries/mongodb/logs/query_26_error.log
+	modified:   salidas/retail/queries/mongodb/logs/query_27_error.log
+	modified:   salidas/retail/queries/mongodb/logs/query_28_error.log
+	modified:   salidas/retail/queries/mongodb/logs/query_29_error.log
+	modified:   salidas/retail/queries/mongodb/logs/query_30_error.log
+	modified:   salidas/retail/queries/mongodb/txt/01_muestra_dataset.txt
+	modified:   salidas/retail/queries/mongodb/txt/02_resumen_general.txt
+	modified:   salidas/retail/queries/mongodb/txt/03_calidad_datos_nulos.txt
+	modified:   salidas/retail/queries/mongodb/txt/04_calidad_datos_anomalias.txt
+	modified:   salidas/retail/queries/mongodb/txt/05_facturacion_por_pais.txt
+	modified:   salidas/retail/queries/mongodb/txt/06_top_productos_facturacion.txt
+	modified:   salidas/retail/queries/mongodb/txt/07_top_productos_unidades.txt
+	modified:   salidas/retail/queries/mongodb/txt/08_top_clientes.txt
+	modified:   salidas/retail/queries/mongodb/txt/09_facturacion_anual.txt
+	modified:   salidas/retail/queries/mongodb/txt/10_facturacion_mensual.txt
+	modified:   salidas/retail/queries/mongodb/txt/11_facturacion_anio_mes.txt
+	modified:   salidas/retail/queries/mongodb/txt/12_actividad_por_hora.txt
+	modified:   salidas/retail/queries/mongodb/txt/13_analisis_cancelaciones.txt
+	modified:   salidas/retail/queries/mongodb/txt/14_cancelaciones_por_pais.txt
+	modified:   salidas/retail/queries/mongodb/txt/15_devoluciones.txt
+	modified:   salidas/retail/queries/mongodb/txt/16_ticket_por_factura.txt
+	modified:   salidas/retail/queries/mongodb/txt/17_ticket_medio.txt
+	modified:   salidas/retail/queries/mongodb/txt/18_ticket_medio_por_pais.txt
+	modified:   salidas/retail/queries/mongodb/txt/19_clientes_por_pais.txt
+	modified:   salidas/retail/queries/mongodb/txt/20_top_productos_por_pais.txt
+	modified:   salidas/retail/queries/mongodb/txt/21_ranking_paises.txt
+	modified:   salidas/retail/queries/mongodb/txt/22_evolucion_mensual.txt
+	modified:   salidas/retail/queries/mongodb/txt/23_crecimiento_mensual.txt
+	modified:   salidas/retail/queries/mongodb/txt/24_facturacion_acumulada.txt
+	modified:   salidas/retail/queries/mongodb/txt/25_ranking_clientes.txt
+	modified:   salidas/retail/queries/mongodb/txt/26_clientes_recurrentes.txt
+	modified:   salidas/retail/queries/mongodb/txt/27_resumen_hoja_origen.txt
+	modified:   salidas/retail/queries/mongodb/txt/28_distribucion_precios.txt
+	modified:   salidas/retail/queries/mongodb/txt/29_top_precios_unitarios.txt
+	modified:   salidas/retail/queries/mongodb/txt/30_resumen_final_anual.txt
+	modified:   salidas/retail/queries/postgresql/csv/01_muestra_dataset.csv
+	modified:   salidas/retail/queries/postgresql/csv/02_resumen_general.csv
+	modified:   salidas/retail/queries/postgresql/csv/03_calidad_datos_nulos.csv
+	modified:   salidas/retail/queries/postgresql/csv/04_calidad_datos_anomalias.csv
+	modified:   salidas/retail/queries/postgresql/csv/05_facturacion_por_pais.csv
+	modified:   salidas/retail/queries/postgresql/csv/06_top_productos_facturacion.csv
+	modified:   salidas/retail/queries/postgresql/csv/07_top_productos_unidades.csv
+	modified:   salidas/retail/queries/postgresql/csv/08_top_clientes.csv
+	modified:   salidas/retail/queries/postgresql/csv/09_facturacion_anual.csv
+	modified:   salidas/retail/queries/postgresql/csv/10_facturacion_mensual.csv
+	modified:   salidas/retail/queries/postgresql/csv/11_facturacion_anio_mes.csv
+	modified:   salidas/retail/queries/postgresql/csv/12_actividad_por_hora.csv
+	modified:   salidas/retail/queries/postgresql/csv/13_analisis_cancelaciones.csv
+	modified:   salidas/retail/queries/postgresql/csv/14_cancelaciones_por_pais.csv
+	modified:   salidas/retail/queries/postgresql/csv/15_devoluciones.csv
+	modified:   salidas/retail/queries/postgresql/csv/16_ticket_por_factura.csv
+	modified:   salidas/retail/queries/postgresql/csv/17_ticket_medio.csv
+	modified:   salidas/retail/queries/postgresql/csv/18_ticket_medio_por_pais.csv
+	modified:   salidas/retail/queries/postgresql/csv/19_clientes_por_pais.csv
+	modified:   salidas/retail/queries/postgresql/csv/20_top_productos_por_pais.csv
+	modified:   salidas/retail/queries/postgresql/csv/21_ranking_paises.csv
+	modified:   salidas/retail/queries/postgresql/csv/22_evolucion_mensual.csv
+	modified:   salidas/retail/queries/postgresql/csv/23_crecimiento_mensual.csv
+	modified:   salidas/retail/queries/postgresql/csv/24_facturacion_acumulada.csv
+	modified:   salidas/retail/queries/postgresql/csv/25_ranking_clientes.csv
+	modified:   salidas/retail/queries/postgresql/csv/26_clientes_recurrentes.csv
+	modified:   salidas/retail/queries/postgresql/csv/27_resumen_hoja_origen.csv
+	modified:   salidas/retail/queries/postgresql/csv/28_distribucion_precios.csv
+	modified:   salidas/retail/queries/postgresql/csv/29_top_precios_unitarios.csv
+	modified:   salidas/retail/queries/postgresql/csv/30_resumen_final_anual.csv
+	modified:   salidas/retail/queries/postgresql/txt/01_muestra_dataset.txt
+	modified:   salidas/retail/queries/postgresql/txt/02_resumen_general.txt
+	modified:   salidas/retail/queries/postgresql/txt/03_calidad_datos_nulos.txt
+	modified:   salidas/retail/queries/postgresql/txt/04_calidad_datos_anomalias.txt
+	modified:   salidas/retail/queries/postgresql/txt/05_facturacion_por_pais.txt
+	modified:   salidas/retail/queries/postgresql/txt/06_top_productos_facturacion.txt
+	modified:   salidas/retail/queries/postgresql/txt/07_top_productos_unidades.txt
+	modified:   salidas/retail/queries/postgresql/txt/08_top_clientes.txt
+	modified:   salidas/retail/queries/postgresql/txt/09_facturacion_anual.txt
+	modified:   salidas/retail/queries/postgresql/txt/10_facturacion_mensual.txt
+	modified:   salidas/retail/queries/postgresql/txt/11_facturacion_anio_mes.txt
+	modified:   salidas/retail/queries/postgresql/txt/12_actividad_por_hora.txt
+	modified:   salidas/retail/queries/postgresql/txt/13_analisis_cancelaciones.txt
+	modified:   salidas/retail/queries/postgresql/txt/14_cancelaciones_por_pais.txt
+	modified:   salidas/retail/queries/postgresql/txt/15_devoluciones.txt
+	modified:   salidas/retail/queries/postgresql/txt/16_ticket_por_factura.txt
+	modified:   salidas/retail/queries/postgresql/txt/17_ticket_medio.txt
+	modified:   salidas/retail/queries/postgresql/txt/18_ticket_medio_por_pais.txt
+	modified:   salidas/retail/queries/postgresql/txt/19_clientes_por_pais.txt
+	modified:   salidas/retail/queries/postgresql/txt/20_top_productos_por_pais.txt
+	modified:   salidas/retail/queries/postgresql/txt/21_ranking_paises.txt
+	modified:   salidas/retail/queries/postgresql/txt/22_evolucion_mensual.txt
+	modified:   salidas/retail/queries/postgresql/txt/23_crecimiento_mensual.txt
+	modified:   salidas/retail/queries/postgresql/txt/24_facturacion_acumulada.txt
+	modified:   salidas/retail/queries/postgresql/txt/25_ranking_clientes.txt
+	modified:   salidas/retail/queries/postgresql/txt/26_clientes_recurrentes.txt
+	modified:   salidas/retail/queries/postgresql/txt/27_resumen_hoja_origen.txt
+	modified:   salidas/retail/queries/postgresql/txt/28_distribucion_precios.txt
+	modified:   salidas/retail/queries/postgresql/txt/29_top_precios_unitarios.txt
+	modified:   salidas/retail/queries/postgresql/txt/30_resumen_final_anual.txt
+	modified:   salidas/retail/r/graficos/01_distribucion_precios.png
+	modified:   salidas/retail/r/graficos/02_top_paises.png
+	modified:   salidas/retail/r/graficos/03_facturacion_mensual.png
+	modified:   salidas/retail/r/graficos/04_top_productos.png
+	modified:   salidas/taxi/bbdd/logs/carga_postgresql_optimizada_2024-02.log
+	modified:   salidas/taxi/bbdd/logs/carga_postgresql_optimizada_2024_completa.log
+	modified:   salidas/taxi/bbdd/logs/carga_taxi_2024-02.log
+	modified:   salidas/taxi/bbdd/logs/dashboard_ejecutivo_taxi.log
+	modified:   salidas/taxi/python/csv/01_resumen_mensual_python.csv
+	modified:   salidas/taxi/python/csv/02_perfil_horario_python.csv
+	modified:   salidas/taxi/python/csv/03_top_rutas_python.csv
+	modified:   salidas/taxi/python/csv/04_demanda_dia_hora_python.csv
+	modified:   salidas/taxi/python/csv/05_metricas_regresion_duracion_python.csv
+	modified:   salidas/taxi/python/csv/06_importancia_duracion_python.csv
+	modified:   salidas/taxi/python/csv/07_metricas_clasificacion_propina_python.csv
+	modified:   salidas/taxi/python/csv/07_reporte_clasificacion_propina_python.csv
+	modified:   salidas/taxi/python/csv/08_importancia_propina_python.csv
+	modified:   salidas/taxi/python/csv/P1_resumen_pago_2024-01.csv
+	modified:   salidas/taxi/python/csv/P2_anomalias_2024-01.csv
+	modified:   salidas/taxi/python/csv/P2_calidad_2024-01.csv
+	modified:   salidas/taxi/python/csv/P4_viajes_diarios_2024-01.csv
+	modified:   salidas/taxi/python/csv/P5_matriz_boroughs_2024-01.csv
+	modified:   salidas/taxi/python/csv/P5_top_rutas_2024-01.csv
+	modified:   salidas/taxi/python/csv/P7_metricas_2024-01.csv
+	modified:   salidas/taxi/python/csv/P8_resumen_anual_2024.csv
+	modified:   salidas/taxi/python/csv/resumen_datasets_taxi.csv
+	modified:   salidas/taxi/python/graficos/01_evolucion_mensual.png
+	modified:   salidas/taxi/python/graficos/02_demanda_horaria.png
+	modified:   salidas/taxi/python/graficos/03_top_rutas.png
+	modified:   salidas/taxi/python/graficos/04_heatmap_demanda.png
+	modified:   salidas/taxi/python/graficos/05_modelo_duracion.png
+	modified:   salidas/taxi/python/graficos/06_importancia_duracion.png
+	modified:   salidas/taxi/python/graficos/07_matriz_confusion_propina.png
+	modified:   salidas/taxi/python/graficos/08_importancia_propina.png
+	modified:   salidas/taxi/python/graficos/P3_panel_exploratorio_2024-01.png
+	modified:   salidas/taxi/python/graficos/P4_series_temporales_2024-01.png
+	modified:   salidas/taxi/python/graficos/P5_zonas_y_boroughs_2024-01.png
+	modified:   salidas/taxi/python/graficos/P6_mapas_estaticos_2024-01.png
+	modified:   salidas/taxi/python/graficos/P7_diagnostico_modelo_2024-01.png
+	modified:   salidas/taxi/python/graficos/P8_panel_anual_2024.png
+	modified:   salidas/taxi/python/html/P6_mapa_interactivo_2024-01.html
+	modified:   salidas/taxi/python/json/00_resumen_python.json
+	modified:   salidas/taxi/python/json/P8_hallazgos.json
+	modified:   salidas/taxi/python/logs/01_inspeccionar_taxi_python.log
+	modified:   salidas/taxi/python/logs/04_solucion_ejercicios_python_taxi.log
+	modified:   salidas/taxi/python/logs/06_analisis_taxi_postgresql_python.log
+	modified:   salidas/taxi/r/csv/01_serie_diaria_r.csv
+	modified:   salidas/taxi/r/csv/02_pago_resumen_r.csv
+	modified:   salidas/taxi/r/csv/03_resumen_dia_semana_r.csv
+	modified:   salidas/taxi/r/csv/04_eficiencia_zonas_r.csv
+	modified:   salidas/taxi/r/csv/05_descriptivos_muestra_r.csv
+	modified:   salidas/taxi/r/csv/06_metricas_glm_propina_r.csv
+	modified:   salidas/taxi/r/csv/07_matriz_confusion_glm_r.csv
+	modified:   salidas/taxi/r/csv/08_coeficientes_odds_ratio_glm_r.csv
+	modified:   salidas/taxi/r/csv/09_calibracion_glm_r.csv
+	modified:   salidas/taxi/r/csv/10_curva_roc_glm_r.csv
+	modified:   salidas/taxi/r/csv/11_diagnosticos_glm_muestra_r.csv
+	modified:   salidas/taxi/r/csv/12_efecto_tarifa_glm_r.csv
+	modified:   salidas/taxi/r/csv/R1_resumen_pago_2024-01.csv
+	modified:   salidas/taxi/r/csv/R2_anomalias_2024-01.csv
+	modified:   salidas/taxi/r/csv/R2_calidad_2024-01.csv
+	modified:   salidas/taxi/r/csv/R4_viajes_diarios_2024-01.csv
+	modified:   salidas/taxi/r/csv/R5_matriz_boroughs_2024-01.csv
+	modified:   salidas/taxi/r/csv/R5_top_rutas_2024-01.csv
+	modified:   salidas/taxi/r/csv/R7_importancia_2024-01.csv
+	modified:   salidas/taxi/r/csv/R7_metricas_2024-01.csv
+	modified:   salidas/taxi/r/csv/R8_resumen_anual_2024.csv
+	modified:   salidas/taxi/r/csv/resumen_datasets_taxi_R.csv
+	modified:   salidas/taxi/r/graficos/01_demanda_diaria.png
+	modified:   salidas/taxi/r/graficos/02_tipos_pago.png
+	modified:   salidas/taxi/r/graficos/03_viajes_dia_semana.png
+	modified:   salidas/taxi/r/graficos/04_eficiencia_zonas.png
+	modified:   salidas/taxi/r/graficos/05_importe_zonas.png
+	modified:   salidas/taxi/r/graficos/06_distribucion_distancia.png
+	modified:   salidas/taxi/r/graficos/07_densidad_duracion.png
+	modified:   salidas/taxi/r/graficos/08_distribucion_importe.png
+	modified:   salidas/taxi/r/graficos/09_distancia_tarifa.png
+	modified:   salidas/taxi/r/graficos/10_distancia_duracion.png
+	modified:   salidas/taxi/r/graficos/11_boxplot_tarifa_pago.png
+	modified:   salidas/taxi/r/graficos/12_odds_ratio_ic95.png
+	modified:   salidas/taxi/r/graficos/13_calibracion_glm.png
+	modified:   salidas/taxi/r/graficos/14_curva_roc_glm.png
+	modified:   salidas/taxi/r/graficos/15_residuos_glm.png
+	modified:   salidas/taxi/r/graficos/16_probabilidades_glm.png
+	modified:   salidas/taxi/r/graficos/17_efecto_tarifa_glm.png
+	modified:   salidas/taxi/r/graficos/R3_panel_exploratorio_2024-01.png
+	modified:   salidas/taxi/r/graficos/R4_series_temporales_2024-01.png
+	modified:   salidas/taxi/r/graficos/R5_zonas_2024-01.png
+	modified:   salidas/taxi/r/graficos/R6_mapa_viajes_2024-01.png
+	modified:   salidas/taxi/r/graficos/R8_panel_anual_2024.png
+	modified:   salidas/taxi/r/json/00_resumen_r.json
+	modified:   salidas/taxi/r/json/R8_hallazgos.json
+	modified:   salidas/taxi/r/logs/02_inspeccionar_taxi_r.log
+	modified:   salidas/taxi/r/logs/05_solucion_ejercicios_r_taxi.log
+	modified:   salidas/taxi/r/logs/07_analisis_taxi_postgresql_r.log
+	modified:   src/python/analizar_calidad_aire_madrid.py
+	modified:   src/python/inspeccionar_calidad_aire_madrid.py
+	modified:   src/python/limpiar_calidad_aire_madrid.py
+	modified:   src/python/migrar_curso_ia_postgresql_a_mongodb.py
+	modified:   src/python/validar_calidad_aire_madrid.py
+	modified:   src/queries/sql/analisis_calidad_aire_madrid_postgresql.sql
+	modified:   src/queries/sql/dashboard_ejecutivo_taxi.sql
+	modified:   src/r/analizar_calidad_aire_madrid.R
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	datos/processed/penguins/
+	datos/processed/wine/
+	salidas/auditoria_entorno/
+	salidas/migracion_postgresql_mongodb/
+	salidas/movielens/
+	salidas/penguins/
+	salidas/wine/
+	src/python/analisis_movielens_postgresql.py
+	src/python/analizar_penguins.py
+	src/python/analizar_wine.py
+	src/python/cargar_postgresql_mongodb.py
+	src/python/graficar_movielens.py
+	src/python/inspeccionar_movielens.py
+	src/python/inspeccionar_penguins.py
+	src/python/inspeccionar_wine.py
+	src/python/limpiar_penguins.py
+	src/python/limpiar_wine.py
+	src/queries/javascript/taller_movielens_mongodb.js
+	src/queries/javascript/taller_penguins_mongodb.js
+	src/queries/javascript/taller_wine_mongodb.js
+	src/queries/sql/movielens_postgresql.sql
+	src/queries/sql/penguins_postgresql.sql
+	src/queries/sql/taller_movielens_postgresql.sql
+	src/queries/sql/taller_penguins_postgresql.sql
+	src/queries/sql/taller_wine_postgresql.sql
+	src/queries/sql/wine_postgresql.sql
+	src/r/analisis_movielens_postgresql.R
+	src/r/analizar_penguins.R
+	src/r/analizar_wine.R
+	src/r/graficar_movielens.R
+	wine_analisis_calidad_red.png
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+origin	https://github.com/FCALVO90/curso-ia-laboratorio-datos.git (fetch)
+origin	https://github.com/FCALVO90/curso-ia-laboratorio-datos.git (push)
+
+8e9370b (HEAD -> main, origin/main) Añade migracion completa PostgreSQL a MongoDB
+4f137af (tag: v1.0) Inicializa laboratorio docente de datos con datasets, pipelines y resultados
+
+Archivos controlados por Git:
+435
+
+Archivos no controlados:
+datos/processed/penguins/penguins_procesado.csv
+datos/processed/wine/winequality_procesado.csv
+salidas/auditoria_entorno/auditoria_curso_ia.txt
+salidas/migracion_postgresql_mongodb/csv/01_resumen_migracion.csv
+salidas/migracion_postgresql_mongodb/csv/02_resumen_migracion_practica.csv
+salidas/migracion_postgresql_mongodb/json/01_inventario_postgresql.json
+salidas/migracion_postgresql_mongodb/json/02_resultado_migracion.json
+salidas/migracion_postgresql_mongodb/json/03_validacion_practica_mongodb.json
+salidas/migracion_postgresql_mongodb/logs/00_ejecucion_terminal.log
+salidas/migracion_postgresql_mongodb/logs/01_migracion_completa.log
+salidas/migracion_postgresql_mongodb/logs/02_migracion_practica.log
+salidas/migracion_postgresql_mongodb/txt/01_verificacion_migracion.txt
+salidas/migracion_postgresql_mongodb/txt/02_verificacion_practica_mongodb.txt
+salidas/movielens/python/csv/01_inventario_movielens.csv
+salidas/movielens/python/csv/01_resumen_general.csv
+salidas/movielens/python/csv/02_distribucion_ratings.csv
+salidas/movielens/python/csv/02_perfil_columnas_movielens.csv
+salidas/movielens/python/csv/03_integridad_referencial.csv
+salidas/movielens/python/csv/03_top_peliculas_valoraciones.csv
+salidas/movielens/python/csv/04_distribucion_ratings.csv
+salidas/movielens/python/csv/04_mejores_peliculas_50_votos.csv
+salidas/movielens/python/csv/05_movie_genres_normalizado.csv
+salidas/movielens/python/csv/05_usuarios_mas_activos.csv
+salidas/movielens/python/csv/06_generos.csv
+salidas/movielens/python/csv/06_resumen_generos.csv
+salidas/movielens/python/csv/07_actividad_mensual.csv
+salidas/movielens/python/csv/07_top_tags.csv
+salidas/movielens/python/csv/08_control_temporal.csv
+salidas/movielens/python/csv/08_top_tags.csv
+salidas/movielens/python/csv/09_control_links.csv
+salidas/movielens/python/csv/09_peliculas_mas_etiquetadas.csv
+salidas/movielens/python/csv/10_cardinalidades.csv
+salidas/movielens/python/csv/10_peliculas_sin_ratings.csv
+salidas/movielens/python/csv/11_ranking_ponderado.csv
+salidas/movielens/python/csv/12_ratings_por_pelicula.csv
+salidas/movielens/python/csv/13_validaciones_movielens.csv
+salidas/movielens/python/graficos/01_distribucion_ratings.pdf
+salidas/movielens/python/graficos/01_distribucion_ratings.png
+salidas/movielens/python/graficos/02_top_peliculas_valoraciones.pdf
+salidas/movielens/python/graficos/02_top_peliculas_valoraciones.png
+salidas/movielens/python/graficos/03_mejores_peliculas_50_votos.pdf
+salidas/movielens/python/graficos/03_mejores_peliculas_50_votos.png
+salidas/movielens/python/graficos/04_usuarios_mas_activos.pdf
+salidas/movielens/python/graficos/04_usuarios_mas_activos.png
+salidas/movielens/python/graficos/05_generos_populares.pdf
+salidas/movielens/python/graficos/05_generos_populares.png
+salidas/movielens/python/graficos/06_rating_medio_por_genero.pdf
+salidas/movielens/python/graficos/06_rating_medio_por_genero.png
+salidas/movielens/python/graficos/07_actividad_temporal.pdf
+salidas/movielens/python/graficos/07_actividad_temporal.png
+salidas/movielens/python/graficos/08_top_tags.pdf
+salidas/movielens/python/graficos/08_top_tags.png
+salidas/movielens/python/graficos/09_popularidad_vs_rating.pdf
+salidas/movielens/python/graficos/09_popularidad_vs_rating.png
+salidas/movielens/python/graficos/10_panel_eda_movielens.pdf
+salidas/movielens/python/graficos/10_panel_eda_movielens.png
+salidas/movielens/python/json/01_resumen_analisis_movielens.json
+salidas/movielens/python/json/01_resumen_inspeccion_movielens.json
+salidas/movielens/python/json/02_resumen_graficos_movielens.json
+salidas/movielens/python/logs/01_inspeccionar_movielens.log
+salidas/movielens/python/logs/02_analisis_movielens_postgresql.log
+salidas/movielens/python/logs/03_graficar_movielens.log
+salidas/movielens/queries/mongodb/logs/01_taller_movielens_mongodb.log
+salidas/movielens/queries/postgresql/logs/01_taller_movielens_postgresql.log
+salidas/movielens/r/csv/01_resumen_general_r.csv
+salidas/movielens/r/csv/02_distribucion_ratings_r.csv
+salidas/movielens/r/csv/03_top_peliculas_valoraciones_r.csv
+salidas/movielens/r/csv/04_mejores_peliculas_50_votos_r.csv
+salidas/movielens/r/csv/05_usuarios_mas_activos_r.csv
+salidas/movielens/r/csv/06_generos_r.csv
+salidas/movielens/r/csv/07_actividad_mensual_r.csv
+salidas/movielens/r/csv/08_top_tags_r.csv
+salidas/movielens/r/csv/09_peliculas_mas_etiquetadas_r.csv
+salidas/movielens/r/csv/10_peliculas_sin_ratings_r.csv
+salidas/movielens/r/csv/11_ranking_ponderado_r.csv
+salidas/movielens/r/csv/12_ratings_por_pelicula_r.csv
+salidas/movielens/r/csv/13_validaciones_movielens_r.csv
+salidas/movielens/r/csv/14_contraste_python_r.csv
+salidas/movielens/r/graficos/01_distribucion_ratings_r.pdf
+salidas/movielens/r/graficos/01_distribucion_ratings_r.png
+salidas/movielens/r/graficos/02_top_peliculas_r.pdf
+salidas/movielens/r/graficos/02_top_peliculas_r.png
+salidas/movielens/r/graficos/03_mejores_50_votos_r.pdf
+salidas/movielens/r/graficos/03_mejores_50_votos_r.png
+salidas/movielens/r/graficos/04_usuarios_activos_r.pdf
+salidas/movielens/r/graficos/04_usuarios_activos_r.png
+salidas/movielens/r/graficos/05_generos_populares_r.pdf
+salidas/movielens/r/graficos/05_generos_populares_r.png
+salidas/movielens/r/graficos/06_rating_genero_r.pdf
+salidas/movielens/r/graficos/06_rating_genero_r.png
+salidas/movielens/r/graficos/07_actividad_temporal_r.pdf
+salidas/movielens/r/graficos/07_actividad_temporal_r.png
+salidas/movielens/r/graficos/08_top_tags_r.pdf
+salidas/movielens/r/graficos/08_top_tags_r.png
+salidas/movielens/r/graficos/09_popularidad_rating_r.pdf
+salidas/movielens/r/graficos/09_popularidad_rating_r.png
+salidas/movielens/r/graficos/10_panel_eda_movielens_r.pdf
+salidas/movielens/r/graficos/10_panel_eda_movielens_r.png
+salidas/movielens/r/json/01_resumen_analisis_movielens_r.json
+salidas/movielens/r/json/02_resumen_graficos_movielens_r.json
+salidas/movielens/r/logs/01_analisis_movielens_postgresql_r.log
+salidas/movielens/r/logs/02_graficar_movielens_r.log
+salidas/penguins/grafana/json/penguins_dashboard.json
+salidas/penguins/python/csv/01_muestra_penguins_raw.csv
+salidas/penguins/python/csv/02_muestra_penguins_raw_ampliado.csv
+salidas/penguins/python/csv/03_perfil_columnas_penguins.csv
+salidas/penguins/python/csv/04_resumen_nulos_penguins.csv
+salidas/penguins/python/csv/05_resumen_dimensiones_penguins.csv
+salidas/penguins/python/csv/06_comparacion_penguins_vs_raw.csv
+salidas/penguins/python/csv/07_diferencias_penguins_vs_raw.csv
+salidas/penguins/python/csv/08_filas_con_nulos_penguins.csv
+salidas/penguins/python/csv/09_analisis_recuperacion_nulos.csv
+salidas/penguins/python/csv/10_categorias_penguins.csv
+salidas/penguins/python/csv/11_control_correspondencia_filas.csv
+salidas/penguins/python/csv/12_resumen_recuperacion_nulos.csv
+salidas/penguins/python/csv/13_resumen_nulos_limpieza.csv
+salidas/penguins/python/csv/14_registros_incompletos.csv
+salidas/penguins/python/csv/15_registros_sin_biometria.csv
+salidas/penguins/python/csv/16_incidencias_categorias.csv
+salidas/penguins/python/csv/17_incidencias_rangos.csv
+salidas/penguins/python/csv/18_resumen_atipicos_iqr.csv
+salidas/penguins/python/csv/19_atipicos_iqr_detectados.csv
+salidas/penguins/python/csv/20_muestra_dataset_procesado.csv
+salidas/penguins/python/csv/21_validaciones_dataset_procesado.csv
+salidas/penguins/python/csv/22_trazabilidad_limpieza.csv
+salidas/penguins/python/csv/23_descriptivos_por_especie.csv
+salidas/penguins/python/csv/24_distribucion_especie_sex.csv
+salidas/penguins/python/csv/25_resumen_por_especie.csv
+salidas/penguins/python/csv/26_correlacion_biometricas.csv
+salidas/penguins/python/csv/27_registros_por_anio_especie.csv
+salidas/penguins/python/csv/28_calidad_por_especie.csv
+salidas/penguins/python/graficos/01_registros_por_especie.pdf
+salidas/penguins/python/graficos/01_registros_por_especie.png
+salidas/penguins/python/graficos/02_masa_corporal_por_especie.pdf
+salidas/penguins/python/graficos/02_masa_corporal_por_especie.png
+salidas/penguins/python/graficos/03_aleta_vs_masa.pdf
+salidas/penguins/python/graficos/03_aleta_vs_masa.png
+salidas/penguins/python/graficos/04_morfologia_pico.pdf
+salidas/penguins/python/graficos/04_morfologia_pico.png
+salidas/penguins/python/graficos/05_matriz_correlacion.pdf
+salidas/penguins/python/graficos/05_matriz_correlacion.png
+salidas/penguins/python/graficos/06_valores_ausentes.pdf
+salidas/penguins/python/graficos/06_valores_ausentes.png
+salidas/penguins/python/graficos/07_panel_eda_penguins.pdf
+salidas/penguins/python/graficos/07_panel_eda_penguins.png
+salidas/penguins/python/json/01_resumen_inspeccion_penguins.json
+salidas/penguins/python/json/02_resumen_limpieza_penguins.json
+salidas/penguins/python/json/03_resumen_eda_penguins.json
+salidas/penguins/python/logs/01_inspeccionar_penguins.log
+salidas/penguins/python/logs/02_limpiar_penguins.log
+salidas/penguins/python/logs/03_analizar_penguins.log
+salidas/penguins/queries/mongodb/logs/01_taller_penguins_mongodb.log
+salidas/penguins/queries/postgresql/logs/01_taller_penguins_postgresql.log
+salidas/penguins/r/csv/01_descriptivos_por_especie_r.csv
+salidas/penguins/r/csv/02_distribucion_especie_sex_r.csv
+salidas/penguins/r/csv/03_resumen_por_especie_r.csv
+salidas/penguins/r/csv/04_correlacion_biometricas_r.csv
+salidas/penguins/r/csv/05_registros_por_anio_especie_r.csv
+salidas/penguins/r/csv/06_calidad_por_especie_r.csv
+salidas/penguins/r/csv/07_validaciones_eda_r.csv
+salidas/penguins/r/graficos/01_registros_por_especie_r.pdf
+salidas/penguins/r/graficos/01_registros_por_especie_r.png
+salidas/penguins/r/graficos/02_masa_corporal_por_especie_r.pdf
+salidas/penguins/r/graficos/02_masa_corporal_por_especie_r.png
+salidas/penguins/r/graficos/03_aleta_vs_masa_r.pdf
+salidas/penguins/r/graficos/03_aleta_vs_masa_r.png
+salidas/penguins/r/graficos/04_morfologia_pico_r.pdf
+salidas/penguins/r/graficos/04_morfologia_pico_r.png
+salidas/penguins/r/graficos/05_matriz_correlacion_r.pdf
+salidas/penguins/r/graficos/05_matriz_correlacion_r.png
+salidas/penguins/r/graficos/06_valores_ausentes_r.pdf
+salidas/penguins/r/graficos/06_valores_ausentes_r.png
+salidas/penguins/r/graficos/07_panel_eda_penguins_r.pdf
+salidas/penguins/r/graficos/07_panel_eda_penguins_r.png
+salidas/penguins/r/json/01_resumen_eda_penguins_r.json
+salidas/penguins/r/logs/01_analizar_penguins_r.log
+salidas/wine/grafana/pdf/wine_analisis_calidad_red.pdf
+salidas/wine/grafana/pdf/wine_analisis_calidad_red_ajustado.pdf
+salidas/wine/grafana/pdf/wine_analisis_calidad_red_recortado.png
+salidas/wine/grafana/pdf/wines_analisis_calidad_red.pdf
+salidas/wine/grafana/pdf/wines_analisis_calidad_red.png
+salidas/wine/python/csv/01_muestra_raw.csv
+salidas/wine/python/csv/02_perfil_columnas_raw.csv
+salidas/wine/python/csv/03_duplicados_completos_raw.csv
+salidas/wine/python/csv/04_resumen_dimensiones_raw.csv
+salidas/wine/python/csv/05_distribucion_quality_raw.csv
+salidas/wine/python/csv/06_estadisticos_descriptivos_raw.csv
+salidas/wine/python/csv/07_estadisticos_por_tipo_vino_raw.csv
+salidas/wine/python/csv/08_resumen_atipicos_iqr_raw.csv
+salidas/wine/python/csv/09_incidencias_rangos_fisicos.csv
+salidas/wine/python/csv/10_atipicos_iqr_decision_limpieza.csv
+salidas/wine/python/csv/11_muestra_dataset_procesado.csv
+salidas/wine/python/csv/12_validaciones_dataset_procesado.csv
+salidas/wine/python/csv/13_trazabilidad_limpieza.csv
+salidas/wine/python/csv/14_descriptivos_por_tipo_vino.csv
+salidas/wine/python/csv/15_distribucion_quality.csv
+salidas/wine/python/csv/16_correlaciones_quality.csv
+salidas/wine/python/csv/17_correlacion_variables.csv
+salidas/wine/python/csv/18_medias_por_quality.csv
+salidas/wine/python/csv/19_resumen_eda.csv
+salidas/wine/python/graficos/01_distribucion_quality.pdf
+salidas/wine/python/graficos/01_distribucion_quality.png
+salidas/wine/python/graficos/02_alcohol_vs_quality.pdf
+salidas/wine/python/graficos/02_alcohol_vs_quality.png
+salidas/wine/python/graficos/03_boxplot_alcohol_quality.pdf
+salidas/wine/python/graficos/03_boxplot_alcohol_quality.png
+salidas/wine/python/graficos/04_matriz_correlacion.pdf
+salidas/wine/python/graficos/04_matriz_correlacion.png
+salidas/wine/python/graficos/05_correlaciones_quality.pdf
+salidas/wine/python/graficos/05_correlaciones_quality.png
+salidas/wine/python/graficos/06_distribucion_variables.pdf
+salidas/wine/python/graficos/06_distribucion_variables.png
+salidas/wine/python/graficos/07_panel_eda_wine.pdf
+salidas/wine/python/graficos/07_panel_eda_wine.png
+salidas/wine/python/json/01_resumen_inspeccion_raw.json
+salidas/wine/python/json/02_resumen_limpieza.json
+salidas/wine/python/json/03_resumen_eda_python.json
+salidas/wine/python/logs/01_inspeccionar_wine.log
+salidas/wine/python/logs/02_limpiar_wine.log
+salidas/wine/python/logs/03_analizar_wine.log
+salidas/wine/queries/mongodb/logs/01_taller_wine_mongodb.log
+salidas/wine/queries/postgresql/logs/01_taller_wine_postgresql.log
+salidas/wine/r/csv/01_descriptivos_por_tipo_vino_r.csv
+salidas/wine/r/csv/02_distribucion_quality_r.csv
+salidas/wine/r/csv/03_correlaciones_quality_r.csv
+salidas/wine/r/csv/04_correlacion_variables_r.csv
+salidas/wine/r/csv/05_medias_por_quality_r.csv
+salidas/wine/r/csv/06_resumen_eda_r.csv
+salidas/wine/r/csv/07_validaciones_eda_r.csv
+salidas/wine/r/graficos/01_distribucion_quality_r.pdf
+salidas/wine/r/graficos/01_distribucion_quality_r.png
+salidas/wine/r/graficos/02_alcohol_vs_quality_r.pdf
+salidas/wine/r/graficos/02_alcohol_vs_quality_r.png
+salidas/wine/r/graficos/03_boxplot_alcohol_quality_r.pdf
+salidas/wine/r/graficos/03_boxplot_alcohol_quality_r.png
+salidas/wine/r/graficos/04_correlaciones_quality_r.pdf
+salidas/wine/r/graficos/04_correlaciones_quality_r.png
+salidas/wine/r/graficos/05_acidez_volatil_quality_r.pdf
+salidas/wine/r/graficos/05_acidez_volatil_quality_r.png
+salidas/wine/r/graficos/06_densidad_quality_r.pdf
+salidas/wine/r/graficos/06_densidad_quality_r.png
+salidas/wine/r/graficos/07_panel_eda_wine_r.pdf
+salidas/wine/r/graficos/07_panel_eda_wine_r.png
+salidas/wine/r/json/01_resumen_eda_r.json
+salidas/wine/r/logs/01_analizar_wine_r.log
+src/python/analisis_movielens_postgresql.py
+src/python/analizar_penguins.py
+src/python/analizar_wine.py
+src/python/cargar_postgresql_mongodb.py
+src/python/graficar_movielens.py
+src/python/inspeccionar_movielens.py
+src/python/inspeccionar_penguins.py
+src/python/inspeccionar_wine.py
+src/python/limpiar_penguins.py
+src/python/limpiar_wine.py
+src/queries/javascript/taller_movielens_mongodb.js
+src/queries/javascript/taller_penguins_mongodb.js
+src/queries/javascript/taller_wine_mongodb.js
+src/queries/sql/movielens_postgresql.sql
+src/queries/sql/penguins_postgresql.sql
+src/queries/sql/taller_movielens_postgresql.sql
+src/queries/sql/taller_penguins_postgresql.sql
+src/queries/sql/taller_wine_postgresql.sql
+src/queries/sql/wine_postgresql.sql
+src/r/analisis_movielens_postgresql.R
+src/r/analizar_penguins.R
+src/r/analizar_wine.R
+src/r/graficar_movielens.R
+wine_analisis_calidad_red.png
+
+============================================================
+3. ESTRUCTURA PRINCIPAL
+============================================================
+find: warning: you have specified the global option -maxdepth after the argument -path, but global options are not positional, i.e., -maxdepth affects tests specified before it as well as those specified after it.  Please specify global options before other arguments.
+.
+./.tmp_grafana_export
+./datos
+./datos/processed
+./datos/processed/aire_madrid
+./datos/processed/loghub
+./datos/processed/movielens
+./datos/processed/newsgroups
+./datos/processed/penguins
+./datos/processed/retail
+./datos/processed/snap
+./datos/processed/taxi
+./datos/processed/wine
+./datos/raw
+./datos/raw/aire_madrid
+./datos/raw/loghub
+./datos/raw/movielens
+./datos/raw/movielens/ml-latest-small
+./datos/raw/newsgroups
+./datos/raw/penguins
+./datos/raw/retail
+./datos/raw/snap
+./datos/raw/wine
+./salidas
+./salidas/aire_madrid
+./salidas/aire_madrid/python
+./salidas/aire_madrid/python/csv
+./salidas/aire_madrid/python/graficos
+./salidas/aire_madrid/python/json
+./salidas/aire_madrid/python/logs
+./salidas/aire_madrid/queries
+./salidas/aire_madrid/queries/postgresql
+./salidas/aire_madrid/r
+./salidas/aire_madrid/r/csv
+./salidas/aire_madrid/r/graficos
+./salidas/aire_madrid/r/json
+./salidas/aire_madrid/r/logs
+./salidas/auditoria_entorno
+./salidas/migracion_postgresql_mongodb
+./salidas/migracion_postgresql_mongodb/csv
+./salidas/migracion_postgresql_mongodb/json
+./salidas/migracion_postgresql_mongodb/logs
+./salidas/migracion_postgresql_mongodb/txt
+./salidas/movielens
+./salidas/movielens/python
+./salidas/movielens/python/csv
+./salidas/movielens/python/graficos
+./salidas/movielens/python/json
+./salidas/movielens/python/logs
+./salidas/movielens/queries
+./salidas/movielens/queries/mongodb
+./salidas/movielens/queries/postgresql
+./salidas/movielens/r
+./salidas/movielens/r/csv
+./salidas/movielens/r/graficos
+./salidas/movielens/r/json
+./salidas/movielens/r/logs
+./salidas/penguins
+./salidas/penguins/grafana
+./salidas/penguins/grafana/json
+./salidas/penguins/grafana/pdf
+./salidas/penguins/python
+./salidas/penguins/python/csv
+./salidas/penguins/python/graficos
+./salidas/penguins/python/json
+./salidas/penguins/python/logs
+./salidas/penguins/queries
+./salidas/penguins/queries/mongodb
+./salidas/penguins/queries/postgresql
+./salidas/penguins/r
+./salidas/penguins/r/csv
+./salidas/penguins/r/graficos
+./salidas/penguins/r/json
+./salidas/penguins/r/logs
+./salidas/retail
+./salidas/retail/python
+./salidas/retail/python/csv
+./salidas/retail/python/graficos
+./salidas/retail/python/json
+./salidas/retail/python/logs
+./salidas/retail/queries
+./salidas/retail/queries/mariadb
+./salidas/retail/queries/mongodb
+./salidas/retail/queries/postgresql
+./salidas/retail/r
+./salidas/retail/r/csv
+./salidas/retail/r/graficos
+./salidas/retail/r/json
+./salidas/retail/r/logs
+./salidas/taxi
+./salidas/taxi/bbdd
+./salidas/taxi/bbdd/logs
+./salidas/taxi/python
+./salidas/taxi/python/csv
+./salidas/taxi/python/graficos
+./salidas/taxi/python/html
+./salidas/taxi/python/json
+./salidas/taxi/python/logs
+./salidas/taxi/r
+./salidas/taxi/r/csv
+./salidas/taxi/r/graficos
+./salidas/taxi/r/json
+./salidas/taxi/r/logs
+./salidas/wine
+./salidas/wine/grafana
+./salidas/wine/grafana/pdf
+./salidas/wine/python
+./salidas/wine/python/csv
+./salidas/wine/python/graficos
+./salidas/wine/python/json
+./salidas/wine/python/logs
+./salidas/wine/queries
+./salidas/wine/queries/mongodb
+./salidas/wine/queries/postgresql
+./salidas/wine/r
+./salidas/wine/r/csv
+./salidas/wine/r/graficos
+./salidas/wine/r/json
+./salidas/wine/r/logs
+./src
+./src/python
+./src/python/__pycache__
+./src/queries
+./src/queries/javascript
+./src/queries/sql
+./src/r
+./src/shell
+
+============================================================
+4. SCRIPTS DISPONIBLES
+============================================================
+src/python/__pycache__/analisis_movielens_postgresql.cpython-314.pyc
+src/python/__pycache__/analisis_taxi_postgresql.cpython-314.pyc
+src/python/__pycache__/analizar_calidad_aire_madrid.cpython-314.pyc
+src/python/__pycache__/analizar_penguins.cpython-314.pyc
+src/python/__pycache__/analizar_wine.cpython-314.pyc
+src/python/__pycache__/cargar_postgresql_mongodb.cpython-314.pyc
+src/python/__pycache__/cargar_taxi_bbdd.cpython-314.pyc
+src/python/__pycache__/cargar_taxi_postgresql_optimizado.cpython-314.pyc
+src/python/__pycache__/compara_bbdd.cpython-314.pyc
+src/python/__pycache__/graficar_movielens.cpython-314.pyc
+src/python/__pycache__/inspeccionar_calidad_aire_madrid.cpython-314.pyc
+src/python/__pycache__/inspeccionar_movielens.cpython-314.pyc
+src/python/__pycache__/inspeccionar_penguins.cpython-314.pyc
+src/python/__pycache__/inspeccionar_taxi.cpython-314.pyc
+src/python/__pycache__/inspeccionar_wine.cpython-314.pyc
+src/python/__pycache__/limpiar_calidad_aire_madrid.cpython-314.pyc
+src/python/__pycache__/limpiar_penguins.cpython-314.pyc
+src/python/__pycache__/limpiar_wine.cpython-314.pyc
+src/python/__pycache__/migrar_curso_ia_postgresql_a_mongodb.cpython-314.pyc
+src/python/__pycache__/retail_postgresql.cpython-314.pyc
+src/python/__pycache__/solucion_ejercicios_python_taxi.cpython-314.pyc
+src/python/__pycache__/spydertaxiiiiii-yellow.cpython-314.pyc
+src/python/__pycache__/validar_calidad_aire_madrid.cpython-314.pyc
+src/python/analisis_movielens_postgresql.py
+src/python/analisis_taxi_postgresql.py
+src/python/analizar_calidad_aire_madrid.py
+src/python/analizar_penguins.py
+src/python/analizar_wine.py
+src/python/cargar_postgresql_mongodb.py
+src/python/cargar_taxi_bbdd.py
+src/python/cargar_taxi_postgresql_optimizado.py
+src/python/compara_bbdd.py
+src/python/graficar_movielens.py
+src/python/inspeccionar_calidad_aire_madrid.py
+src/python/inspeccionar_movielens.py
+src/python/inspeccionar_penguins.py
+src/python/inspeccionar_taxi.py
+src/python/inspeccionar_wine.py
+src/python/limpiar_calidad_aire_madrid.py
+src/python/limpiar_penguins.py
+src/python/limpiar_wine.py
+src/python/migrar_curso_ia_postgresql_a_mongodb.py
+src/python/retail_postgresql.py
+src/python/solucion_ejercicios_python_taxi.py
+src/python/spydertaxiiiiii-yellow.py
+src/python/validar_calidad_aire_madrid.py
+src/queries/javascript/mongodb_retail_queries.js
+src/queries/javascript/taller_movielens_mongodb.js
+src/queries/javascript/taller_penguins_mongodb.js
+src/queries/javascript/taller_retail_mongo.js
+src/queries/javascript/taller_wine_mongodb.js
+src/queries/sql/analisis_calidad_aire_madrid_postgresql.sql
+src/queries/sql/dashboard_ejecutivo_taxi.sql
+src/queries/sql/mariadb_retail_queries.sql
+src/queries/sql/movielens_postgresql.sql
+src/queries/sql/penguins_postgresql.sql
+src/queries/sql/postgresql_retail_queries.sql
+src/queries/sql/superset_retail_views.sql
+src/queries/sql/taller_movielens_postgresql.sql
+src/queries/sql/taller_penguins_postgresql.sql
+src/queries/sql/taller_retail.sql
+src/queries/sql/taller_wine_postgresql.sql
+src/queries/sql/wine_postgresql.sql
+src/r/.RData
+src/r/.Rhistory
+src/r/analisis_movielens_postgresql.R
+src/r/analisis_taxi_postgresql.R
+src/r/analizar_calidad_aire_madrid.R
+src/r/analizar_penguins.R
+src/r/analizar_wine.R
+src/r/graficar_movielens.R
+src/r/inspeccionar_taxi.R
+src/r/retail_mariadb.R
+src/r/rstudiotaxiiiiiiiiiiiii-yellow.R
+src/r/solucion_ejercicios_r_taxi.R
+src/shell/ejecutar_calidad_aire_madrid.sh
+src/shell/ejecutar_taxi_completo.sh
+src/shell/export_mariadb.sh
+src/shell/export_mongodb.sh
+src/shell/export_postgresql.sh
+
+============================================================
+5. NUMERO DE SCRIPTS POR TIPO
+============================================================
+Python: 23
+R: 10
+SQL: 12
+Shell: 5
+JavaScript: 5
+
+============================================================
+6. VALIDACION SINTACTICA PYTHON
+============================================================
+[OK] src/python/analisis_movielens_postgresql.py
+[OK] src/python/analisis_taxi_postgresql.py
+[OK] src/python/analizar_calidad_aire_madrid.py
+[OK] src/python/analizar_penguins.py
+[OK] src/python/analizar_wine.py
+[OK] src/python/cargar_postgresql_mongodb.py
+[OK] src/python/cargar_taxi_bbdd.py
+[OK] src/python/cargar_taxi_postgresql_optimizado.py
+[OK] src/python/compara_bbdd.py
+[OK] src/python/graficar_movielens.py
+[OK] src/python/inspeccionar_calidad_aire_madrid.py
+[OK] src/python/inspeccionar_movielens.py
+[OK] src/python/inspeccionar_penguins.py
+[OK] src/python/inspeccionar_taxi.py
+[OK] src/python/inspeccionar_wine.py
+[OK] src/python/limpiar_calidad_aire_madrid.py
+[OK] src/python/limpiar_penguins.py
+[OK] src/python/limpiar_wine.py
+[OK] src/python/migrar_curso_ia_postgresql_a_mongodb.py
+[OK] src/python/retail_postgresql.py
+[OK] src/python/solucion_ejercicios_python_taxi.py
+[OK] src/python/spydertaxiiiiii-yellow.py
+[OK] src/python/validar_calidad_aire_madrid.py
+
+============================================================
+7. VERSIONES PRINCIPALES
+============================================================
+Python 3.14.6
+R version 4.6.2 (2026-10-29) -- "Diversified Portfolio"
+psql (PostgreSQL) 18.6 (Ubuntu 18.6-0ubuntu0.26.04.1)
+2.14.3
+git version 2.53.0
+
+mariadb: mariadb from 11.8.6-MariaDB, client 15.2 for debian-linux-gnu (x86_64) using  EditLine wrapper
+mysql: mysql from 11.8.6-MariaDB, client 15.2 for debian-linux-gnu (x86_64) using  EditLine wrapper
+grafana-server: NO ENCONTRADO
+docker: Docker version 29.10.0, build fdd4b8e
+
+============================================================
+8. PAQUETES PYTHON IMPORTANTES
+============================================================
+Python: 3.14.6 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:37:38) [GCC 14.3.0]
+[OK] pandas: 3.1.1
+[OK] numpy: 2.4.6
+[OK] matplotlib: 3.11.0
+[OK] seaborn: 0.13.2
+[OK] sklearn: 1.9.0
+[OK] scipy: 1.18.0
+[OK] sqlalchemy: 2.0.51
+[FALTA] psycopg: ModuleNotFoundError
+[OK] psycopg2: 2.9.13 (dt dec pq3 ext lo64)
+[OK] pymongo: 4.20.0
+[OK] networkx: 3.6.1
+[OK] joblib: 1.5.3
+[FALTA] fastapi: ModuleNotFoundError
+[OK] pytest: 9.0.3
+[OK] uvicorn: 0.40.0
+[FALTA] spacy: ModuleNotFoundError
+[OK] nltk: 3.10.0
+
+============================================================
+9. PAQUETES R IMPORTANTES
+============================================================
+[FALTA] readr 
+[OK] dplyr 1.2.1 
+[FALTA] tidyr 
+[OK] ggplot2 4.0.3 
+[OK] DBI 1.3.0 
+[OK] RPostgres 1.4.10 
+[OK] RMariaDB 1.3.5 
+[FALTA] mongolite 
+[FALTA] tidymodels 
+[FALTA] caret 
+[FALTA] glmnet 
+[OK] rpart 4.1.27 
+[FALTA] ranger 
+[FALTA] pROC 
+[OK] cluster 2.1.8.3 
+[FALTA] factoextra 
+[FALTA] dbscan 
+[FALTA] igraph 
+[FALTA] stringr 
+[FALTA] tidytext 
+[FALTA] tm 
+[FALTA] text2vec 
+[OK] nnet 7.3.21 
+
+============================================================
+10. SERVICIOS
+============================================================
+postgresql: active
+mongod: active
+mongodb: inactive
+grafana-server: inactive
+mariadb: active
+mysql: active
+docker: active
+
+============================================================
+11. POSTGRESQL
+============================================================
+   usuario   | base_datos |                                                             version                                                             
+-------------+------------+---------------------------------------------------------------------------------------------------------------------------------
+ fcqdevadmin | curso_ia   | PostgreSQL 18.6 (Ubuntu 18.6-0ubuntu0.26.04.1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, 64-bit
+(1 row)
+
+ schema_name 
+-------------
+ aire_madrid
+ movielens
+ nyc_taxi
+ penguins
+ public
+ retail
+ wine
+(7 rows)
+
+ schemaname  |            tabla            | filas_estimadas 
+-------------+-----------------------------+-----------------
+ aire_madrid | mediciones_diarias          |           42273
+ movielens   | genres                      |              40
+ movielens   | links                       |            9742
+ movielens   | movie_genres                |           22084
+ movielens   | movies                      |            9742
+ movielens   | ratings                     |          100836
+ movielens   | tags                        |            3683
+ nyc_taxi    | mv_dashboard_ejecutivo_2024 |             908
+ nyc_taxi    | viajes_limpios              |        39687192
+ nyc_taxi    | zonas_taxi                  |             265
+ penguins    | observaciones               |             344
+ retail      | online_retail_ii            |         1067371
+ wine        | mediciones                  |            6497
+(13 rows)
+
+
+============================================================
+12. MONGODB
+============================================================
+
+BASE: aire_madrid
+  _meta_columnas_postgresql: 60
+  _meta_indices_postgresql: 6
+  _meta_objetos_postgresql: 6
+  _meta_restricciones_postgresql: 15
+  _meta_resumen_migracion: 6
+  _meta_vistas_postgresql: 5
+  mediciones_diarias: 42273
+  vw_atipicos: 11
+  vw_calidad_datos: 1
+  vw_evolucion_mensual: 121
+  vw_ranking_estaciones: 131
+  vw_resumen_magnitudes: 11
+
+BASE: curso_ia
+  movielens_genres: 20
+  movielens_links: 9742
+  movielens_movie_genres: 22084
+  movielens_movies: 9742
+  movielens_ratings: 100836
+  movielens_tags: 3683
+  penguins: 344
+  wine: 6497
+
+BASE: nyc_taxi
+  _meta_columnas_postgresql: 38
+  _meta_indices_postgresql: 9
+  _meta_objetos_postgresql: 3
+  _meta_restricciones_postgresql: 0
+  _meta_resumen_migracion: 3
+  _meta_vistas_postgresql: 1
+  mv_dashboard_ejecutivo_2024: 908
+  viajes_limpios: 39692181
+  zonas_taxi: 265
+
+BASE: retail
+  _meta_columnas_postgresql: 57
+  _meta_indices_postgresql: 3
+  _meta_objetos_postgresql: 6
+  _meta_restricciones_postgresql: 0
+  _meta_resumen_migracion: 6
+  _meta_vistas_postgresql: 5
+  online_retail_ii: 1067371
+  vw_cancelaciones: 22951
+  vw_clientes_recurrentes: 4255
+  vw_top_productos: 6861
+  vw_ventas_mensuales: 25
+  vw_ventas_pais: 43
+
+============================================================
+13. MARIADB
+============================================================
+ERROR 1045 (28000): Access denied for user 'fcqdevadmin'@'localhost' (using password: NO)
+
+============================================================
+14. DATOS DE ENTRADA Y PROCESADOS
+============================================================
+datos/processed/aire_madrid/calidad_aire_madrid_procesado.csv|2520976 bytes
+datos/processed/penguins/penguins_procesado.csv|22684 bytes
+datos/processed/retail/online_retail_ii_procesado.csv|136948521 bytes
+datos/processed/wine/winequality_procesado.csv|415035 bytes
+datos/raw/aire_madrid/calidad_aire_madrid.csv|260632 bytes
+datos/raw/loghub/Linux.log|2349686 bytes
+datos/raw/loghub/Linux.tar.gz|232039 bytes
+datos/raw/movielens/ml-latest-small.zip|978202 bytes
+datos/raw/movielens/ml-latest-small/README.txt|8342 bytes
+datos/raw/movielens/ml-latest-small/links.csv|197979 bytes
+datos/raw/movielens/ml-latest-small/movies.csv|494431 bytes
+datos/raw/movielens/ml-latest-small/ratings.csv|2483723 bytes
+datos/raw/movielens/ml-latest-small/tags.csv|118660 bytes
+datos/raw/newsgroups/20_newsgroups.tar.gz|17332201 bytes
+datos/raw/newsgroups/20newsgroups.data.html|4371 bytes
+datos/raw/newsgroups/20newsgroups.html|895 bytes
+datos/raw/newsgroups/mini_newsgroups.tar.gz|1860687 bytes
+datos/raw/newsgroups/twenty_newsgroups.zip|19199132 bytes
+datos/raw/penguins/penguins.csv|15241 bytes
+datos/raw/penguins/penguins_raw.csv|53098 bytes
+datos/raw/retail/online_retail_II.xlsx|45622278 bytes
+datos/raw/snap/facebook_combined.txt.gz|218576 bytes
+datos/raw/snap/facebook_combined.txt|854362 bytes
+datos/raw/taxi/taxi_zone_lookup.csv|12331 bytes
+datos/raw/taxi/taxi_zones.zip|1022574 bytes
+datos/raw/taxi/taxi_zones/taxi_zones/taxi_zones.cpg|5 bytes
+datos/raw/taxi/taxi_zones/taxi_zones/taxi_zones.dbf|59927 bytes
+datos/raw/taxi/taxi_zones/taxi_zones/taxi_zones.prj|565 bytes
+datos/raw/taxi/taxi_zones/taxi_zones/taxi_zones.shp|1586264 bytes
+datos/raw/taxi/taxi_zones/taxi_zones/taxi_zones.shx|2204 bytes
+datos/raw/taxi/yellow_tripdata_2024-01.parquet|49961641 bytes
+datos/raw/taxi/yellow_tripdata_2024-02.parquet|50349284 bytes
+datos/raw/taxi/yellow_tripdata_2024-03.parquet|60078280 bytes
+datos/raw/taxi/yellow_tripdata_2024-04.parquet|59133625 bytes
+datos/raw/taxi/yellow_tripdata_2024-05.parquet|62553128 bytes
+datos/raw/taxi/yellow_tripdata_2024-06.parquet|59859922 bytes
+datos/raw/taxi/yellow_tripdata_2024-07.parquet|52299432 bytes
+datos/raw/taxi/yellow_tripdata_2024-08.parquet|51067350 bytes
+datos/raw/taxi/yellow_tripdata_2024-09.parquet|61170186 bytes
+datos/raw/taxi/yellow_tripdata_2024-10.parquet|64346071 bytes
+datos/raw/taxi/yellow_tripdata_2024-11.parquet|60658709 bytes
+datos/raw/taxi/yellow_tripdata_2024-12.parquet|61524085 bytes
+datos/raw/wine/wine_quality.zip|91353 bytes
+datos/raw/wine/winequality-red.csv|84199 bytes
+datos/raw/wine/winequality-white.csv|264426 bytes
+datos/raw/wine/winequality.names|3305 bytes
+
+============================================================
+15. RESULTADOS GENERADOS POR DATASET
+============================================================
+aire_madrid: 75 archivos
+migracion_postgresql_mongodb: 10 archivos
+movielens: 89 archivos
+penguins: 74 archivos
+retail: 189 archivos
+taxi: 91 archivos
+wine: 69 archivos
+
+============================================================
+16. TIPOS DE RESULTADOS
+============================================================
+csv: 247
+html: 1
+json: 26
+log: 69
+pdf: 51
+png: 107
+txt: 96
+
+============================================================
+17. RESULTADOS POR DATASET Y TECNOLOGIA
+============================================================
+
+--- wine ---
+Datos: 5
+Scripts con referencia: 12
+Salidas: 69
+
+--- penguins ---
+Datos: 3
+Scripts con referencia: 12
+Salidas: 74
+
+--- movielens ---
+Datos: 0
+Scripts con referencia: 13
+Salidas: 89
+
+--- taxi ---
+Datos: 7
+Scripts con referencia: 20
+Salidas: 91
+
+--- retail ---
+Datos: 2
+Scripts con referencia: 16
+Salidas: 189
+
+--- aire_madrid ---
+Datos: 2
+Scripts con referencia: 13
+Salidas: 75
+
+--- loghub ---
+Datos: 0
+Scripts con referencia: 0
+Salidas: 0
+
+--- newsgroups ---
+Datos: 5
+Scripts con referencia: 0
+Salidas: 0
+
+--- snap ---
+Datos: 0
+Scripts con referencia: 0
+Salidas: 0
+
+============================================================
+18. TECNOLOGIAS DE H3-H13 DETECTADAS EN EL CODIGO
+============================================================
+train_test_split          2 archivos
+Pipeline                  3 archivos
+GridSearchCV              0 archivos
+RandomizedSearchCV        0 archivos
+LinearRegression          1 archivos
+Ridge                     0 archivos
+Lasso                     0 archivos
+RandomForestClassifier    1 archivos
+KMeans                    0 archivos
+DBSCAN                    0 archivos
+PCA                       0 archivos
+networkx                  0 archivos
+bfs                       0 archivos
+dfs                       2 archivos
+TfidfVectorizer           0 archivos
+MLPClassifier             0 archivos
+FastAPI                   0 archivos
+pytest                    0 archivos
+joblib                    0 archivos
+
+============================================================
+19. POSIBLES CREDENCIALES O SECRETOS
+============================================================
+.env.credentials.example:24:PGPASSWORD=CAMBIAR_LOCALMENTE
+.env.credentials.example:32:MARIADB_PASSWORD=CAMBIAR_LOCALMENTE
+.env.credentials.example:40:PG_PASSWORD=CAMBIAR_LOCALMENTE
+.gitignore:2:# SECRETOS Y CREDENCIALES
+.gitignore:16:secrets.json
+.gitignore:17:secret.json
+.gitignore:20:*secret*
+.gitignore:21:*token*
+README.md:184:- tokens;
+datos/processed/retail/online_retail_ii_procesado.csv:1305:489561,84466,TOP SECRET PEN SET,6,2009-12-01 12:57:00,1.25,14654,United Kingdom,Year 2009-2010,False,7.5,2009,12,1,12
+datos/processed/retail/online_retail_ii_procesado.csv:2283:489597,84466,TOP SECRET PEN SET,3,2009-12-01 14:28:00,2.57,,United Kingdom,Year 2009-2010,False,7.709999999999999,2009,12,1,14
+datos/processed/retail/online_retail_ii_procesado.csv:3982:489791,84466,TOP SECRET PEN SET,1,2009-12-02 12:06:00,1.25,15542,United Kingdom,Year 2009-2010,False,1.25,2009,12,2,12
+datos/processed/retail/online_retail_ii_procesado.csv:3990:489791,84466,TOP SECRET PEN SET,1,2009-12-02 12:06:00,1.25,15542,United Kingdom,Year 2009-2010,False,1.25,2009,12,2,12
+datos/processed/retail/online_retail_ii_procesado.csv:4231:489802,84466,TOP SECRET PEN SET,1,2009-12-02 12:32:00,1.25,15581,United Kingdom,Year 2009-2010,False,1.25,2009,12,2,12
+datos/processed/retail/online_retail_ii_procesado.csv:5006:489856,84466,TOP SECRET PEN SET,1,2009-12-02 14:36:00,2.57,,United Kingdom,Year 2009-2010,False,2.57,2009,12,2,14
+datos/processed/retail/online_retail_ii_procesado.csv:5563:489857,84466,TOP SECRET PEN SET,1,2009-12-02 14:43:00,2.57,,United Kingdom,Year 2009-2010,False,2.57,2009,12,2,14
+datos/processed/retail/online_retail_ii_procesado.csv:7363:490024,84466,TOP SECRET PEN SET,1,2009-12-03 12:40:00,1.25,14606,United Kingdom,Year 2009-2010,False,1.25,2009,12,3,12
+datos/processed/retail/online_retail_ii_procesado.csv:8241:490074,84466,TOP SECRET PEN SET,4,2009-12-03 14:39:00,2.57,,United Kingdom,Year 2009-2010,False,10.28,2009,12,3,14
+datos/processed/retail/online_retail_ii_procesado.csv:9850:490149,84466,TOP SECRET PEN SET,2,2009-12-04 09:43:00,2.57,,United Kingdom,Year 2009-2010,False,5.14,2009,12,4,9
+datos/processed/retail/online_retail_ii_procesado.csv:10944:490285,84466,TOP SECRET PEN SET,72,2009-12-04 12:59:00,0.95,16656,United Kingdom,Year 2009-2010,False,68.39999999999999,2009,12,4,12
+datos/processed/retail/online_retail_ii_procesado.csv:11315:490300,84466,TOP SECRET PEN SET,2,2009-12-04 14:19:00,1.25,12970,United Kingdom,Year 2009-2010,False,2.5,2009,12,4,14
+datos/processed/retail/online_retail_ii_procesado.csv:11625:490312,84466,TOP SECRET PEN SET,5,2009-12-04 15:16:00,1.25,17961,United Kingdom,Year 2009-2010,False,6.25,2009,12,4,15
+datos/processed/retail/online_retail_ii_procesado.csv:11690:490323,84466,TOP SECRET PEN SET,1,2009-12-04 15:27:00,1.25,14087,United Kingdom,Year 2009-2010,False,1.25,2009,12,4,15
+datos/processed/retail/online_retail_ii_procesado.csv:13162:C490469,84466,TOP SECRET PEN SET,-1,2009-12-06 12:23:00,1.25,16395,United Kingdom,Year 2009-2010,True,-1.25,2009,12,6,12
+datos/processed/retail/online_retail_ii_procesado.csv:13323:490474,84466,TOP SECRET PEN SET,12,2009-12-06 12:34:00,1.25,13373,United Kingdom,Year 2009-2010,False,15.0,2009,12,6,12
+datos/processed/retail/online_retail_ii_procesado.csv:15543:490693,84466,TOP SECRET PEN SET,2,2009-12-07 13:59:00,1.25,14670,United Kingdom,Year 2009-2010,False,2.5,2009,12,7,13
+datos/processed/retail/online_retail_ii_procesado.csv:16444:490741,84466,TOP SECRET PEN SET,4,2009-12-07 17:56:00,2.57,,United Kingdom,Year 2009-2010,False,10.28,2009,12,7,17
+datos/processed/retail/online_retail_ii_procesado.csv:17160:490745,84466,TOP SECRET PEN SET,2,2009-12-07 18:02:00,2.57,,United Kingdom,Year 2009-2010,False,5.14,2009,12,7,18
+datos/processed/retail/online_retail_ii_procesado.csv:19010:490963,84466,TOP SECRET PEN SET,2,2009-12-08 15:49:00,2.57,,United Kingdom,Year 2009-2010,False,5.14,2009,12,8,15
+datos/processed/retail/online_retail_ii_procesado.csv:20140:491041,84466,TOP SECRET PEN SET,2,2009-12-09 09:42:00,2.57,,United Kingdom,Year 2009-2010,False,5.14,2009,12,9,9
+datos/processed/retail/online_retail_ii_procesado.csv:20396:491043,84466,TOP SECRET PEN SET,2,2009-12-09 09:51:00,2.57,,United Kingdom,Year 2009-2010,False,5.14,2009,12,9,9
+datos/processed/retail/online_retail_ii_procesado.csv:22717:491155,84466,TOP SECRET PEN SET,2,2009-12-10 09:49:00,2.57,,United Kingdom,Year 2009-2010,False,5.14,2009,12,10,9
+datos/processed/retail/online_retail_ii_procesado.csv:23561:491209,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,1,2009-12-10 14:19:00,3.75,15573,United Kingdom,Year 2009-2010,False,3.75,2009,12,10,14
+datos/processed/retail/online_retail_ii_procesado.csv:24767:491435,84466,TOP SECRET PEN SET,2,2009-12-11 10:10:00,1.25,14606,United Kingdom,Year 2009-2010,False,2.5,2009,12,11,10
+datos/processed/retail/online_retail_ii_procesado.csv:26679:491666,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,12,2009-12-13 11:34:00,3.75,13026,United Kingdom,Year 2009-2010,False,45.0,2009,12,13,11
+datos/processed/retail/online_retail_ii_procesado.csv:26788:491671,84466,TOP SECRET PEN SET,4,2009-12-13 11:46:00,1.25,14161,United Kingdom,Year 2009-2010,False,5.0,2009,12,13,11
+datos/processed/retail/online_retail_ii_procesado.csv:27136:491688,84466,TOP SECRET PEN SET,2,2009-12-13 13:03:00,1.25,14606,United Kingdom,Year 2009-2010,False,2.5,2009,12,13,13
+datos/processed/retail/online_retail_ii_procesado.csv:28737:491804,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,1,2009-12-14 13:09:00,3.75,15920,United Kingdom,Year 2009-2010,False,3.75,2009,12,14,13
+datos/processed/retail/online_retail_ii_procesado.csv:29689:491935,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,2,2009-12-14 15:38:00,3.75,16125,United Kingdom,Year 2009-2010,False,7.5,2009,12,14,15
+datos/processed/retail/online_retail_ii_procesado.csv:29820:491951,84466,TOP SECRET PEN SET,7,2009-12-14 15:51:00,1.25,13206,United Kingdom,Year 2009-2010,False,8.75,2009,12,14,15
+datos/processed/retail/online_retail_ii_procesado.csv:30454:491966,84466,TOP SECRET PEN SET,1,2009-12-14 17:16:00,2.57,,United Kingdom,Year 2009-2010,False,2.57,2009,12,14,17
+datos/processed/retail/online_retail_ii_procesado.csv:30968:491969,84466,TOP SECRET PEN SET,1,2009-12-14 17:57:00,2.57,,United Kingdom,Year 2009-2010,False,2.57,2009,12,14,17
+datos/processed/retail/online_retail_ii_procesado.csv:31950:491971,84466,TOP SECRET PEN SET,1,2009-12-14 18:37:00,2.57,,United Kingdom,Year 2009-2010,False,2.57,2009,12,14,18
+datos/processed/retail/online_retail_ii_procesado.csv:33503:492209,84466,TOP SECRET PEN SET,1,2009-12-15 16:40:00,1.25,15768,United Kingdom,Year 2009-2010,False,1.25,2009,12,15,16
+datos/processed/retail/online_retail_ii_procesado.csv:33710:492226,84466,TOP SECRET PEN SET,1,2009-12-15 18:33:00,2.57,,United Kingdom,Year 2009-2010,False,2.57,2009,12,15,18
+datos/processed/retail/online_retail_ii_procesado.csv:34938:492303,84466,TOP SECRET PEN SET,1,2009-12-16 11:57:00,2.57,,United Kingdom,Year 2009-2010,False,2.57,2009,12,16,11
+datos/processed/retail/online_retail_ii_procesado.csv:36239:492414,84466,TOP SECRET PEN SET,3,2009-12-16 17:01:00,2.57,,United Kingdom,Year 2009-2010,False,7.709999999999999,2009,12,16,17
+datos/processed/retail/online_retail_ii_procesado.csv:37264:492425,84466,TOP SECRET PEN SET,3,2009-12-16 17:58:00,2.57,,United Kingdom,Year 2009-2010,False,7.709999999999999,2009,12,16,17
+datos/processed/retail/online_retail_ii_procesado.csv:37543:492440,84466,TOP SECRET PEN SET,36,2009-12-17 10:52:00,1.25,13266,United Kingdom,Year 2009-2010,False,45.0,2009,12,17,10
+datos/processed/retail/online_retail_ii_procesado.csv:38725:492594,84466,TOP SECRET PEN SET,12,2009-12-17 15:46:00,1.25,17631,United Kingdom,Year 2009-2010,False,15.0,2009,12,17,15
+datos/processed/retail/online_retail_ii_procesado.csv:40774:492782,84466,TOP SECRET PEN SET,1,2009-12-18 17:06:00,2.57,,United Kingdom,Year 2009-2010,False,2.57,2009,12,18,17
+datos/processed/retail/online_retail_ii_procesado.csv:41189:492783,84466,TOP SECRET PEN SET,1,2009-12-18 17:15:00,2.57,,United Kingdom,Year 2009-2010,False,2.57,2009,12,18,17
+datos/processed/retail/online_retail_ii_procesado.csv:41473:492798,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,3,2009-12-20 11:25:00,3.75,16011,United Kingdom,Year 2009-2010,False,11.25,2009,12,20,11
+datos/processed/retail/online_retail_ii_procesado.csv:41589:492804,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,2,2009-12-20 12:10:00,3.75,15456,United Kingdom,Year 2009-2010,False,7.5,2009,12,20,12
+datos/processed/retail/online_retail_ii_procesado.csv:43005:493074,84466,TOP SECRET PEN SET,1,2009-12-22 09:45:00,2.57,,United Kingdom,Year 2009-2010,False,2.57,2009,12,22,9
+datos/processed/retail/online_retail_ii_procesado.csv:43867:493257,84466,TOP SECRET PEN SET,216,2009-12-22 14:15:00,0.95,14063,United Kingdom,Year 2009-2010,False,205.2,2009,12,22,14
+datos/processed/retail/online_retail_ii_procesado.csv:43989:493260,84466,TOP SECRET PEN SET,2,2009-12-22 14:31:00,2.57,,United Kingdom,Year 2009-2010,False,5.14,2009,12,22,14
+datos/processed/retail/online_retail_ii_procesado.csv:44291:493265,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,1,2009-12-22 15:05:00,7.78,,United Kingdom,Year 2009-2010,False,7.78,2009,12,22,15
+datos/processed/retail/online_retail_ii_procesado.csv:45658:493446,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,1,2010-01-04 14:00:00,3.75,17807,United Kingdom,Year 2009-2010,False,3.75,2010,1,4,14
+datos/processed/retail/online_retail_ii_procesado.csv:47080:493759,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,3,2010-01-06 13:56:00,3.75,17965,United Kingdom,Year 2009-2010,False,11.25,2010,1,6,13
+datos/processed/retail/online_retail_ii_procesado.csv:51657:494128,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,6,2010-01-11 13:11:00,3.75,17740,United Kingdom,Year 2009-2010,False,22.5,2010,1,11,13
+datos/processed/retail/online_retail_ii_procesado.csv:53042:494239,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,1,2010-01-12 15:48:00,3.75,14081,United Kingdom,Year 2009-2010,False,3.75,2010,1,12,15
+datos/processed/retail/online_retail_ii_procesado.csv:56198:494456,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,6,2010-01-14 14:10:00,3.75,13233,United Kingdom,Year 2009-2010,False,22.5,2010,1,14,14
+datos/processed/retail/online_retail_ii_procesado.csv:56872:C494492,84466,TOP SECRET PEN SET,-4,2010-01-14 17:21:00,1.25,12712,Germany,Year 2009-2010,True,-5.0,2010,1,14,17
+datos/processed/retail/online_retail_ii_procesado.csv:57567:494594,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,6,2010-01-15 12:14:00,3.75,15771,United Kingdom,Year 2009-2010,False,22.5,2010,1,15,12
+datos/processed/retail/online_retail_ii_procesado.csv:58128:494640,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,1,2010-01-17 11:31:00,3.75,17801,United Kingdom,Year 2009-2010,False,3.75,2010,1,17,11
+datos/processed/retail/online_retail_ii_procesado.csv:58264:494644,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,2,2010-01-17 12:12:00,3.75,16595,United Kingdom,Year 2009-2010,False,7.5,2010,1,17,12
+datos/processed/retail/online_retail_ii_procesado.csv:60704:494797,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,1,2010-01-18 14:23:00,3.75,18036,United Kingdom,Year 2009-2010,False,3.75,2010,1,18,14
+datos/processed/retail/online_retail_ii_procesado.csv:62952:494966,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,5,2010-01-20 11:01:00,3.75,14680,United Kingdom,Year 2009-2010,False,18.75,2010,1,20,11
+datos/processed/retail/online_retail_ii_procesado.csv:63351:495016,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,1,2010-01-20 13:10:00,3.75,14649,United Kingdom,Year 2009-2010,False,3.75,2010,1,20,13
+datos/processed/retail/online_retail_ii_procesado.csv:63499:495029,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,1,2010-01-20 14:03:00,3.75,16085,United Kingdom,Year 2009-2010,False,3.75,2010,1,20,14
+datos/processed/retail/online_retail_ii_procesado.csv:65215:495225,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,1,2010-01-21 17:43:00,3.75,17180,United Kingdom,Year 2009-2010,False,3.75,2010,1,21,17
+datos/processed/retail/online_retail_ii_procesado.csv:66526:495331,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,2,2010-01-22 16:28:00,3.75,17799,United Kingdom,Year 2009-2010,False,7.5,2010,1,22,16
+datos/processed/retail/online_retail_ii_procesado.csv:69335:495531,84466,TOP SECRET PEN SET,4,2010-01-25 15:23:00,1.25,14606,United Kingdom,Year 2009-2010,False,5.0,2010,1,25,15
+datos/processed/retail/online_retail_ii_procesado.csv:69614:495551,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,4,2010-01-25 16:17:00,3.75,17085,United Kingdom,Year 2009-2010,False,15.0,2010,1,25,16
+datos/processed/retail/online_retail_ii_procesado.csv:71652:495887,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,1,2010-01-27 12:14:00,3.75,17797,United Kingdom,Year 2009-2010,False,3.75,2010,1,27,12
+datos/processed/retail/online_retail_ii_procesado.csv:73112:495994,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,2,2010-01-28 11:36:00,3.75,15563,United Kingdom,Year 2009-2010,False,7.5,2010,1,28,11
+datos/processed/retail/online_retail_ii_procesado.csv:75918:496313,84466,TOP SECRET PEN SET,1,2010-01-31 12:15:00,1.25,15013,United Kingdom,Year 2009-2010,False,1.25,2010,1,31,12
+datos/processed/retail/online_retail_ii_procesado.csv:76882:C496362,84466,TOP SECRET PEN SET,-1,2010-02-01 10:22:00,1.25,17365,United Kingdom,Year 2009-2010,True,-1.25,2010,2,1,10
+datos/processed/retail/online_retail_ii_procesado.csv:78898:496578,84466,TOP SECRET PEN SET,24,2010-02-02 13:42:00,1.25,12748,United Kingdom,Year 2009-2010,False,30.0,2010,2,2,13
+datos/processed/retail/online_retail_ii_procesado.csv:81540:496882,84466,TOP SECRET PEN SET,2,2010-02-04 14:13:00,1.25,15167,United Kingdom,Year 2009-2010,False,2.5,2010,2,4,14
+datos/processed/retail/online_retail_ii_procesado.csv:84261:497219,84466,TOP SECRET PEN SET,72,2010-02-07 14:39:00,0.95,16656,United Kingdom,Year 2009-2010,False,68.39999999999999,2010,2,7,14
+datos/processed/retail/online_retail_ii_procesado.csv:87348:497588,84466,TOP SECRET PEN SET,2,2010-02-10 17:16:00,1.25,17377,United Kingdom,Year 2009-2010,False,2.5,2010,2,10,17
+datos/processed/retail/online_retail_ii_procesado.csv:94554:C498295,84466,TOP SECRET PEN SET,-9,2010-02-18 09:04:00,1.25,17406,United Kingdom,Year 2009-2010,True,-11.25,2010,2,18,9
+datos/processed/retail/online_retail_ii_procesado.csv:95003:498360,84466,TOP SECRET PEN SET,1,2010-02-18 13:29:00,1.25,12748,United Kingdom,Year 2009-2010,False,1.25,2010,2,18,13
+datos/processed/retail/online_retail_ii_procesado.csv:95011:498360,84466,TOP SECRET PEN SET,1,2010-02-18 13:29:00,1.25,12748,United Kingdom,Year 2009-2010,False,1.25,2010,2,18,13
+datos/processed/retail/online_retail_ii_procesado.csv:95041:498360,84466,TOP SECRET PEN SET,1,2010-02-18 13:29:00,1.25,12748,United Kingdom,Year 2009-2010,False,1.25,2010,2,18,13
+datos/processed/retail/online_retail_ii_procesado.csv:96455:498445,84466,TOP SECRET PEN SET,144,2010-02-19 10:01:00,0.95,16656,United Kingdom,Year 2009-2010,False,136.79999999999998,2010,2,19,10
+datos/processed/retail/online_retail_ii_procesado.csv:97601:498554,84466,TOP SECRET PEN SET,12,2010-02-21 11:08:00,1.25,13761,United Kingdom,Year 2009-2010,False,15.0,2010,2,21,11
+datos/processed/retail/online_retail_ii_procesado.csv:103923:499307,84466,TOP SECRET PEN SET,12,2010-02-26 10:10:00,1.25,15366,United Kingdom,Year 2009-2010,False,15.0,2010,2,26,10
+datos/processed/retail/online_retail_ii_procesado.csv:111726:500094,84466,TOP SECRET PEN SET,5,2010-03-04 12:24:00,1.25,15005,United Kingdom,Year 2009-2010,False,6.25,2010,3,4,12
+datos/processed/retail/online_retail_ii_procesado.csv:115957:500378,84466,TOP SECRET PEN SET,12,2010-03-08 10:15:00,1.25,14404,United Kingdom,Year 2009-2010,False,15.0,2010,3,8,10
+datos/processed/retail/online_retail_ii_procesado.csv:130266:501806,84466,TOP SECRET PEN SET,24,2010-03-19 14:02:00,1.25,17673,United Kingdom,Year 2009-2010,False,30.0,2010,3,19,14
+datos/processed/retail/online_retail_ii_procesado.csv:131879:501893,84466,TOP SECRET PEN SET,4,2010-03-21 15:03:00,1.25,15005,United Kingdom,Year 2009-2010,False,5.0,2010,3,21,15
+datos/processed/retail/online_retail_ii_procesado.csv:133142:502038,84466,TOP SECRET PEN SET,12,2010-03-22 13:49:00,1.25,13206,United Kingdom,Year 2009-2010,False,15.0,2010,3,22,13
+datos/processed/retail/online_retail_ii_procesado.csv:133946:502102,84466,TOP SECRET PEN SET,72,2010-03-23 09:50:00,0.95,16656,United Kingdom,Year 2009-2010,False,68.39999999999999,2010,3,23,9
+datos/processed/retail/online_retail_ii_procesado.csv:135646:502363,84466,TOP SECRET PEN SET,1,2010-03-24 11:19:00,1.25,14606,United Kingdom,Year 2009-2010,False,1.25,2010,3,24,11
+datos/processed/retail/online_retail_ii_procesado.csv:143786:503062,84466,TOP SECRET PEN SET,2,2010-03-29 16:48:00,1.25,14606,United Kingdom,Year 2009-2010,False,2.5,2010,3,29,16
+datos/processed/retail/online_retail_ii_procesado.csv:146996:503393,84466,TOP SECRET PEN SET,1,2010-03-31 15:14:00,1.25,,United Kingdom,Year 2009-2010,False,1.25,2010,3,31,15
+datos/processed/retail/online_retail_ii_procesado.csv:148201:503507,84466,TOP SECRET PEN SET,3,2010-04-01 12:33:00,1.25,16713,United Kingdom,Year 2009-2010,False,3.75,2010,4,1,12
+datos/processed/retail/online_retail_ii_procesado.csv:151394:503814,84466,TOP SECRET PEN SET,360,2010-04-07 14:36:00,0.95,16656,United Kingdom,Year 2009-2010,False,342.0,2010,4,7,14
+datos/processed/retail/online_retail_ii_procesado.csv:153426:503951,84466,TOP SECRET PEN SET,12,2010-04-08 15:41:00,1.25,15062,United Kingdom,Year 2009-2010,False,15.0,2010,4,8,15
+datos/processed/retail/online_retail_ii_procesado.csv:158428:C504485,84466,TOP SECRET PEN SET,-34,2010-04-14 10:54:00,1.25,13266,United Kingdom,Year 2009-2010,True,-42.5,2010,4,14,10
+datos/processed/retail/online_retail_ii_procesado.csv:158791:C504545,84466,TOP SECRET PEN SET,-24,2010-04-14 12:24:00,0.95,16656,United Kingdom,Year 2009-2010,True,-22.799999999999997,2010,4,14,12
+datos/processed/retail/online_retail_ii_procesado.csv:163856:504921,84466,TOP SECRET PEN SET,4,2010-04-19 10:43:00,2.51,,United Kingdom,Year 2009-2010,False,10.04,2010,4,19,10
+datos/processed/retail/online_retail_ii_procesado.csv:187234:C507195,84466,TOP SECRET PEN SET,-309,2010-05-06 16:21:00,0.95,16656,United Kingdom,Year 2009-2010,True,-293.55,2010,5,6,16
+datos/processed/retail/online_retail_ii_procesado.csv:192102:507622,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,1,2010-05-10 14:28:00,3.75,17579,United Kingdom,Year 2009-2010,False,3.75,2010,5,10,14
+datos/processed/retail/online_retail_ii_procesado.csv:192352:507660,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,2,2010-05-10 16:44:00,3.75,12675,Italy,Year 2009-2010,False,7.5,2010,5,10,16
+datos/processed/retail/online_retail_ii_procesado.csv:199211:508500,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,2,2010-05-16 15:33:00,3.75,15272,United Kingdom,Year 2009-2010,False,7.5,2010,5,16,15
+datos/processed/retail/online_retail_ii_procesado.csv:206714:509389,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,1,2010-05-21 17:19:00,3.75,13174,United Kingdom,Year 2009-2010,False,3.75,2010,5,21,17
+datos/processed/retail/online_retail_ii_procesado.csv:216782:510435,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,1,2010-05-30 13:39:00,3.75,14454,United Kingdom,Year 2009-2010,False,3.75,2010,5,30,13
+datos/processed/retail/online_retail_ii_procesado.csv:233467:511990,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,1,2010-06-11 15:03:00,3.75,13601,United Kingdom,Year 2009-2010,False,3.75,2010,6,11,15
+datos/processed/retail/online_retail_ii_procesado.csv:237809:512425,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,1,2010-06-15 14:42:00,3.75,14723,United Kingdom,Year 2009-2010,False,3.75,2010,6,15,14
+datos/processed/retail/online_retail_ii_procesado.csv:246585:513268,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,12,2010-06-23 12:07:00,3.75,15920,United Kingdom,Year 2009-2010,False,45.0,2010,6,23,12
+datos/processed/retail/online_retail_ii_procesado.csv:246586:513268,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,4,2010-06-23 12:07:00,3.75,15920,United Kingdom,Year 2009-2010,False,15.0,2010,6,23,12
+datos/processed/retail/online_retail_ii_procesado.csv:250631:513605,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,1,2010-06-27 11:45:00,3.75,13230,United Kingdom,Year 2009-2010,False,3.75,2010,6,27,11
+datos/processed/retail/online_retail_ii_procesado.csv:254954:513972,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,2,2010-06-29 16:13:00,3.75,15532,United Kingdom,Year 2009-2010,False,7.5,2010,6,29,16
+datos/processed/retail/online_retail_ii_procesado.csv:270419:515593,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,1,2010-07-13 13:29:00,3.75,16435,United Kingdom,Year 2009-2010,False,3.75,2010,7,13,13
+datos/processed/retail/online_retail_ii_procesado.csv:277662:516371,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,2,2010-07-20 10:54:00,3.75,15002,United Kingdom,Year 2009-2010,False,7.5,2010,7,20,10
+datos/processed/retail/online_retail_ii_procesado.csv:284807:C517075,84466,TOP SECRET PEN SET,-15,2010-07-26 14:04:00,0.95,16656,United Kingdom,Year 2009-2010,True,-14.25,2010,7,26,14
+datos/processed/retail/online_retail_ii_procesado.csv:291092:517739,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,1,2010-08-01 14:40:00,3.75,13474,United Kingdom,Year 2009-2010,False,3.75,2010,8,1,14
+datos/processed/retail/online_retail_ii_procesado.csv:314007:519917,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,5,2010-08-22 14:31:00,3.75,15555,United Kingdom,Year 2009-2010,False,18.75,2010,8,22,14
+datos/processed/retail/online_retail_ii_procesado.csv:322620:520825,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,2,2010-08-31 12:35:00,3.75,14433,United Kingdom,Year 2009-2010,False,7.5,2010,8,31,12
+datos/processed/retail/online_retail_ii_procesado.csv:327134:521345,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,11,2010-09-03 14:02:00,3.75,16289,United Kingdom,Year 2009-2010,False,41.25,2010,9,3,14
+datos/processed/retail/online_retail_ii_procesado.csv:327147:C521346,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,-10,2010-09-03 14:07:00,3.75,16289,United Kingdom,Year 2009-2010,True,-37.5,2010,9,3,14
+datos/processed/retail/online_retail_ii_procesado.csv:346690:523129,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,2,2010-09-20 13:44:00,3.75,17841,United Kingdom,Year 2009-2010,False,7.5,2010,9,20,13
+datos/processed/retail/online_retail_ii_procesado.csv:354309:523867,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,1,2010-09-24 12:43:00,3.75,13174,United Kingdom,Year 2009-2010,False,3.75,2010,9,24,12
+datos/processed/retail/online_retail_ii_procesado.csv:358663:524160,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,1,2010-09-27 16:15:00,3.75,17757,United Kingdom,Year 2009-2010,False,3.75,2010,9,27,16
+datos/processed/retail/online_retail_ii_procesado.csv:361288:524351,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,1,2010-09-28 16:25:00,3.75,13554,United Kingdom,Year 2009-2010,False,3.75,2010,9,28,16
+datos/processed/retail/online_retail_ii_procesado.csv:383411:526234,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,1,2010-10-10 16:01:00,3.75,18078,United Kingdom,Year 2009-2010,False,3.75,2010,10,10,16
+datos/processed/retail/online_retail_ii_procesado.csv:625429:544795,84466,TOP SECRET PEN SET,1,2011-02-23 13:21:00,1.25,15858,United Kingdom,Year 2010-2011,False,1.25,2011,2,23,13
+datos/processed/retail/online_retail_ii_procesado.csv:647468:546846,84466,TOP SECRET PEN SET,1,2011-03-17 12:47:00,1.25,13533,United Kingdom,Year 2010-2011,False,1.25,2011,3,17,12
+datos/processed/retail/online_retail_ii_procesado.csv:649249:546913,84466,TOP SECRET PEN SET,6,2011-03-17 20:18:00,1.25,15861,United Kingdom,Year 2010-2011,False,7.5,2011,3,17,20
+datos/processed/retail/online_retail_ii_procesado.csv:674036:549245,84466,TOP SECRET PEN SET,4,2011-04-07 11:59:00,1.25,15005,United Kingdom,Year 2010-2011,False,5.0,2011,4,7,11
+datos/processed/retail/online_retail_ii_procesado.csv:700857:551956,84466,TOP SECRET PEN SET,6,2011-05-05 12:22:00,1.25,15021,United Kingdom,Year 2010-2011,False,7.5,2011,5,5,12
+datos/processed/retail/online_retail_ii_procesado.csv:710412:552723,23080,RED METAL BOX TOP SECRET,4,2011-05-11 10:18:00,8.25,16229,United Kingdom,Year 2010-2011,False,33.0,2011,5,11,10
+datos/processed/retail/online_retail_ii_procesado.csv:710480:552727,23080,RED METAL BOX TOP SECRET,2,2011-05-11 10:32:00,8.25,14920,United Kingdom,Year 2010-2011,False,16.5,2011,5,11,10
+datos/processed/retail/online_retail_ii_procesado.csv:710481:552727,23081,GREEN METAL BOX TOP SECRET,2,2011-05-11 10:32:00,8.25,14920,United Kingdom,Year 2010-2011,False,16.5,2011,5,11,10
+datos/processed/retail/online_retail_ii_procesado.csv:711360:552830,23081,GREEN METAL BOX TOP SECRET,10,2011-05-11 13:49:00,8.25,15187,United Kingdom,Year 2010-2011,False,82.5,2011,5,11,13
+datos/processed/retail/online_retail_ii_procesado.csv:712730:552957,23080,RED METAL BOX TOP SECRET,4,2011-05-12 12:36:00,8.25,17404,Sweden,Year 2010-2011,False,33.0,2011,5,12,12
+datos/processed/retail/online_retail_ii_procesado.csv:713346:553011,23080,RED METAL BOX TOP SECRET,2,2011-05-12 17:03:00,8.25,14390,United Kingdom,Year 2010-2011,False,16.5,2011,5,12,17
+datos/processed/retail/online_retail_ii_procesado.csv:714060:553048,23080,RED METAL BOX TOP SECRET,2,2011-05-13 10:02:00,8.25,14291,United Kingdom,Year 2010-2011,False,16.5,2011,5,13,10
+datos/processed/retail/online_retail_ii_procesado.csv:714146:553054,84466,TOP SECRET PEN SET,4,2011-05-13 10:22:00,1.25,17886,United Kingdom,Year 2010-2011,False,5.0,2011,5,13,10
+datos/processed/retail/online_retail_ii_procesado.csv:714352:553067,23080,RED METAL BOX TOP SECRET,2,2011-05-13 11:44:00,8.25,16871,United Kingdom,Year 2010-2011,False,16.5,2011,5,13,11
+datos/processed/retail/online_retail_ii_procesado.csv:715551:553182,23080,RED METAL BOX TOP SECRET,2,2011-05-15 12:21:00,8.25,17107,United Kingdom,Year 2010-2011,False,16.5,2011,5,15,12
+datos/processed/retail/online_retail_ii_procesado.csv:716386:553221,23080,RED METAL BOX TOP SECRET,2,2011-05-16 09:58:00,8.25,16607,United Kingdom,Year 2010-2011,False,16.5,2011,5,16,9
+datos/processed/retail/online_retail_ii_procesado.csv:718112:553463,23080,RED METAL BOX TOP SECRET,2,2011-05-17 11:02:00,8.25,13488,United Kingdom,Year 2010-2011,False,16.5,2011,5,17,11
+datos/processed/retail/online_retail_ii_procesado.csv:718367:553488,84466,TOP SECRET PEN SET,16,2011-05-17 12:40:00,1.25,18043,United Kingdom,Year 2010-2011,False,20.0,2011,5,17,12
+datos/processed/retail/online_retail_ii_procesado.csv:718440:553498,23080,RED METAL BOX TOP SECRET,2,2011-05-17 12:56:00,8.25,17504,United Kingdom,Year 2010-2011,False,16.5,2011,5,17,12
+datos/processed/retail/online_retail_ii_procesado.csv:718527:553505,23080,RED METAL BOX TOP SECRET,2,2011-05-17 13:27:00,8.25,12949,United Kingdom,Year 2010-2011,False,16.5,2011,5,17,13
+datos/processed/retail/online_retail_ii_procesado.csv:718595:553509,23080,RED METAL BOX TOP SECRET,1,2011-05-17 13:44:00,8.25,17220,United Kingdom,Year 2010-2011,False,8.25,2011,5,17,13
+datos/processed/retail/online_retail_ii_procesado.csv:719789:553572,23080,RED METAL BOX TOP SECRET,2,2011-05-18 09:37:00,8.25,18223,United Kingdom,Year 2010-2011,False,16.5,2011,5,18,9
+datos/processed/retail/online_retail_ii_procesado.csv:721646:553831,23080,RED METAL BOX TOP SECRET,2,2011-05-19 11:36:00,8.25,14442,Channel Islands,Year 2010-2011,False,16.5,2011,5,19,11
+datos/processed/retail/online_retail_ii_procesado.csv:723848:554038,23080,RED METAL BOX TOP SECRET,2,2011-05-20 14:23:00,8.25,12775,Netherlands,Year 2010-2011,False,16.5,2011,5,20,14
+datos/processed/retail/online_retail_ii_procesado.csv:727024:554306,23080,RED METAL BOX TOP SECRET,4,2011-05-23 14:59:00,8.25,15734,United Kingdom,Year 2010-2011,False,33.0,2011,5,23,14
+datos/processed/retail/online_retail_ii_procesado.csv:729116:554542,23080,RED METAL BOX TOP SECRET,2,2011-05-25 08:32:00,8.25,15194,United Kingdom,Year 2010-2011,False,16.5,2011,5,25,8
+datos/processed/retail/online_retail_ii_procesado.csv:731023:554817,23080,RED METAL BOX TOP SECRET,2,2011-05-26 14:08:00,8.25,15622,United Kingdom,Year 2010-2011,False,16.5,2011,5,26,14
+datos/processed/retail/online_retail_ii_procesado.csv:731165:554827,23080,RED METAL BOX TOP SECRET,16,2011-05-26 15:19:00,7.5,14646,Netherlands,Year 2010-2011,False,120.0,2011,5,26,15
+datos/processed/retail/online_retail_ii_procesado.csv:731345:554842,23080,RED METAL BOX TOP SECRET,2,2011-05-26 18:17:00,8.25,14740,United Kingdom,Year 2010-2011,False,16.5,2011,5,26,18
+datos/processed/retail/online_retail_ii_procesado.csv:731467:554858,23080,RED METAL BOX TOP SECRET,2,2011-05-27 10:15:00,8.25,17042,United Kingdom,Year 2010-2011,False,16.5,2011,5,27,10
+datos/processed/retail/online_retail_ii_procesado.csv:732979:554992,84466,TOP SECRET PEN SET,4,2011-05-29 14:08:00,1.25,16686,United Kingdom,Year 2010-2011,False,5.0,2011,5,29,14
+datos/processed/retail/online_retail_ii_procesado.csv:733583:555095,23080,RED METAL BOX TOP SECRET,4,2011-05-31 13:32:00,8.25,12540,Spain,Year 2010-2011,False,33.0,2011,5,31,13
+datos/processed/retail/online_retail_ii_procesado.csv:733746:555108,23080,RED METAL BOX TOP SECRET,4,2011-05-31 14:18:00,8.25,18231,United Kingdom,Year 2010-2011,False,33.0,2011,5,31,14
+datos/processed/retail/online_retail_ii_procesado.csv:735959:555281,23080,RED METAL BOX TOP SECRET,2,2011-06-02 09:03:00,8.25,17162,United Kingdom,Year 2010-2011,False,16.5,2011,6,2,9
+datos/processed/retail/online_retail_ii_procesado.csv:738062:555496,23080,RED METAL BOX TOP SECRET,2,2011-06-03 14:44:00,8.25,15405,United Kingdom,Year 2010-2011,False,16.5,2011,6,3,14
+datos/processed/retail/online_retail_ii_procesado.csv:739887:555574,23080,RED METAL BOX TOP SECRET,4,2011-06-05 15:46:00,8.25,12417,Belgium,Year 2010-2011,False,33.0,2011,6,5,15
+datos/processed/retail/online_retail_ii_procesado.csv:740497:555644,23080,RED METAL BOX TOP SECRET,1,2011-06-06 13:24:00,8.25,16520,United Kingdom,Year 2010-2011,False,8.25,2011,6,6,13
+datos/processed/retail/online_retail_ii_procesado.csv:741098:555728,23080,RED METAL BOX TOP SECRET,1,2011-06-06 16:41:00,8.25,17252,United Kingdom,Year 2010-2011,False,8.25,2011,6,6,16
+datos/processed/retail/online_retail_ii_procesado.csv:741596:555829,23080,RED METAL BOX TOP SECRET,4,2011-06-07 12:18:00,8.25,13330,United Kingdom,Year 2010-2011,False,33.0,2011,6,7,12
+datos/processed/retail/online_retail_ii_procesado.csv:742519:C555874,23080,RED METAL BOX TOP SECRET,-1,2011-06-07 15:14:00,8.25,17162,United Kingdom,Year 2010-2011,True,-8.25,2011,6,7,15
+datos/processed/retail/online_retail_ii_procesado.csv:742643:555918,23080,RED METAL BOX TOP SECRET,6,2011-06-07 16:21:00,8.25,16098,United Kingdom,Year 2010-2011,False,49.5,2011,6,7,16
+datos/processed/retail/online_retail_ii_procesado.csv:743549:556009,23080,RED METAL BOX TOP SECRET,2,2011-06-08 11:37:00,8.25,18221,United Kingdom,Year 2010-2011,False,16.5,2011,6,8,11
+datos/processed/retail/online_retail_ii_procesado.csv:748877:556484,23080,RED METAL BOX TOP SECRET,1,2011-06-12 13:17:00,8.25,16938,United Kingdom,Year 2010-2011,False,8.25,2011,6,12,13
+datos/processed/retail/online_retail_ii_procesado.csv:751320:556734,23080,RED METAL BOX TOP SECRET,2,2011-06-14 12:00:00,8.25,13476,United Kingdom,Year 2010-2011,False,16.5,2011,6,14,12
+datos/processed/retail/online_retail_ii_procesado.csv:751414:556768,23080,RED METAL BOX TOP SECRET,4,2011-06-14 12:21:00,8.25,17243,United Kingdom,Year 2010-2011,False,33.0,2011,6,14,12
+datos/processed/retail/online_retail_ii_procesado.csv:751876:556797,23080,RED METAL BOX TOP SECRET,2,2011-06-14 14:49:00,8.25,17101,United Kingdom,Year 2010-2011,False,16.5,2011,6,14,14
+datos/processed/retail/online_retail_ii_procesado.csv:752558:556822,23080,RED METAL BOX TOP SECRET,1,2011-06-15 10:22:00,8.25,17155,United Kingdom,Year 2010-2011,False,8.25,2011,6,15,10
+datos/processed/retail/online_retail_ii_procesado.csv:752777:556829,23080,RED METAL BOX TOP SECRET,2,2011-06-15 10:51:00,8.25,12809,Portugal,Year 2010-2011,False,16.5,2011,6,15,10
+datos/processed/retail/online_retail_ii_procesado.csv:753197:556905,23080,RED METAL BOX TOP SECRET,1,2011-06-15 13:05:00,8.25,16904,United Kingdom,Year 2010-2011,False,8.25,2011,6,15,13
+datos/processed/retail/online_retail_ii_procesado.csv:753931:556932,23080,RED METAL BOX TOP SECRET,1,2011-06-15 15:41:00,16.63,,United Kingdom,Year 2010-2011,False,16.63,2011,6,15,15
+datos/processed/retail/online_retail_ii_procesado.csv:754535:557009,23080,RED METAL BOX TOP SECRET,2,2011-06-16 11:38:00,8.25,14321,United Kingdom,Year 2010-2011,False,16.5,2011,6,16,11
+datos/processed/retail/online_retail_ii_procesado.csv:755834:557143,23080,RED METAL BOX TOP SECRET,2,2011-06-17 10:12:00,8.25,13090,United Kingdom,Year 2010-2011,False,16.5,2011,6,17,10
+datos/processed/retail/online_retail_ii_procesado.csv:756118:557213,84466,TOP SECRET PEN SET,3,2011-06-17 12:16:00,1.25,15021,United Kingdom,Year 2010-2011,False,3.75,2011,6,17,12
+datos/processed/retail/online_retail_ii_procesado.csv:756992:557271,23080,RED METAL BOX TOP SECRET,2,2011-06-19 11:41:00,8.25,17769,United Kingdom,Year 2010-2011,False,16.5,2011,6,19,11
+datos/processed/retail/online_retail_ii_procesado.csv:760160:557595,23080,RED METAL BOX TOP SECRET,2,2011-06-21 11:19:00,8.25,15507,United Kingdom,Year 2010-2011,False,16.5,2011,6,21,11
+datos/processed/retail/online_retail_ii_procesado.csv:760177:557595,23080,RED METAL BOX TOP SECRET,2,2011-06-21 11:19:00,8.25,15507,United Kingdom,Year 2010-2011,False,16.5,2011,6,21,11
+datos/processed/retail/online_retail_ii_procesado.csv:762290:557787,23080,RED METAL BOX TOP SECRET,2,2011-06-22 16:16:00,8.25,15041,United Kingdom,Year 2010-2011,False,16.5,2011,6,22,16
+datos/processed/retail/online_retail_ii_procesado.csv:764490:557966,23080,RED METAL BOX TOP SECRET,32,2011-06-24 09:38:00,7.5,15187,United Kingdom,Year 2010-2011,False,240.0,2011,6,24,9
+datos/processed/retail/online_retail_ii_procesado.csv:765051:558063,23080,RED METAL BOX TOP SECRET,1,2011-06-24 15:28:00,8.25,16395,United Kingdom,Year 2010-2011,False,8.25,2011,6,24,15
+datos/processed/retail/online_retail_ii_procesado.csv:766491:558123,23080,RED METAL BOX TOP SECRET,2,2011-06-27 10:16:00,8.25,15834,United Kingdom,Year 2010-2011,False,16.5,2011,6,27,10
+datos/processed/retail/online_retail_ii_procesado.csv:767512:558295,23080,RED METAL BOX TOP SECRET,2,2011-06-28 10:38:00,8.25,14481,United Kingdom,Year 2010-2011,False,16.5,2011,6,28,10
+datos/processed/retail/online_retail_ii_procesado.csv:767593:558315,23080,RED METAL BOX TOP SECRET,2,2011-06-28 11:44:00,8.25,15065,United Kingdom,Year 2010-2011,False,16.5,2011,6,28,11
+datos/processed/retail/online_retail_ii_procesado.csv:768583:558419,23080,RED METAL BOX TOP SECRET,2,2011-06-29 11:41:00,8.25,17702,United Kingdom,Year 2010-2011,False,16.5,2011,6,29,11
+datos/processed/retail/online_retail_ii_procesado.csv:771713:558684,23080,RED METAL BOX TOP SECRET,4,2011-07-01 11:29:00,8.25,14016,EIRE,Year 2010-2011,False,33.0,2011,7,1,11
+datos/processed/retail/online_retail_ii_procesado.csv:773844:558812,23080,RED METAL BOX TOP SECRET,8,2011-07-04 11:35:00,8.25,16265,United Kingdom,Year 2010-2011,False,66.0,2011,7,4,11
+datos/processed/retail/online_retail_ii_procesado.csv:775923:559032,23080,RED METAL BOX TOP SECRET,2,2011-07-05 14:53:00,8.25,17511,United Kingdom,Year 2010-2011,False,16.5,2011,7,5,14
+datos/processed/retail/online_retail_ii_procesado.csv:777628:559068,23080,RED METAL BOX TOP SECRET,1,2011-07-06 10:41:00,8.25,17841,United Kingdom,Year 2010-2011,False,8.25,2011,7,6,10
+datos/processed/retail/online_retail_ii_procesado.csv:778420:559146,23080,RED METAL BOX TOP SECRET,2,2011-07-06 14:18:00,8.25,12921,United Kingdom,Year 2010-2011,False,16.5,2011,7,6,14
+datos/processed/retail/online_retail_ii_procesado.csv:779908:559313,23080,RED METAL BOX TOP SECRET,2,2011-07-07 13:44:00,8.25,16325,United Kingdom,Year 2010-2011,False,16.5,2011,7,7,13
+datos/processed/retail/online_retail_ii_procesado.csv:780948:559350,23080,RED METAL BOX TOP SECRET,4,2011-07-07 17:35:00,8.25,16842,United Kingdom,Year 2010-2011,False,33.0,2011,7,7,17
+datos/processed/retail/online_retail_ii_procesado.csv:781084:559357,23080,RED METAL BOX TOP SECRET,2,2011-07-07 18:56:00,8.25,17107,United Kingdom,Year 2010-2011,False,16.5,2011,7,7,18
+datos/processed/retail/online_retail_ii_procesado.csv:785561:559799,23080,RED METAL BOX TOP SECRET,1,2011-07-12 13:46:00,16.63,,United Kingdom,Year 2010-2011,False,16.63,2011,7,12,13
+datos/processed/retail/online_retail_ii_procesado.csv:785929:559813,23080,RED METAL BOX TOP SECRET,2,2011-07-12 15:42:00,8.25,18272,United Kingdom,Year 2010-2011,False,16.5,2011,7,12,15
+datos/processed/retail/online_retail_ii_procesado.csv:787339:559893,23080,RED METAL BOX TOP SECRET,2,2011-07-13 12:06:00,8.25,14498,United Kingdom,Year 2010-2011,False,16.5,2011,7,13,12
+datos/processed/retail/online_retail_ii_procesado.csv:789116:560024,84466,TOP SECRET PEN SET,1,2011-07-14 13:00:00,1.25,15005,United Kingdom,Year 2010-2011,False,1.25,2011,7,14,13
+datos/processed/retail/online_retail_ii_procesado.csv:793337:C560365,23080,RED METAL BOX TOP SECRET,-1,2011-07-18 12:17:00,8.25,14390,United Kingdom,Year 2010-2011,True,-8.25,2011,7,18,12
+datos/processed/retail/online_retail_ii_procesado.csv:793672:560394,23080,RED METAL BOX TOP SECRET,2,2011-07-18 13:35:00,8.25,14390,United Kingdom,Year 2010-2011,False,16.5,2011,7,18,13
+datos/processed/retail/online_retail_ii_procesado.csv:795584:560547,23080,RED METAL BOX TOP SECRET,2,2011-07-19 12:39:00,8.25,17419,United Kingdom,Year 2010-2011,False,16.5,2011,7,19,12
+datos/processed/retail/online_retail_ii_procesado.csv:797509:560729,23080,RED METAL BOX TOP SECRET,6,2011-07-20 14:39:00,8.25,17511,United Kingdom,Year 2010-2011,False,49.5,2011,7,20,14
+datos/processed/retail/online_retail_ii_procesado.csv:798715:560791,23080,RED METAL BOX TOP SECRET,2,2011-07-21 10:30:00,8.25,14688,United Kingdom,Year 2010-2011,False,16.5,2011,7,21,10
+datos/processed/retail/online_retail_ii_procesado.csv:803386:561197,23080,RED METAL BOX TOP SECRET,3,2011-07-25 14:35:00,8.25,16364,United Kingdom,Year 2010-2011,False,24.75,2011,7,25,14
+datos/processed/retail/online_retail_ii_procesado.csv:803418:561201,23080,RED METAL BOX TOP SECRET,2,2011-07-25 15:08:00,8.25,14692,United Kingdom,Year 2010-2011,False,16.5,2011,7,25,15
+datos/processed/retail/online_retail_ii_procesado.csv:805493:561371,23080,RED METAL BOX TOP SECRET,2,2011-07-26 16:25:00,8.25,,United Kingdom,Year 2010-2011,False,16.5,2011,7,26,16
+datos/processed/retail/online_retail_ii_procesado.csv:805662:561383,23080,RED METAL BOX TOP SECRET,2,2011-07-27 08:35:00,8.25,13730,United Kingdom,Year 2010-2011,False,16.5,2011,7,27,8
+datos/processed/retail/online_retail_ii_procesado.csv:808596:561694,23080,RED METAL BOX TOP SECRET,2,2011-07-29 09:57:00,8.25,16147,United Kingdom,Year 2010-2011,False,16.5,2011,7,29,9
+datos/processed/retail/online_retail_ii_procesado.csv:810424:561894,23080,RED METAL BOX TOP SECRET,1,2011-07-31 15:00:00,8.25,14456,United Kingdom,Year 2010-2011,False,8.25,2011,7,31,15
+datos/processed/retail/online_retail_ii_procesado.csv:811173:561917,23080,RED METAL BOX TOP SECRET,1,2011-08-01 11:57:00,8.25,16904,United Kingdom,Year 2010-2011,False,8.25,2011,8,1,11
+datos/processed/retail/online_retail_ii_procesado.csv:812325:562046,23080,RED METAL BOX TOP SECRET,2,2011-08-02 10:34:00,8.25,12378,Switzerland,Year 2010-2011,False,16.5,2011,8,2,10
+datos/processed/retail/online_retail_ii_procesado.csv:816090:562389,23080,RED METAL BOX TOP SECRET,2,2011-08-04 15:55:00,8.25,16531,United Kingdom,Year 2010-2011,False,16.5,2011,8,4,15
+datos/processed/retail/online_retail_ii_procesado.csv:817480:562537,23080,RED METAL BOX TOP SECRET,2,2011-08-05 15:02:00,8.25,12517,Germany,Year 2010-2011,False,16.5,2011,8,5,15
+datos/processed/retail/online_retail_ii_procesado.csv:823409:562964,23080,RED METAL BOX TOP SECRET,2,2011-08-11 10:29:00,8.25,13488,United Kingdom,Year 2010-2011,False,16.5,2011,8,11,10
+datos/processed/retail/online_retail_ii_procesado.csv:824044:563024,23080,RED METAL BOX TOP SECRET,2,2011-08-11 13:41:00,8.25,14639,United Kingdom,Year 2010-2011,False,16.5,2011,8,11,13
+datos/processed/retail/online_retail_ii_procesado.csv:824045:563024,23081,GREEN METAL BOX TOP SECRET,2,2011-08-11 13:41:00,8.25,14639,United Kingdom,Year 2010-2011,False,16.5,2011,8,11,13
+datos/processed/retail/online_retail_ii_procesado.csv:827847:563428,23080,RED METAL BOX TOP SECRET,2,2011-08-16 11:44:00,8.25,13159,United Kingdom,Year 2010-2011,False,16.5,2011,8,16,11
+datos/processed/retail/online_retail_ii_procesado.csv:829787:563569,23080,RED METAL BOX TOP SECRET,2,2011-08-17 14:47:00,8.25,18257,United Kingdom,Year 2010-2011,False,16.5,2011,8,17,14
+datos/processed/retail/online_retail_ii_procesado.csv:830754:563662,23080,RED METAL BOX TOP SECRET,2,2011-08-18 11:40:00,8.25,12729,France,Year 2010-2011,False,16.5,2011,8,18,11
+datos/processed/retail/online_retail_ii_procesado.csv:833579:563937,23080,RED METAL BOX TOP SECRET,2,2011-08-22 09:10:00,8.25,18204,United Kingdom,Year 2010-2011,False,16.5,2011,8,22,9
+datos/processed/retail/online_retail_ii_procesado.csv:833831:563952,23080,RED METAL BOX TOP SECRET,6,2011-08-22 10:44:00,8.25,15572,United Kingdom,Year 2010-2011,False,49.5,2011,8,22,10
+datos/processed/retail/online_retail_ii_procesado.csv:833841:563952,23080,RED METAL BOX TOP SECRET,1,2011-08-22 10:44:00,8.25,15572,United Kingdom,Year 2010-2011,False,8.25,2011,8,22,10
+datos/processed/retail/online_retail_ii_procesado.csv:834272:564051,23080,RED METAL BOX TOP SECRET,2,2011-08-22 13:32:00,8.25,14265,Unspecified,Year 2010-2011,False,16.5,2011,8,22,13
+datos/processed/retail/online_retail_ii_procesado.csv:835033:564093,23080,RED METAL BOX TOP SECRET,2,2011-08-23 10:29:00,8.25,14930,Channel Islands,Year 2010-2011,False,16.5,2011,8,23,10
+datos/processed/retail/online_retail_ii_procesado.csv:835041:564095,23080,RED METAL BOX TOP SECRET,2,2011-08-23 10:31:00,8.25,14930,Channel Islands,Year 2010-2011,False,16.5,2011,8,23,10
+datos/processed/retail/online_retail_ii_procesado.csv:835042:564095,23081,GREEN METAL BOX TOP SECRET,2,2011-08-23 10:31:00,8.25,14930,Channel Islands,Year 2010-2011,False,16.5,2011,8,23,10
+datos/processed/retail/online_retail_ii_procesado.csv:839301:564540,23080,RED METAL BOX TOP SECRET,1,2011-08-25 15:34:00,8.25,12748,United Kingdom,Year 2010-2011,False,8.25,2011,8,25,15
+datos/processed/retail/online_retail_ii_procesado.csv:844317:564838,23080,RED METAL BOX TOP SECRET,1,2011-08-30 12:43:00,16.63,,United Kingdom,Year 2010-2011,False,16.63,2011,8,30,12
+datos/processed/retail/online_retail_ii_procesado.csv:844568:564840,23080,RED METAL BOX TOP SECRET,2,2011-08-30 12:49:00,16.63,,United Kingdom,Year 2010-2011,False,33.26,2011,8,30,12
+datos/processed/retail/online_retail_ii_procesado.csv:845209:564868,23080,RED METAL BOX TOP SECRET,8,2011-08-31 10:42:00,8.25,16842,United Kingdom,Year 2010-2011,False,66.0,2011,8,31,10
+datos/processed/retail/online_retail_ii_procesado.csv:845839:564974,23080,RED METAL BOX TOP SECRET,1,2011-08-31 15:32:00,16.63,,United Kingdom,Year 2010-2011,False,16.63,2011,8,31,15
+datos/processed/retail/online_retail_ii_procesado.csv:849000:565317,23080,RED METAL BOX TOP SECRET,8,2011-09-02 13:00:00,8.25,12921,United Kingdom,Year 2010-2011,False,66.0,2011,9,2,13
+datos/processed/retail/online_retail_ii_procesado.csv:849207:565329,23080,RED METAL BOX TOP SECRET,1,2011-09-02 13:54:00,8.25,14606,United Kingdom,Year 2010-2011,False,8.25,2011,9,2,13
+datos/processed/retail/online_retail_ii_procesado.csv:850248:565416,23080,RED METAL BOX TOP SECRET,4,2011-09-04 12:00:00,8.25,12710,Germany,Year 2010-2011,False,33.0,2011,9,4,12
+datos/processed/retail/online_retail_ii_procesado.csv:851032:565445,23080,RED METAL BOX TOP SECRET,1,2011-09-04 14:50:00,8.25,13548,United Kingdom,Year 2010-2011,False,8.25,2011,9,4,14
+datos/processed/retail/online_retail_ii_procesado.csv:852797:565649,23080,RED METAL BOX TOP SECRET,1,2011-09-05 16:27:00,8.25,16712,United Kingdom,Year 2010-2011,False,8.25,2011,9,5,16
+datos/processed/retail/online_retail_ii_procesado.csv:856845:C566011,23080,RED METAL BOX TOP SECRET,-1,2011-09-08 12:11:00,8.25,14688,United Kingdom,Year 2010-2011,True,-8.25,2011,9,8,12
+datos/processed/retail/online_retail_ii_procesado.csv:860119:566264,23080,RED METAL BOX TOP SECRET,1,2011-09-11 13:07:00,8.25,14606,United Kingdom,Year 2010-2011,False,8.25,2011,9,11,13
+datos/processed/retail/online_retail_ii_procesado.csv:861543:566301,23080,RED METAL BOX TOP SECRET,1,2011-09-11 16:06:00,8.25,16474,United Kingdom,Year 2010-2011,False,8.25,2011,9,11,16
+datos/processed/retail/online_retail_ii_procesado.csv:861548:566302,23080,RED METAL BOX TOP SECRET,1,2011-09-11 16:09:00,8.25,16474,United Kingdom,Year 2010-2011,False,8.25,2011,9,11,16
+datos/processed/retail/online_retail_ii_procesado.csv:866472:566730,23080,RED METAL BOX TOP SECRET,1,2011-09-14 13:31:00,8.25,14606,United Kingdom,Year 2010-2011,False,8.25,2011,9,14,13
+datos/processed/retail/online_retail_ii_procesado.csv:866601:566734,23080,RED METAL BOX TOP SECRET,1,2011-09-14 14:09:00,8.25,16910,United Kingdom,Year 2010-2011,False,8.25,2011,9,14,14
+datos/processed/retail/online_retail_ii_procesado.csv:869522:566980,23080,RED METAL BOX TOP SECRET,2,2011-09-16 09:56:00,8.25,15498,United Kingdom,Year 2010-2011,False,16.5,2011,9,16,9
+datos/processed/retail/online_retail_ii_procesado.csv:870885:567165,23080,RED METAL BOX TOP SECRET,1,2011-09-18 11:58:00,8.25,17841,United Kingdom,Year 2010-2011,False,8.25,2011,9,18,11
+datos/processed/retail/online_retail_ii_procesado.csv:872134:567197,23080,RED METAL BOX TOP SECRET,2,2011-09-19 10:10:00,8.25,14934,Channel Islands,Year 2010-2011,False,16.5,2011,9,19,10
+datos/processed/retail/online_retail_ii_procesado.csv:872630:567290,23080,RED METAL BOX TOP SECRET,16,2011-09-19 11:54:00,7.5,14646,Netherlands,Year 2010-2011,False,120.0,2011,9,19,11
+datos/processed/retail/online_retail_ii_procesado.csv:873294:567340,23080,RED METAL BOX TOP SECRET,2,2011-09-19 15:02:00,8.25,12540,Spain,Year 2010-2011,False,16.5,2011,9,19,15
+datos/processed/retail/online_retail_ii_procesado.csv:873687:567382,23080,RED METAL BOX TOP SECRET,2,2011-09-20 10:18:00,8.25,16215,United Kingdom,Year 2010-2011,False,16.5,2011,9,20,10
+datos/processed/retail/online_retail_ii_procesado.csv:875173:567523,23080,RED METAL BOX TOP SECRET,2,2011-09-21 08:27:00,8.25,17034,United Kingdom,Year 2010-2011,False,16.5,2011,9,21,8
+datos/processed/retail/online_retail_ii_procesado.csv:875489:567610,23080,RED METAL BOX TOP SECRET,16,2011-09-21 11:30:00,7.5,17511,United Kingdom,Year 2010-2011,False,120.0,2011,9,21,11
+datos/processed/retail/online_retail_ii_procesado.csv:878101:567675,23080,RED METAL BOX TOP SECRET,6,2011-09-21 15:54:00,8.25,15351,United Kingdom,Year 2010-2011,False,49.5,2011,9,21,15
+datos/processed/retail/online_retail_ii_procesado.csv:879305:567849,23080,RED METAL BOX TOP SECRET,2,2011-09-22 13:15:00,8.25,15571,United Kingdom,Year 2010-2011,False,16.5,2011,9,22,13
+datos/processed/retail/online_retail_ii_procesado.csv:879306:567849,23080,RED METAL BOX TOP SECRET,1,2011-09-22 13:15:00,8.25,15571,United Kingdom,Year 2010-2011,False,8.25,2011,9,22,13
+datos/processed/retail/online_retail_ii_procesado.csv:879617:567865,23080,RED METAL BOX TOP SECRET,4,2011-09-22 14:11:00,8.25,17311,United Kingdom,Year 2010-2011,False,33.0,2011,9,22,14
+datos/processed/retail/online_retail_ii_procesado.csv:879890:567878,23080,RED METAL BOX TOP SECRET,2,2011-09-22 14:42:00,8.25,16910,United Kingdom,Year 2010-2011,False,16.5,2011,9,22,14
+datos/processed/retail/online_retail_ii_procesado.csv:885604:568212,23080,RED METAL BOX TOP SECRET,1,2011-09-25 16:05:00,8.25,15154,United Kingdom,Year 2010-2011,False,8.25,2011,9,25,16
+datos/processed/retail/online_retail_ii_procesado.csv:885960:568230,23080,RED METAL BOX TOP SECRET,2,2011-09-26 11:05:00,8.25,12925,United Kingdom,Year 2010-2011,False,16.5,2011,9,26,11
+datos/processed/retail/online_retail_ii_procesado.csv:886412:568319,23080,RED METAL BOX TOP SECRET,48,2011-09-26 13:35:00,7.5,17389,United Kingdom,Year 2010-2011,False,360.0,2011,9,26,13
+datos/processed/retail/online_retail_ii_procesado.csv:890131:568667,23080,RED METAL BOX TOP SECRET,1,2011-09-28 13:00:00,8.25,14606,United Kingdom,Year 2010-2011,False,8.25,2011,9,28,13
+datos/processed/retail/online_retail_ii_procesado.csv:890143:568669,23080,RED METAL BOX TOP SECRET,4,2011-09-28 13:04:00,8.25,13488,United Kingdom,Year 2010-2011,False,33.0,2011,9,28,13
+datos/processed/retail/online_retail_ii_procesado.csv:896010:569140,23080,RED METAL BOX TOP SECRET,2,2011-09-30 14:59:00,8.25,14503,United Kingdom,Year 2010-2011,False,16.5,2011,9,30,14
+datos/processed/retail/online_retail_ii_procesado.csv:897640:569234,23080,RED METAL BOX TOP SECRET,1,2011-10-02 15:33:00,8.25,17841,United Kingdom,Year 2010-2011,False,8.25,2011,10,2,15
+datos/processed/retail/online_retail_ii_procesado.csv:897792:569237,23539,WALL ART LOVES' SECRET,2,2011-10-02 15:50:00,5.95,,United Kingdom,Year 2010-2011,False,11.9,2011,10,2,15
+datos/processed/retail/online_retail_ii_procesado.csv:898152:569246,23080,RED METAL BOX TOP SECRET,1,2011-10-03 09:57:00,16.63,14096,United Kingdom,Year 2010-2011,False,16.63,2011,10,3,9
+datos/processed/retail/online_retail_ii_procesado.csv:898468:569255,23539,WALL ART LOVES' SECRET,84,2011-10-03 11:01:00,3.88,18102,United Kingdom,Year 2010-2011,False,325.92,2011,10,3,11
+datos/processed/retail/online_retail_ii_procesado.csv:898480:569257,23539,WALL ART LOVES' SECRET,48,2011-10-03 11:24:00,3.88,18102,United Kingdom,Year 2010-2011,False,186.24,2011,10,3,11
+datos/processed/retail/online_retail_ii_procesado.csv:898522:569261,23080,RED METAL BOX TOP SECRET,2,2011-10-03 11:34:00,8.25,17321,United Kingdom,Year 2010-2011,False,16.5,2011,10,3,11
+datos/processed/retail/online_retail_ii_procesado.csv:898566:569261,23080,RED METAL BOX TOP SECRET,2,2011-10-03 11:34:00,8.25,17321,United Kingdom,Year 2010-2011,False,16.5,2011,10,3,11
+datos/processed/retail/online_retail_ii_procesado.csv:899084:569336,23080,RED METAL BOX TOP SECRET,4,2011-10-03 14:05:00,8.25,15088,United Kingdom,Year 2010-2011,False,33.0,2011,10,3,14
+datos/processed/retail/online_retail_ii_procesado.csv:899348:569367,23539,WALL ART LOVES' SECRET,3,2011-10-03 15:28:00,5.95,13994,United Kingdom,Year 2010-2011,False,17.85,2011,10,3,15
+datos/processed/retail/online_retail_ii_procesado.csv:900089:569386,23539,WALL ART LOVES' SECRET,4,2011-10-03 16:48:00,5.95,15159,United Kingdom,Year 2010-2011,False,23.8,2011,10,3,16
+datos/processed/retail/online_retail_ii_procesado.csv:900742:569457,23080,RED METAL BOX TOP SECRET,2,2011-10-04 11:29:00,8.25,14606,United Kingdom,Year 2010-2011,False,16.5,2011,10,4,11
+datos/processed/retail/online_retail_ii_procesado.csv:901793:569521,23080,RED METAL BOX TOP SECRET,1,2011-10-04 14:33:00,8.25,16474,United Kingdom,Year 2010-2011,False,8.25,2011,10,4,14
+datos/processed/retail/online_retail_ii_procesado.csv:903624:569633,23080,RED METAL BOX TOP SECRET,2,2011-10-05 12:02:00,8.25,16478,United Kingdom,Year 2010-2011,False,16.5,2011,10,5,12
+datos/processed/retail/online_retail_ii_procesado.csv:903661:569635,23080,RED METAL BOX TOP SECRET,1,2011-10-05 12:13:00,8.25,12748,United Kingdom,Year 2010-2011,False,8.25,2011,10,5,12
+datos/processed/retail/online_retail_ii_procesado.csv:903957:569651,23539,WALL ART LOVES' SECRET,1,2011-10-05 12:49:00,5.95,14534,United Kingdom,Year 2010-2011,False,5.95,2011,10,5,12
+datos/processed/retail/online_retail_ii_procesado.csv:905752:569742,23080,RED METAL BOX TOP SECRET,4,2011-10-06 10:53:00,8.25,16478,United Kingdom,Year 2010-2011,False,33.0,2011,10,6,10
+datos/processed/retail/online_retail_ii_procesado.csv:905986:569823,23539,WALL ART LOVES' SECRET,1,2011-10-06 12:15:00,5.95,16895,United Kingdom,Year 2010-2011,False,5.95,2011,10,6,12
+datos/processed/retail/online_retail_ii_procesado.csv:906206:569834,23080,RED METAL BOX TOP SECRET,4,2011-10-06 13:00:00,8.25,14383,United Kingdom,Year 2010-2011,False,33.0,2011,10,6,13
+datos/processed/retail/online_retail_ii_procesado.csv:907051:569868,23539,WALL ART LOVES' SECRET,4,2011-10-06 14:59:00,5.95,13018,United Kingdom,Year 2010-2011,False,23.8,2011,10,6,14
+datos/processed/retail/online_retail_ii_procesado.csv:907132:569871,23539,"WALL ART , LOVES' SECRET",4,2011-10-06 15:04:00,5.95,13089,United Kingdom,Year 2010-2011,False,23.8,2011,10,6,15
+datos/processed/retail/online_retail_ii_procesado.csv:907758:569898,23539,WALL ART LOVES' SECRET,1,2011-10-06 16:08:00,12.46,,United Kingdom,Year 2010-2011,False,12.46,2011,10,6,16
+datos/processed/retail/online_retail_ii_procesado.csv:908936:570023,23539,"WALL ART , LOVES' SECRET",4,2011-10-07 10:22:00,5.95,13876,United Kingdom,Year 2010-2011,False,23.8,2011,10,7,10
+datos/processed/retail/online_retail_ii_procesado.csv:910195:570178,23539,WALL ART LOVES' SECRET,4,2011-10-07 14:23:00,5.95,16558,United Kingdom,Year 2010-2011,False,23.8,2011,10,7,14
+datos/processed/retail/online_retail_ii_procesado.csv:911011:570209,23539,WALL ART LOVES' SECRET,2,2011-10-09 10:29:00,5.95,16326,United Kingdom,Year 2010-2011,False,11.9,2011,10,9,10
+datos/processed/retail/online_retail_ii_procesado.csv:913554:570416,23080,RED METAL BOX TOP SECRET,2,2011-10-10 13:30:00,8.25,15608,United Kingdom,Year 2010-2011,False,16.5,2011,10,10,13
+datos/processed/retail/online_retail_ii_procesado.csv:914181:570452,23080,RED METAL BOX TOP SECRET,2,2011-10-10 15:15:00,8.25,12427,Germany,Year 2010-2011,False,16.5,2011,10,10,15
+datos/processed/retail/online_retail_ii_procesado.csv:914325:570458,23539,WALL ART LOVES' SECRET,1,2011-10-10 15:39:00,5.95,14535,United Kingdom,Year 2010-2011,False,5.95,2011,10,10,15
+datos/processed/retail/online_retail_ii_procesado.csv:914438:570459,23539,WALL ART LOVES' SECRET,4,2011-10-10 15:42:00,5.95,15801,United Kingdom,Year 2010-2011,False,23.8,2011,10,10,15
+datos/processed/retail/online_retail_ii_procesado.csv:914691:570465,23539,WALL ART LOVES' SECRET,1,2011-10-10 16:02:00,12.46,,United Kingdom,Year 2010-2011,False,12.46,2011,10,10,16
+datos/processed/retail/online_retail_ii_procesado.csv:915691:570501,23080,RED METAL BOX TOP SECRET,4,2011-10-11 09:23:00,8.25,14857,United Kingdom,Year 2010-2011,False,33.0,2011,10,11,9
+datos/processed/retail/online_retail_ii_procesado.csv:916043:570591,23539,WALL ART LOVES' SECRET,4,2011-10-11 11:35:00,5.95,17071,United Kingdom,Year 2010-2011,False,23.8,2011,10,11,11
+datos/processed/retail/online_retail_ii_procesado.csv:916301:570598,23539,WALL ART LOVES' SECRET,4,2011-10-11 11:55:00,5.95,14175,United Kingdom,Year 2010-2011,False,23.8,2011,10,11,11
+datos/processed/retail/online_retail_ii_procesado.csv:916475:570649,23080,RED METAL BOX TOP SECRET,2,2011-10-11 13:12:00,8.25,17659,United Kingdom,Year 2010-2011,False,16.5,2011,10,11,13
+datos/processed/retail/online_retail_ii_procesado.csv:918048:570701,23539,WALL ART LOVES' SECRET,4,2011-10-12 09:35:00,5.95,16652,United Kingdom,Year 2010-2011,False,23.8,2011,10,12,9
+datos/processed/retail/online_retail_ii_procesado.csv:918854:570826,23080,RED METAL BOX TOP SECRET,2,2011-10-12 13:14:00,8.25,16753,United Kingdom,Year 2010-2011,False,16.5,2011,10,12,13
+datos/processed/retail/online_retail_ii_procesado.csv:921257:571044,23080,RED METAL BOX TOP SECRET,2,2011-10-13 13:24:00,8.25,14421,United Kingdom,Year 2010-2011,False,16.5,2011,10,13,13
+datos/processed/retail/online_retail_ii_procesado.csv:923414:571214,23080,RED METAL BOX TOP SECRET,2,2011-10-14 12:56:00,8.25,14390,United Kingdom,Year 2010-2011,False,16.5,2011,10,14,12
+datos/processed/retail/online_retail_ii_procesado.csv:924476:571268,23080,RED METAL BOX TOP SECRET,5,2011-10-16 12:06:00,8.25,15351,United Kingdom,Year 2010-2011,False,41.25,2011,10,16,12
+datos/processed/retail/online_retail_ii_procesado.csv:926850:571438,23080,RED METAL BOX TOP SECRET,2,2011-10-17 13:25:00,8.25,15066,United Kingdom,Year 2010-2011,False,16.5,2011,10,17,13
+datos/processed/retail/online_retail_ii_procesado.csv:927247:571442,23539,WALL ART LOVES' SECRET,2,2011-10-17 13:39:00,5.95,17049,United Kingdom,Year 2010-2011,False,11.9,2011,10,17,13
+datos/processed/retail/online_retail_ii_procesado.csv:929185:571653,23539,WALL ART LOVES' SECRET,4,2011-10-18 12:17:00,5.35,14298,United Kingdom,Year 2010-2011,False,21.4,2011,10,18,12
+datos/processed/retail/online_retail_ii_procesado.csv:930094:571682,23080,RED METAL BOX TOP SECRET,1,2011-10-18 14:00:00,8.25,14179,United Kingdom,Year 2010-2011,False,8.25,2011,10,18,14
+datos/processed/retail/online_retail_ii_procesado.csv:930396:571701,23080,RED METAL BOX TOP SECRET,2,2011-10-18 15:05:00,8.25,14639,United Kingdom,Year 2010-2011,False,16.5,2011,10,18,15
+datos/processed/retail/online_retail_ii_procesado.csv:932280:571831,23080,RED METAL BOX TOP SECRET,4,2011-10-19 12:01:00,8.25,16979,United Kingdom,Year 2010-2011,False,33.0,2011,10,19,12
+datos/processed/retail/online_retail_ii_procesado.csv:933377:571913,23080,RED METAL BOX TOP SECRET,2,2011-10-19 15:29:00,8.25,18210,United Kingdom,Year 2010-2011,False,16.5,2011,10,19,15
+datos/processed/retail/online_retail_ii_procesado.csv:934096:571987,23080,RED METAL BOX TOP SECRET,2,2011-10-20 10:47:00,8.25,17007,United Kingdom,Year 2010-2011,False,16.5,2011,10,20,10
+datos/processed/retail/online_retail_ii_procesado.csv:934600:572047,23080,RED METAL BOX TOP SECRET,1,2011-10-20 12:13:00,8.25,16474,United Kingdom,Year 2010-2011,False,8.25,2011,10,20,12
+datos/processed/retail/online_retail_ii_procesado.csv:935143:572068,23080,RED METAL BOX TOP SECRET,2,2011-10-20 13:20:00,8.25,13159,United Kingdom,Year 2010-2011,False,16.5,2011,10,20,13
+datos/processed/retail/online_retail_ii_procesado.csv:937416:572242,23080,RED METAL BOX TOP SECRET,2,2011-10-21 15:36:00,8.25,15677,United Kingdom,Year 2010-2011,False,16.5,2011,10,21,15
+datos/processed/retail/online_retail_ii_procesado.csv:938311:572298,23539,WALL ART LOVES' SECRET,1,2011-10-23 14:33:00,5.95,14071,United Kingdom,Year 2010-2011,False,5.95,2011,10,23,14
+datos/processed/retail/online_retail_ii_procesado.csv:938535:572306,23080,RED METAL BOX TOP SECRET,1,2011-10-23 15:11:00,8.25,17841,United Kingdom,Year 2010-2011,False,8.25,2011,10,23,15
+datos/processed/retail/online_retail_ii_procesado.csv:939902:572458,23080,RED METAL BOX TOP SECRET,2,2011-10-24 12:51:00,8.25,15142,United Kingdom,Year 2010-2011,False,16.5,2011,10,24,12
+datos/processed/retail/online_retail_ii_procesado.csv:940383:572499,23539,WALL ART LOVES' SECRET,4,2011-10-24 14:10:00,5.95,15786,United Kingdom,Year 2010-2011,False,23.8,2011,10,24,14
+datos/processed/retail/online_retail_ii_procesado.csv:941461:572550,23080,RED METAL BOX TOP SECRET,1,2011-10-24 17:06:00,16.63,,United Kingdom,Year 2010-2011,False,16.63,2011,10,24,17
+datos/processed/retail/online_retail_ii_procesado.csv:941822:572552,23080,RED METAL BOX TOP SECRET,1,2011-10-24 17:07:00,16.63,14096,United Kingdom,Year 2010-2011,False,16.63,2011,10,24,17
+datos/processed/retail/online_retail_ii_procesado.csv:942602:572617,23080,RED METAL BOX TOP SECRET,2,2011-10-25 11:52:00,8.25,18272,United Kingdom,Year 2010-2011,False,16.5,2011,10,25,11
+datos/processed/retail/online_retail_ii_procesado.csv:945793:572887,23080,RED METAL BOX TOP SECRET,4,2011-10-26 13:47:00,8.25,12362,Belgium,Year 2010-2011,False,33.0,2011,10,26,13
+datos/processed/retail/online_retail_ii_procesado.csv:946112:572901,23080,RED METAL BOX TOP SECRET,2,2011-10-26 14:54:00,8.25,16332,United Kingdom,Year 2010-2011,False,16.5,2011,10,26,14
+datos/processed/retail/online_retail_ii_procesado.csv:946708:572928,23080,RED METAL BOX TOP SECRET,2,2011-10-27 09:27:00,8.25,14623,United Kingdom,Year 2010-2011,False,16.5,2011,10,27,9
+datos/processed/retail/online_retail_ii_procesado.csv:947795:573076,23080,RED METAL BOX TOP SECRET,4,2011-10-27 14:05:00,8.25,13488,United Kingdom,Year 2010-2011,False,33.0,2011,10,27,14
+datos/processed/retail/online_retail_ii_procesado.csv:948683:573137,23080,RED METAL BOX TOP SECRET,1,2011-10-27 17:15:00,16.63,,United Kingdom,Year 2010-2011,False,16.63,2011,10,27,17
+datos/processed/retail/online_retail_ii_procesado.csv:949644:573245,23539,WALL ART LOVES' SECRET,1,2011-10-28 12:08:00,5.95,17841,United Kingdom,Year 2010-2011,False,5.95,2011,10,28,12
+datos/processed/retail/online_retail_ii_procesado.csv:949942:573270,23080,RED METAL BOX TOP SECRET,4,2011-10-28 13:00:00,8.25,17418,United Kingdom,Year 2010-2011,False,33.0,2011,10,28,13
+datos/processed/retail/online_retail_ii_procesado.csv:951584:573344,23080,RED METAL BOX TOP SECRET,2,2011-10-30 12:07:00,8.25,14179,United Kingdom,Year 2010-2011,False,16.5,2011,10,30,12
+datos/processed/retail/online_retail_ii_procesado.csv:953052:573392,23539,WALL ART LOVES' SECRET,4,2011-10-30 15:04:00,5.95,15376,United Kingdom,Year 2010-2011,False,23.8,2011,10,30,15
+datos/processed/retail/online_retail_ii_procesado.csv:953717:573415,23080,RED METAL BOX TOP SECRET,2,2011-10-30 16:17:00,8.25,13607,United Kingdom,Year 2010-2011,False,16.5,2011,10,30,16
+datos/processed/retail/online_retail_ii_procesado.csv:954647:573546,23539,WALL ART LOVES' SECRET,4,2011-10-31 13:13:00,5.95,15974,United Kingdom,Year 2010-2011,False,23.8,2011,10,31,13
+datos/processed/retail/online_retail_ii_procesado.csv:956376:573585,23080,RED METAL BOX TOP SECRET,3,2011-10-31 14:41:00,16.63,,United Kingdom,Year 2010-2011,False,49.89,2011,10,31,14
+datos/processed/retail/online_retail_ii_procesado.csv:956596:573585,23539,WALL ART LOVES' SECRET,2,2011-10-31 14:41:00,12.46,,United Kingdom,Year 2010-2011,False,24.92,2011,10,31,14
+datos/processed/retail/online_retail_ii_procesado.csv:956813:573585,23539,WALL ART LOVES' SECRET,2,2011-10-31 14:41:00,5.79,,United Kingdom,Year 2010-2011,False,11.58,2011,10,31,14
+datos/processed/retail/online_retail_ii_procesado.csv:960509:574072,23080,RED METAL BOX TOP SECRET,2,2011-11-02 14:58:00,8.25,15414,United Kingdom,Year 2010-2011,False,16.5,2011,11,2,14
+datos/processed/retail/online_retail_ii_procesado.csv:961447:574079,23080,RED METAL BOX TOP SECRET,2,2011-11-02 16:19:00,8.25,17595,United Kingdom,Year 2010-2011,False,16.5,2011,11,2,16
+datos/processed/retail/online_retail_ii_procesado.csv:962944:574295,23080,RED METAL BOX TOP SECRET,84,2011-11-03 15:47:00,7.5,17389,United Kingdom,Year 2010-2011,False,630.0,2011,11,3,15
+datos/processed/retail/online_retail_ii_procesado.csv:963117:574298,23080,RED METAL BOX TOP SECRET,1,2011-11-03 15:56:00,16.63,,United Kingdom,Year 2010-2011,False,16.63,2011,11,3,15
+datos/processed/retail/online_retail_ii_procesado.csv:964331:C574337,23080,RED METAL BOX TOP SECRET,-4,2011-11-04 10:03:00,8.25,16979,United Kingdom,Year 2010-2011,True,-33.0,2011,11,4,10
+datos/processed/retail/online_retail_ii_procesado.csv:966315:574547,23080,RED METAL BOX TOP SECRET,1,2011-11-04 15:08:00,8.25,17841,United Kingdom,Year 2010-2011,False,8.25,2011,11,4,15
+datos/processed/retail/online_retail_ii_procesado.csv:967549:574662,23080,RED METAL BOX TOP SECRET,2,2011-11-06 12:01:00,8.25,16676,United Kingdom,Year 2010-2011,False,16.5,2011,11,6,12
+datos/processed/retail/online_retail_ii_procesado.csv:968044:574677,23539,WALL ART LOVES' SECRET,1,2011-11-06 12:32:00,5.95,16445,United Kingdom,Year 2010-2011,False,5.95,2011,11,6,12
+datos/processed/retail/online_retail_ii_procesado.csv:968256:574682,23080,RED METAL BOX TOP SECRET,1,2011-11-06 12:44:00,8.25,14963,United Kingdom,Year 2010-2011,False,8.25,2011,11,6,12
+datos/processed/retail/online_retail_ii_procesado.csv:968321:574682,23080,RED METAL BOX TOP SECRET,2,2011-11-06 12:44:00,8.25,14963,United Kingdom,Year 2010-2011,False,16.5,2011,11,6,12
+datos/processed/retail/online_retail_ii_procesado.csv:968649:574693,23080,RED METAL BOX TOP SECRET,2,2011-11-06 13:32:00,8.25,14553,United Kingdom,Year 2010-2011,False,16.5,2011,11,6,13
+datos/processed/retail/online_retail_ii_procesado.csv:970417:574743,23080,RED METAL BOX TOP SECRET,2,2011-11-06 16:14:00,8.25,15351,United Kingdom,Year 2010-2011,False,16.5,2011,11,6,16
+datos/processed/retail/online_retail_ii_procesado.csv:970894:574839,23539,WALL ART LOVES' SECRET,1,2011-11-07 11:40:00,5.95,15493,United Kingdom,Year 2010-2011,False,5.95,2011,11,7,11
+datos/processed/retail/online_retail_ii_procesado.csv:971357:574863,23080,RED METAL BOX TOP SECRET,2,2011-11-07 12:29:00,8.25,15719,United Kingdom,Year 2010-2011,False,16.5,2011,11,7,12
+datos/processed/retail/online_retail_ii_procesado.csv:971584:574878,23080,RED METAL BOX TOP SECRET,1,2011-11-07 13:18:00,8.25,14653,United Kingdom,Year 2010-2011,False,8.25,2011,11,7,13
+datos/processed/retail/online_retail_ii_procesado.csv:973099:C574955,23080,RED METAL BOX TOP SECRET,-1,2011-11-08 09:56:00,8.25,15066,United Kingdom,Year 2010-2011,True,-8.25,2011,11,8,9
+datos/processed/retail/online_retail_ii_procesado.csv:973981:575060,23080,RED METAL BOX TOP SECRET,4,2011-11-08 12:29:00,8.25,13089,United Kingdom,Year 2010-2011,False,33.0,2011,11,8,12
+datos/processed/retail/online_retail_ii_procesado.csv:974202:575070,23080,RED METAL BOX TOP SECRET,1,2011-11-08 12:58:00,8.25,17841,United Kingdom,Year 2010-2011,False,8.25,2011,11,8,12
+datos/processed/retail/online_retail_ii_procesado.csv:974553:575086,23080,RED METAL BOX TOP SECRET,16,2011-11-08 13:52:00,7.5,16618,United Kingdom,Year 2010-2011,False,120.0,2011,11,8,13
+datos/processed/retail/online_retail_ii_procesado.csv:974968:575131,23080,RED METAL BOX TOP SECRET,2,2011-11-08 14:39:00,8.25,15208,United Kingdom,Year 2010-2011,False,16.5,2011,11,8,14
+datos/processed/retail/online_retail_ii_procesado.csv:975205:575138,23080,RED METAL BOX TOP SECRET,3,2011-11-08 15:24:00,16.63,,United Kingdom,Year 2010-2011,False,49.89,2011,11,8,15
+datos/processed/retail/online_retail_ii_procesado.csv:975982:575176,23080,RED METAL BOX TOP SECRET,2,2011-11-08 18:29:00,16.63,,United Kingdom,Year 2010-2011,False,33.26,2011,11,8,18
+datos/processed/retail/online_retail_ii_procesado.csv:976691:575188,23080,RED METAL BOX TOP SECRET,2,2011-11-09 09:07:00,8.25,16759,United Kingdom,Year 2010-2011,False,16.5,2011,11,9,9
+datos/processed/retail/online_retail_ii_procesado.csv:979240:575491,23539,WALL ART LOVES' SECRET,1,2011-11-09 17:47:00,5.95,15531,United Kingdom,Year 2010-2011,False,5.95,2011,11,9,17
+datos/processed/retail/online_retail_ii_procesado.csv:979888:575574,23080,RED METAL BOX TOP SECRET,2,2011-11-10 11:37:00,8.25,14606,United Kingdom,Year 2010-2011,False,16.5,2011,11,10,11
+datos/processed/retail/online_retail_ii_procesado.csv:980167:575601,23080,RED METAL BOX TOP SECRET,1,2011-11-10 12:16:00,8.25,,United Kingdom,Year 2010-2011,False,8.25,2011,11,10,12
+datos/processed/retail/online_retail_ii_procesado.csv:981758:575683,23080,RED METAL BOX TOP SECRET,48,2011-11-10 15:51:00,7.5,17389,United Kingdom,Year 2010-2011,False,360.0,2011,11,10,15
+datos/processed/retail/online_retail_ii_procesado.csv:981951:575693,23080,RED METAL BOX TOP SECRET,2,2011-11-10 16:36:00,8.25,16979,United Kingdom,Year 2010-2011,False,16.5,2011,11,10,16
+datos/processed/retail/online_retail_ii_procesado.csv:982465:575728,23080,RED METAL BOX TOP SECRET,2,2011-11-10 19:40:00,8.25,14911,EIRE,Year 2010-2011,False,16.5,2011,11,10,19
+datos/processed/retail/online_retail_ii_procesado.csv:982533:575730,23080,RED METAL BOX TOP SECRET,3,2011-11-10 19:53:00,8.25,14765,United Kingdom,Year 2010-2011,False,24.75,2011,11,10,19
+datos/processed/retail/online_retail_ii_procesado.csv:984472:575856,23080,RED METAL BOX TOP SECRET,1,2011-11-11 12:28:00,8.25,16386,United Kingdom,Year 2010-2011,False,8.25,2011,11,11,12
+datos/processed/retail/online_retail_ii_procesado.csv:985017:575875,23080,RED METAL BOX TOP SECRET,1,2011-11-11 13:06:00,16.63,,United Kingdom,Year 2010-2011,False,16.63,2011,11,11,13
+datos/processed/retail/online_retail_ii_procesado.csv:986465:575930,23080,RED METAL BOX TOP SECRET,1,2011-11-11 17:58:00,16.63,,United Kingdom,Year 2010-2011,False,16.63,2011,11,11,17
+datos/processed/retail/online_retail_ii_procesado.csv:987996:575981,23539,WALL ART LOVES' SECRET,4,2011-11-13 13:41:00,5.95,15500,United Kingdom,Year 2010-2011,False,23.8,2011,11,13,13
+datos/processed/retail/online_retail_ii_procesado.csv:988091:575985,23080,RED METAL BOX TOP SECRET,1,2011-11-13 14:09:00,8.25,17841,United Kingdom,Year 2010-2011,False,8.25,2011,11,13,14
+datos/processed/retail/online_retail_ii_procesado.csv:991363:576259,23080,RED METAL BOX TOP SECRET,2,2011-11-14 14:18:00,8.25,12957,United Kingdom,Year 2010-2011,False,16.5,2011,11,14,14
+datos/processed/retail/online_retail_ii_procesado.csv:992316:576329,23080,RED METAL BOX TOP SECRET,1,2011-11-14 15:22:00,16.63,,United Kingdom,Year 2010-2011,False,16.63,2011,11,14,15
+datos/processed/retail/online_retail_ii_procesado.csv:992738:576339,23080,RED METAL BOX TOP SECRET,1,2011-11-14 15:27:00,16.63,14096,United Kingdom,Year 2010-2011,False,16.63,2011,11,14,15
+datos/processed/retail/online_retail_ii_procesado.csv:996461:576618,23539,WALL ART LOVES' SECRET,1,2011-11-15 17:00:00,12.46,,United Kingdom,Year 2010-2011,False,12.46,2011,11,15,17
+datos/processed/retail/online_retail_ii_procesado.csv:996878:576644,23080,RED METAL BOX TOP SECRET,1,2011-11-16 10:01:00,16.63,,United Kingdom,Year 2010-2011,False,16.63,2011,11,16,10
+datos/processed/retail/online_retail_ii_procesado.csv:997569:576665,23080,RED METAL BOX TOP SECRET,3,2011-11-16 11:46:00,8.25,17841,United Kingdom,Year 2010-2011,False,24.75,2011,11,16,11
+datos/processed/retail/online_retail_ii_procesado.csv:998188:576696,23080,RED METAL BOX TOP SECRET,2,2011-11-16 12:26:00,8.25,16669,United Kingdom,Year 2010-2011,False,16.5,2011,11,16,12
+datos/processed/retail/online_retail_ii_procesado.csv:998191:576696,23080,RED METAL BOX TOP SECRET,1,2011-11-16 12:26:00,8.25,16669,United Kingdom,Year 2010-2011,False,8.25,2011,11,16,12
+datos/processed/retail/online_retail_ii_procesado.csv:1002845:577057,23539,WALL ART LOVES' SECRET,1,2011-11-17 14:26:00,5.95,12748,United Kingdom,Year 2010-2011,False,5.95,2011,11,17,14
+datos/processed/retail/online_retail_ii_procesado.csv:1002876:577057,23080,RED METAL BOX TOP SECRET,1,2011-11-17 14:26:00,8.25,12748,United Kingdom,Year 2010-2011,False,8.25,2011,11,17,14
+datos/processed/retail/online_retail_ii_procesado.csv:1002888:577057,23080,RED METAL BOX TOP SECRET,1,2011-11-17 14:26:00,8.25,12748,United Kingdom,Year 2010-2011,False,8.25,2011,11,17,14
+datos/processed/retail/online_retail_ii_procesado.csv:1004273:577106,23080,RED METAL BOX TOP SECRET,1,2011-11-17 17:18:00,8.25,14456,United Kingdom,Year 2010-2011,False,8.25,2011,11,17,17
+datos/processed/retail/online_retail_ii_procesado.csv:1005120:577174,23080,RED METAL BOX TOP SECRET,2,2011-11-18 10:58:00,8.25,17841,United Kingdom,Year 2010-2011,False,16.5,2011,11,18,10
+datos/processed/retail/online_retail_ii_procesado.csv:1005665:577286,23080,RED METAL BOX TOP SECRET,1,2011-11-18 12:39:00,8.25,14606,United Kingdom,Year 2010-2011,False,8.25,2011,11,18,12
+datos/processed/retail/online_retail_ii_procesado.csv:1006966:577358,23080,RED METAL BOX TOP SECRET,1,2011-11-18 15:59:00,16.63,,United Kingdom,Year 2010-2011,False,16.63,2011,11,18,15
+datos/processed/retail/online_retail_ii_procesado.csv:1008602:577496,23539,WALL ART LOVES' SECRET,8,2011-11-20 12:20:00,5.95,16784,United Kingdom,Year 2010-2011,False,47.6,2011,11,20,12
+datos/processed/retail/online_retail_ii_procesado.csv:1009882:577531,23080,RED METAL BOX TOP SECRET,1,2011-11-20 13:58:00,16.63,,United Kingdom,Year 2010-2011,False,16.63,2011,11,20,13
+datos/processed/retail/online_retail_ii_procesado.csv:1010423:C577547,23080,RED METAL BOX TOP SECRET,-1,2011-11-20 14:48:00,8.25,17841,United Kingdom,Year 2010-2011,True,-8.25,2011,11,20,14
+datos/processed/retail/online_retail_ii_procesado.csv:1013720:577804,23080,RED METAL BOX TOP SECRET,1,2011-11-21 17:33:00,8.25,17432,United Kingdom,Year 2010-2011,False,8.25,2011,11,21,17
+datos/processed/retail/online_retail_ii_procesado.csv:1017750:578102,23539,WALL ART LOVES' SECRET,3,2011-11-23 08:39:00,5.95,13089,United Kingdom,Year 2010-2011,False,17.85,2011,11,23,8
+datos/processed/retail/online_retail_ii_procesado.csv:1020799:578302,23539,WALL ART LOVES' SECRET,4,2011-11-23 15:23:00,5.95,16057,United Kingdom,Year 2010-2011,False,23.8,2011,11,23,15
+datos/processed/retail/online_retail_ii_procesado.csv:1020876:578305,23539,WALL ART LOVES' SECRET,8,2011-11-23 15:44:00,5.35,14088,United Kingdom,Year 2010-2011,False,42.8,2011,11,23,15
+datos/processed/retail/online_retail_ii_procesado.csv:1023357:578485,23080,RED METAL BOX TOP SECRET,2,2011-11-24 12:52:00,8.25,12921,United Kingdom,Year 2010-2011,False,16.5,2011,11,24,12
+datos/processed/retail/online_retail_ii_procesado.csv:1023625:578512,23080,RED METAL BOX TOP SECRET,12,2011-11-24 13:28:00,8.25,15187,United Kingdom,Year 2010-2011,False,99.0,2011,11,24,13
+datos/processed/retail/online_retail_ii_procesado.csv:1026341:578811,23080,RED METAL BOX TOP SECRET,12,2011-11-25 13:28:00,8.25,12438,Norway,Year 2010-2011,False,99.0,2011,11,25,13
+datos/processed/retail/online_retail_ii_procesado.csv:1027435:578833,23080,RED METAL BOX TOP SECRET,2,2011-11-25 15:23:00,16.63,,United Kingdom,Year 2010-2011,False,33.26,2011,11,25,15
+datos/processed/retail/online_retail_ii_procesado.csv:1028721:578921,23080,RED METAL BOX TOP SECRET,1,2011-11-27 11:57:00,8.25,13596,United Kingdom,Year 2010-2011,False,8.25,2011,11,27,11
+datos/processed/retail/online_retail_ii_procesado.csv:1029216:578935,23080,RED METAL BOX TOP SECRET,3,2011-11-27 12:52:00,8.25,15351,United Kingdom,Year 2010-2011,False,24.75,2011,11,27,12
+datos/processed/retail/online_retail_ii_procesado.csv:1030541:578999,23080,RED METAL BOX TOP SECRET,2,2011-11-27 16:08:00,8.25,17595,United Kingdom,Year 2010-2011,False,16.5,2011,11,27,16
+datos/processed/retail/online_retail_ii_procesado.csv:1031243:579098,23080,RED METAL BOX TOP SECRET,1,2011-11-28 11:18:00,8.25,14606,United Kingdom,Year 2010-2011,False,8.25,2011,11,28,11
+datos/processed/retail/online_retail_ii_procesado.csv:1031291:579101,23080,RED METAL BOX TOP SECRET,4,2011-11-28 11:27:00,8.25,16364,United Kingdom,Year 2010-2011,False,33.0,2011,11,28,11
+datos/processed/retail/online_retail_ii_procesado.csv:1031952:579142,23080,RED METAL BOX TOP SECRET,2,2011-11-28 13:06:00,8.25,16744,United Kingdom,Year 2010-2011,False,16.5,2011,11,28,13
+datos/processed/retail/online_retail_ii_procesado.csv:1034756:579297,23080,RED METAL BOX TOP SECRET,6,2011-11-29 11:23:00,16.63,,United Kingdom,Year 2010-2011,False,99.78,2011,11,29,11
+datos/processed/retail/online_retail_ii_procesado.csv:1034977:579345,23080,RED METAL BOX TOP SECRET,4,2011-11-29 11:46:00,8.25,12727,France,Year 2010-2011,False,33.0,2011,11,29,11
+datos/processed/retail/online_retail_ii_procesado.csv:1035260:579403,23080,RED METAL BOX TOP SECRET,10,2011-11-29 12:15:00,8.25,14503,United Kingdom,Year 2010-2011,False,82.5,2011,11,29,12
+datos/processed/retail/online_retail_ii_procesado.csv:1036514:579471,23080,RED METAL BOX TOP SECRET,7,2011-11-29 15:08:00,16.63,,United Kingdom,Year 2010-2011,False,116.41,2011,11,29,15
+datos/processed/retail/online_retail_ii_procesado.csv:1038198:579516,23080,RED METAL BOX TOP SECRET,2,2011-11-29 17:52:00,8.25,17841,United Kingdom,Year 2010-2011,False,16.5,2011,11,29,17
+datos/processed/retail/online_retail_ii_procesado.csv:1038460:579527,23080,RED METAL BOX TOP SECRET,4,2011-11-30 08:43:00,8.25,18210,United Kingdom,Year 2010-2011,False,33.0,2011,11,30,8
+datos/processed/retail/online_retail_ii_procesado.csv:1038568:579535,23080,RED METAL BOX TOP SECRET,2,2011-11-30 09:50:00,8.25,15414,United Kingdom,Year 2010-2011,False,16.5,2011,11,30,9
+datos/processed/retail/online_retail_ii_procesado.csv:1038758:579544,23539,WALL ART LOVES' SECRET,4,2011-11-30 10:15:00,5.95,14540,United Kingdom,Year 2010-2011,False,23.8,2011,11,30,10
+datos/processed/retail/online_retail_ii_procesado.csv:1039622:579677,23080,RED METAL BOX TOP SECRET,2,2011-11-30 13:14:00,8.25,13255,United Kingdom,Year 2010-2011,False,16.5,2011,11,30,13
+datos/processed/retail/online_retail_ii_procesado.csv:1039947:579694,23080,RED METAL BOX TOP SECRET,5,2011-11-30 14:11:00,16.63,,United Kingdom,Year 2010-2011,False,83.14999999999999,2011,11,30,14
+datos/processed/retail/online_retail_ii_procesado.csv:1040200:579744,23080,RED METAL BOX TOP SECRET,2,2011-11-30 14:38:00,8.25,,United Kingdom,Year 2010-2011,False,16.5,2011,11,30,14
+datos/processed/retail/online_retail_ii_procesado.csv:1040334:579751,23080,RED METAL BOX TOP SECRET,2,2011-11-30 14:46:00,16.63,,United Kingdom,Year 2010-2011,False,33.26,2011,11,30,14
+datos/processed/retail/online_retail_ii_procesado.csv:1041242:579787,23080,RED METAL BOX TOP SECRET,2,2011-11-30 15:33:00,16.63,,United Kingdom,Year 2010-2011,False,33.26,2011,11,30,15
+datos/processed/retail/online_retail_ii_procesado.csv:1041465:579843,23080,RED METAL BOX TOP SECRET,6,2011-11-30 16:21:00,8.25,12921,United Kingdom,Year 2010-2011,False,49.5,2011,11,30,16
+datos/processed/retail/online_retail_ii_procesado.csv:1041956:579916,23080,RED METAL BOX TOP SECRET,32,2011-12-01 08:57:00,7.5,15187,United Kingdom,Year 2010-2011,False,240.0,2011,12,1,8
+datos/processed/retail/online_retail_ii_procesado.csv:1042143:579941,23080,RED METAL BOX TOP SECRET,2,2011-12-01 10:31:00,8.25,16496,United Kingdom,Year 2010-2011,False,16.5,2011,12,1,10
+datos/processed/retail/online_retail_ii_procesado.csv:1043083:580068,23080,RED METAL BOX TOP SECRET,5,2011-12-01 13:41:00,8.25,17321,United Kingdom,Year 2010-2011,False,41.25,2011,12,1,13
+datos/processed/retail/online_retail_ii_procesado.csv:1043433:580101,23080,RED METAL BOX TOP SECRET,2,2011-12-01 15:12:00,8.25,15144,United Kingdom,Year 2010-2011,False,16.5,2011,12,1,15
+datos/processed/retail/online_retail_ii_procesado.csv:1044308:580124,23080,RED METAL BOX TOP SECRET,2,2011-12-01 17:12:00,8.25,,EIRE,Year 2010-2011,False,16.5,2011,12,1,17
+datos/processed/retail/online_retail_ii_procesado.csv:1044467:580133,23539,WALL ART LOVES' SECRET,2,2011-12-01 18:43:00,5.95,15531,United Kingdom,Year 2010-2011,False,11.9,2011,12,1,18
+datos/processed/retail/online_retail_ii_procesado.csv:1044570:580136,23080,RED METAL BOX TOP SECRET,3,2011-12-01 19:42:00,8.25,17841,United Kingdom,Year 2010-2011,False,24.75,2011,12,1,19
+datos/processed/retail/online_retail_ii_procesado.csv:1044948:580148,23080,RED METAL BOX TOP SECRET,1,2011-12-02 10:08:00,16.63,,United Kingdom,Year 2010-2011,False,16.63,2011,12,2,10
+datos/processed/retail/online_retail_ii_procesado.csv:1045761:580277,23080,RED METAL BOX TOP SECRET,2,2011-12-02 13:02:00,8.25,16474,United Kingdom,Year 2010-2011,False,16.5,2011,12,2,13
+datos/processed/retail/online_retail_ii_procesado.csv:1046408:580305,23080,RED METAL BOX TOP SECRET,1,2011-12-02 14:26:00,8.25,12970,United Kingdom,Year 2010-2011,False,8.25,2011,12,2,14
+datos/processed/retail/online_retail_ii_procesado.csv:1046875:580366,23080,RED METAL BOX TOP SECRET,1,2011-12-02 16:38:00,8.25,,United Kingdom,Year 2010-2011,False,8.25,2011,12,2,16
+datos/processed/retail/online_retail_ii_procesado.csv:1047296:580367,23080,RED METAL BOX TOP SECRET,1,2011-12-02 16:39:00,16.63,,United Kingdom,Year 2010-2011,False,16.63,2011,12,2,16
+datos/processed/retail/online_retail_ii_procesado.csv:1049258:580520,23080,RED METAL BOX TOP SECRET,1,2011-12-04 14:55:00,8.25,13521,United Kingdom,Year 2010-2011,False,8.25,2011,12,4,14
+datos/processed/retail/online_retail_ii_procesado.csv:1050255:580610,23080,RED METAL BOX TOP SECRET,4,2011-12-05 11:48:00,16.63,,United Kingdom,Year 2010-2011,False,66.52,2011,12,5,11
+datos/processed/retail/online_retail_ii_procesado.csv:1050511:580612,23080,RED METAL BOX TOP SECRET,6,2011-12-05 11:58:00,16.63,,United Kingdom,Year 2010-2011,False,99.78,2011,12,5,11
+datos/processed/retail/online_retail_ii_procesado.csv:1052768:580700,23080,RED METAL BOX TOP SECRET,2,2011-12-05 16:23:00,8.25,14219,United Kingdom,Year 2010-2011,False,16.5,2011,12,5,16
+datos/processed/retail/online_retail_ii_procesado.csv:1052943:580721,23539,WALL ART LOVES' SECRET,4,2011-12-05 16:57:00,5.95,15274,United Kingdom,Year 2010-2011,False,23.8,2011,12,5,16
+datos/processed/retail/online_retail_ii_procesado.csv:1053396:580727,23080,RED METAL BOX TOP SECRET,3,2011-12-05 17:17:00,16.63,14096,United Kingdom,Year 2010-2011,False,49.89,2011,12,5,17
+datos/processed/retail/online_retail_ii_procesado.csv:1054109:580729,23539,WALL ART LOVES' SECRET,1,2011-12-05 17:24:00,12.46,,United Kingdom,Year 2010-2011,False,12.46,2011,12,5,17
+datos/processed/retail/online_retail_ii_procesado.csv:1054668:580730,23080,RED METAL BOX TOP SECRET,1,2011-12-05 17:28:00,16.63,,United Kingdom,Year 2010-2011,False,16.63,2011,12,5,17
+datos/processed/retail/online_retail_ii_procesado.csv:1055165:C580751,23080,RED METAL BOX TOP SECRET,-2,2011-12-06 09:56:00,8.25,12921,United Kingdom,Year 2010-2011,True,-16.5,2011,12,6,9
+datos/processed/retail/online_retail_ii_procesado.csv:1056242:580883,23080,RED METAL BOX TOP SECRET,10,2011-12-06 12:21:00,8.25,16979,United Kingdom,Year 2010-2011,False,82.5,2011,12,6,12
+datos/processed/retail/online_retail_ii_procesado.csv:1056572:580903,23080,RED METAL BOX TOP SECRET,2,2011-12-06 12:56:00,8.25,14606,United Kingdom,Year 2010-2011,False,16.5,2011,12,6,12
+datos/processed/retail/online_retail_ii_procesado.csv:1056911:580956,23080,RED METAL BOX TOP SECRET,1,2011-12-06 14:23:00,8.25,17841,United Kingdom,Year 2010-2011,False,8.25,2011,12,6,14
+datos/processed/retail/online_retail_ii_procesado.csv:1057458:580982,23080,RED METAL BOX TOP SECRET,2,2011-12-06 16:21:00,8.25,17861,United Kingdom,Year 2010-2011,False,16.5,2011,12,6,16
+datos/processed/retail/online_retail_ii_procesado.csv:1058137:580985,23080,RED METAL BOX TOP SECRET,64,2011-12-06 16:33:00,7.5,17389,United Kingdom,Year 2010-2011,False,480.0,2011,12,6,16
+datos/processed/retail/online_retail_ii_procesado.csv:1058174:580987,23080,RED METAL BOX TOP SECRET,96,2011-12-06 16:35:00,7.5,17389,United Kingdom,Year 2010-2011,False,720.0,2011,12,6,16
+datos/processed/retail/online_retail_ii_procesado.csv:1058449:581003,23080,RED METAL BOX TOP SECRET,2,2011-12-07 08:38:00,8.25,14911,EIRE,Year 2010-2011,False,16.5,2011,12,7,8
+datos/processed/retail/online_retail_ii_procesado.csv:1058877:581023,23080,RED METAL BOX TOP SECRET,2,2011-12-07 10:35:00,16.63,,United Kingdom,Year 2010-2011,False,33.26,2011,12,7,10
+datos/processed/retail/online_retail_ii_procesado.csv:1060161:581166,23080,RED METAL BOX TOP SECRET,2,2011-12-07 14:43:00,8.25,15525,United Kingdom,Year 2010-2011,False,16.5,2011,12,7,14
+datos/processed/retail/online_retail_ii_procesado.csv:1060401:581175,23080,RED METAL BOX TOP SECRET,16,2011-12-07 15:16:00,7.5,14646,Netherlands,Year 2010-2011,False,120.0,2011,12,7,15
+datos/processed/retail/online_retail_ii_procesado.csv:1062655:581238,23080,RED METAL BOX TOP SECRET,1,2011-12-08 10:53:00,16.63,,United Kingdom,Year 2010-2011,False,16.63,2011,12,8,10
+datos/processed/retail/online_retail_ii_procesado.csv:1062951:581291,23080,RED METAL BOX TOP SECRET,2,2011-12-08 11:38:00,8.25,14135,United Kingdom,Year 2010-2011,False,16.5,2011,12,8,11
+datos/processed/retail/online_retail_ii_procesado.csv:1063536:581395,23080,RED METAL BOX TOP SECRET,1,2011-12-08 13:18:00,8.25,16892,United Kingdom,Year 2010-2011,False,8.25,2011,12,8,13
+datos/processed/retail/online_retail_ii_procesado.csv:1063832:581405,23080,RED METAL BOX TOP SECRET,1,2011-12-08 13:50:00,8.25,13521,United Kingdom,Year 2010-2011,False,8.25,2011,12,8,13
+datos/processed/retail/online_retail_ii_procesado.csv:1065347:581448,23080,RED METAL BOX TOP SECRET,6,2011-12-08 17:24:00,8.25,15208,United Kingdom,Year 2010-2011,False,49.5,2011,12,8,17
+datos/processed/retail/online_retail_ii_procesado.csv:1065708:581473,23080,RED METAL BOX TOP SECRET,1,2011-12-08 19:57:00,8.25,12748,United Kingdom,Year 2010-2011,False,8.25,2011,12,8,19
+datos/processed/retail/online_retail_ii_procesado.csv:1066938:581498,23080,RED METAL BOX TOP SECRET,5,2011-12-09 10:26:00,16.63,,United Kingdom,Year 2010-2011,False,83.14999999999999,2011,12,9,10
+datos/raw/loghub/Linux.log:6599:Oct  7 18:53:39 combo passwd(pam_unix)[3275]: password changed for test
+datos/raw/loghub/Linux.log:6707:Oct 10 03:40:15 combo passwd(pam_unix)[16110]: password changed for test
+datos/raw/loghub/Linux.log:6755:Oct 10 07:42:17 combo passwd(pam_unix)[17569]: authentication failure; logname=test uid=509 euid=0 tty= ruser= rhost=  user=test
+datos/raw/loghub/Linux.log:6756:Oct 10 07:42:29 combo passwd(pam_unix)[17571]: authentication failure; logname=test uid=509 euid=0 tty= ruser= rhost=  user=test
+datos/raw/loghub/Linux.log:6757:Oct 10 07:43:11 combo passwd(pam_unix)[17573]: password changed for test
+datos/raw/loghub/Linux.log:6844:Oct 12 01:42:34 combo passwd(pam_unix)[26078]: password changed for test
+datos/raw/loghub/Linux.log:24178:Jan 29 09:27:47 combo unix_chkpwd[3396]: check pass; user unknown
+datos/raw/loghub/Linux.log:24210:Jan 30 11:30:55 combo unix_chkpwd[3558]: check pass; user unknown
+datos/raw/loghub/Linux.log:24212:Jan 30 11:30:55 combo unix_chkpwd[3557]: check pass; user unknown
+datos/raw/loghub/Linux.log:24214:Jan 30 11:30:55 combo unix_chkpwd[3559]: check pass; user unknown
+datos/raw/loghub/Linux.log:24216:Jan 30 11:30:55 combo unix_chkpwd[3560]: check pass; user unknown
+datos/raw/loghub/Linux.log:24218:Jan 30 11:30:55 combo unix_chkpwd[3561]: check pass; user unknown
+datos/raw/loghub/Linux.log:24220:Jan 30 11:30:56 combo unix_chkpwd[3562]: check pass; user unknown
+datos/raw/loghub/Linux.log:24222:Jan 30 11:30:56 combo unix_chkpwd[3563]: check pass; user unknown
+datos/raw/loghub/Linux.log:24224:Jan 30 11:30:57 combo unix_chkpwd[3564]: check pass; user unknown
+datos/raw/loghub/Linux.log:24226:Jan 30 11:30:57 combo unix_chkpwd[3565]: check pass; user unknown
+datos/raw/loghub/Linux.log:24228:Jan 30 11:30:57 combo unix_chkpwd[3566]: check pass; user unknown
+datos/raw/loghub/Linux.log:24243:Jan 31 03:22:41 combo unix_chkpwd[3621]: check pass; user unknown
+datos/raw/loghub/Linux.log:24245:Jan 31 03:22:41 combo unix_chkpwd[3622]: check pass; user unknown
+datos/raw/loghub/Linux.log:24247:Jan 31 03:22:42 combo unix_chkpwd[3623]: check pass; user unknown
+datos/raw/loghub/Linux.log:24249:Jan 31 03:22:42 combo unix_chkpwd[3624]: check pass; user unknown
+datos/raw/loghub/Linux.log:24251:Jan 31 03:22:43 combo unix_chkpwd[3625]: check pass; user unknown
+datos/raw/loghub/Linux.log:24253:Jan 31 03:22:44 combo unix_chkpwd[3626]: check pass; user unknown
+datos/raw/loghub/Linux.log:24255:Jan 31 03:22:44 combo unix_chkpwd[3627]: check pass; user unknown
+datos/raw/loghub/Linux.log:24257:Jan 31 03:22:45 combo unix_chkpwd[3628]: check pass; user unknown
+datos/raw/loghub/Linux.log:24280:Jan 31 05:01:01 combo unix_chkpwd[3708]: check pass; user unknown
+datos/raw/loghub/Linux.log:24282:Jan 31 05:01:01 combo unix_chkpwd[3710]: check pass; user unknown
+datos/raw/loghub/Linux.log:24284:Jan 31 05:01:01 combo unix_chkpwd[3711]: check pass; user unknown
+datos/raw/loghub/Linux.log:24286:Jan 31 05:01:01 combo unix_chkpwd[3709]: check pass; user unknown
+datos/raw/loghub/Linux.log:24288:Jan 31 05:01:01 combo unix_chkpwd[3712]: check pass; user unknown
+datos/raw/loghub/Linux.log:24290:Jan 31 05:01:01 combo unix_chkpwd[3713]: check pass; user unknown
+datos/raw/loghub/Linux.log:24292:Jan 31 05:01:01 combo unix_chkpwd[3707]: check pass; user unknown
+datos/raw/loghub/Linux.log:24294:Jan 31 05:01:01 combo unix_chkpwd[3714]: check pass; user unknown
+datos/raw/loghub/Linux.log:24296:Jan 31 05:01:01 combo unix_chkpwd[3715]: check pass; user unknown
+datos/raw/loghub/Linux.log:24298:Jan 31 05:01:02 combo unix_chkpwd[3716]: check pass; user unknown
+datos/raw/loghub/Linux.log:24413:Feb  2 11:34:17 combo unix_chkpwd[3979]: check pass; user unknown
+datos/raw/loghub/Linux.log:24415:Feb  2 11:34:17 combo unix_chkpwd[3978]: check pass; user unknown
+datos/raw/loghub/Linux.log:24417:Feb  2 11:34:17 combo unix_chkpwd[3977]: check pass; user unknown
+datos/raw/loghub/Linux.log:24419:Feb  2 11:34:17 combo unix_chkpwd[3982]: check pass; user unknown
+datos/raw/loghub/Linux.log:24421:Feb  2 11:34:17 combo unix_chkpwd[3980]: check pass; user unknown
+datos/raw/loghub/Linux.log:24423:Feb  2 11:34:17 combo unix_chkpwd[3981]: check pass; user unknown
+datos/raw/loghub/Linux.log:24445:Feb  5 18:11:36 combo unix_chkpwd[4061]: check pass; user unknown
+datos/raw/loghub/Linux.log:24446:Feb  5 18:11:36 combo unix_chkpwd[4060]: check pass; user unknown
+datos/raw/loghub/Linux.log:24449:Feb  5 18:11:37 combo unix_chkpwd[4062]: check pass; user unknown
+datos/raw/loghub/Linux.log:24451:Feb  5 18:11:40 combo unix_chkpwd[4063]: check pass; user unknown
+datos/raw/loghub/Linux.log:24453:Feb  5 18:11:42 combo unix_chkpwd[4064]: check pass; user unknown
+datos/raw/loghub/Linux.log:24455:Feb  5 18:11:42 combo unix_chkpwd[4065]: check pass; user unknown
+datos/raw/loghub/Linux.log:24457:Feb  5 18:11:44 combo unix_chkpwd[4066]: check pass; user unknown
+datos/raw/loghub/Linux.log:24586:Feb  7 19:55:44 combo unix_chkpwd[4280]: check pass; user unknown
+datos/raw/loghub/Linux.log:24588:Feb  7 19:55:45 combo unix_chkpwd[4283]: check pass; user unknown
+datos/raw/loghub/Linux.log:24590:Feb  7 19:55:48 combo unix_chkpwd[4284]: check pass; user unknown
+datos/raw/loghub/Linux.log:24592:Feb  7 19:55:49 combo unix_chkpwd[4286]: check pass; user unknown
+datos/raw/loghub/Linux.log:24594:Feb  7 19:55:54 combo unix_chkpwd[4288]: check pass; user unknown
+datos/raw/loghub/Linux.log:24596:Feb  7 19:55:55 combo unix_chkpwd[4289]: check pass; user unknown
+datos/raw/loghub/Linux.log:24598:Feb  7 19:55:59 combo unix_chkpwd[4290]: check pass; user unknown
+datos/raw/loghub/Linux.log:24600:Feb  8 09:25:50 combo unix_chkpwd[4310]: check pass; user unknown
+datos/raw/loghub/Linux.log:24601:Feb  8 09:25:50 combo unix_chkpwd[4309]: check pass; user unknown
+datos/raw/loghub/Linux.log:24604:Feb  8 09:25:50 combo unix_chkpwd[4311]: check pass; user unknown
+datos/raw/loghub/Linux.log:24606:Feb  8 09:25:50 combo unix_chkpwd[4313]: check pass; user unknown
+datos/raw/loghub/Linux.log:24608:Feb  8 09:25:55 combo unix_chkpwd[4320]: check pass; user unknown
+datos/raw/loghub/Linux.log:24610:Feb  8 09:25:58 combo unix_chkpwd[4325]: check pass; user unknown
+datos/raw/loghub/Linux.log:24612:Feb  8 09:25:58 combo unix_chkpwd[4326]: check pass; user unknown
+datos/raw/loghub/Linux.log:24614:Feb  8 09:25:59 combo unix_chkpwd[4328]: check pass; user unknown
+datos/raw/loghub/Linux.log:24616:Feb  8 09:26:00 combo unix_chkpwd[4329]: check pass; user unknown
+datos/raw/loghub/Linux.log:24618:Feb  8 09:26:03 combo unix_chkpwd[4332]: check pass; user unknown
+datos/raw/loghub/Linux.log:24620:Feb  8 09:26:06 combo unix_chkpwd[4333]: check pass; user unknown
+datos/raw/loghub/Linux.log:24622:Feb  8 09:26:06 combo unix_chkpwd[4334]: check pass; user unknown
+datos/raw/loghub/Linux.log:24624:Feb  8 09:26:08 combo unix_chkpwd[4335]: check pass; user unknown
+datos/raw/loghub/Linux.log:24626:Feb  8 09:26:08 combo unix_chkpwd[4336]: check pass; user unknown
+datos/raw/loghub/Linux.log:24628:Feb  8 09:26:11 combo unix_chkpwd[4337]: check pass; user unknown
+datos/raw/loghub/Linux.log:24630:Feb  8 09:26:15 combo unix_chkpwd[4338]: check pass; user unknown
+datos/raw/loghub/Linux.log:24694:Feb 10 07:43:21 combo unix_chkpwd[4569]: check pass; user unknown
+datos/raw/loghub/Linux.log:24696:Feb 10 07:43:21 combo unix_chkpwd[4571]: check pass; user unknown
+datos/raw/loghub/Linux.log:24698:Feb 10 07:43:21 combo unix_chkpwd[4567]: check pass; user unknown
+datos/raw/loghub/Linux.log:24700:Feb 10 07:43:21 combo unix_chkpwd[4568]: check pass; user unknown
+datos/raw/loghub/Linux.log:24702:Feb 10 07:43:21 combo unix_chkpwd[4576]: check pass; user unknown
+datos/raw/loghub/Linux.log:24703:Feb 10 07:43:21 combo unix_chkpwd[4575]: check pass; user unknown
+datos/raw/loghub/Linux.log:24704:Feb 10 07:43:21 combo unix_chkpwd[4574]: check pass; user unknown
+datos/raw/loghub/Linux.log:24705:Feb 10 07:43:21 combo unix_chkpwd[4573]: check pass; user unknown
+datos/raw/loghub/Linux.log:24706:Feb 10 07:43:21 combo unix_chkpwd[4572]: check pass; user unknown
+datos/raw/loghub/Linux.log:24707:Feb 10 07:43:21 combo unix_chkpwd[4570]: check pass; user unknown
+datos/raw/loghub/Linux.log:24895:Feb 13 03:57:50 combo unix_chkpwd[4798]: check pass; user unknown
+datos/raw/loghub/Linux.log:24938:Feb 14 01:42:18 combo unix_chkpwd[4911]: check pass; user unknown
+datos/raw/loghub/Linux.log:24940:Feb 14 01:42:18 combo unix_chkpwd[4905]: check pass; user unknown
+datos/raw/loghub/Linux.log:24942:Feb 14 01:42:18 combo unix_chkpwd[4906]: check pass; user unknown
+datos/raw/loghub/Linux.log:24944:Feb 14 01:42:18 combo unix_chkpwd[4907]: check pass; user unknown
+datos/raw/loghub/Linux.log:24946:Feb 14 01:42:18 combo unix_chkpwd[4909]: check pass; user unknown
+datos/raw/loghub/Linux.log:24948:Feb 14 01:42:18 combo unix_chkpwd[4913]: check pass; user unknown
+datos/raw/loghub/Linux.log:24950:Feb 14 01:42:18 combo unix_chkpwd[4912]: check pass; user unknown
+datos/raw/loghub/Linux.log:24951:Feb 14 01:42:18 combo unix_chkpwd[4910]: check pass; user unknown
+datos/raw/loghub/Linux.log:24952:Feb 14 01:42:18 combo unix_chkpwd[4914]: check pass; user unknown
+datos/raw/loghub/Linux.log:24953:Feb 14 01:42:18 combo unix_chkpwd[4908]: check pass; user unknown
+datos/raw/loghub/Linux.log:24979:Feb 15 17:50:33 combo unix_chkpwd[5026]: check pass; user unknown
+datos/raw/loghub/Linux.log:25094:Feb 18 06:10:07 combo unix_chkpwd[5314]: check pass; user unknown
+datos/raw/loghub/Linux.log:25117:Feb 19 11:29:53 combo unix_chkpwd[5395]: check pass; user unknown
+datos/raw/loghub/Linux.log:25119:Feb 19 11:29:53 combo unix_chkpwd[5393]: check pass; user unknown
+datos/raw/loghub/Linux.log:25121:Feb 19 11:29:53 combo unix_chkpwd[5392]: check pass; user unknown
+datos/raw/loghub/Linux.log:25123:Feb 19 11:29:53 combo unix_chkpwd[5394]: check pass; user unknown
+datos/raw/loghub/Linux.log:25125:Feb 19 11:29:53 combo unix_chkpwd[5396]: check pass; user unknown
+datos/raw/loghub/Linux.log:25127:Feb 19 11:29:54 combo unix_chkpwd[5397]: check pass; user unknown
+datos/raw/loghub/Linux.log:25129:Feb 19 11:29:54 combo unix_chkpwd[5398]: check pass; user unknown
+datos/raw/loghub/Linux.log:25131:Feb 19 11:29:54 combo unix_chkpwd[5399]: check pass; user unknown
+datos/raw/loghub/Linux.log:25133:Feb 19 11:29:55 combo unix_chkpwd[5400]: check pass; user unknown
+datos/raw/loghub/Linux.log:25135:Feb 19 11:29:58 combo unix_chkpwd[5401]: check pass; user unknown
+datos/raw/loghub/Linux.log:25176:Feb 20 12:14:13 combo unix_chkpwd[5702]: check pass; user unknown
+datos/raw/loghub/Linux.log:25178:Feb 20 12:14:14 combo unix_chkpwd[5703]: check pass; user unknown
+datos/raw/loghub/Linux.log:25180:Feb 20 12:14:15 combo unix_chkpwd[5706]: check pass; user unknown
+datos/raw/loghub/Linux.log:25182:Feb 20 12:14:17 combo unix_chkpwd[5708]: check pass; user unknown
+datos/raw/loghub/Linux.log:25184:Feb 20 12:14:18 combo unix_chkpwd[5711]: check pass; user unknown
+datos/raw/loghub/Linux.log:25186:Feb 20 12:14:18 combo unix_chkpwd[5712]: check pass; user unknown
+datos/raw/loghub/Linux.log:25188:Feb 20 12:14:23 combo unix_chkpwd[5724]: check pass; user unknown
+datos/raw/loghub/Linux.log:25190:Feb 20 12:14:23 combo unix_chkpwd[5725]: check pass; user unknown
+datos/raw/loghub/Linux.log:25192:Feb 20 12:14:24 combo unix_chkpwd[5726]: check pass; user unknown
+datos/raw/loghub/Linux.log:25194:Feb 20 12:14:28 combo unix_chkpwd[5727]: check pass; user unknown
+datos/raw/loghub/Linux.log:25196:Feb 20 12:14:29 combo unix_chkpwd[5728]: check pass; user unknown
+datos/raw/loghub/Linux.log:25198:Feb 20 12:14:29 combo unix_chkpwd[5729]: check pass; user unknown
+datos/raw/loghub/Linux.log:25200:Feb 20 12:14:30 combo unix_chkpwd[5730]: check pass; user unknown
+datos/raw/loghub/Linux.log:25202:Feb 20 12:14:30 combo unix_chkpwd[5731]: check pass; user unknown
+datos/raw/loghub/Linux.log:25204:Feb 20 12:14:31 combo unix_chkpwd[5732]: check pass; user unknown
+datos/raw/loghub/Linux.log:25206:Feb 20 12:14:32 combo unix_chkpwd[5733]: check pass; user unknown
+datos/raw/loghub/Linux.log:25280:Feb 23 13:54:46 combo unix_chkpwd[6096]: check pass; user unknown
+datos/raw/loghub/Linux.log:25282:Feb 23 13:54:47 combo unix_chkpwd[6097]: check pass; user unknown
+datos/raw/loghub/Linux.log:25284:Feb 23 13:54:47 combo unix_chkpwd[6098]: check pass; user unknown
+datos/raw/loghub/Linux.log:25285:Feb 23 13:54:47 combo unix_chkpwd[6099]: check pass; user unknown
+datos/raw/loghub/Linux.log:25288:Feb 23 13:54:47 combo unix_chkpwd[6100]: check pass; user unknown
+datos/raw/loghub/Linux.log:25290:Feb 23 13:54:47 combo unix_chkpwd[6101]: check pass; user unknown
+datos/raw/loghub/Linux.log:25292:Feb 23 13:54:49 combo unix_chkpwd[6102]: check pass; user unknown
+datos/raw/loghub/Linux.log:25294:Feb 23 13:54:50 combo unix_chkpwd[6103]: check pass; user unknown
+datos/raw/loghub/Linux.log:25296:Feb 23 13:54:50 combo unix_chkpwd[6104]: check pass; user unknown
+datos/raw/loghub/Linux.log:25298:Feb 23 13:54:51 combo unix_chkpwd[6105]: check pass; user unknown
+datos/raw/loghub/Linux.log:25300:Feb 23 18:10:47 combo unix_chkpwd[6126]: check pass; user unknown
+datos/raw/loghub/Linux.log:25302:Feb 23 18:10:47 combo unix_chkpwd[6127]: check pass; user unknown
+datos/raw/loghub/Linux.log:25304:Feb 23 18:10:47 combo unix_chkpwd[6128]: check pass; user unknown
+datos/raw/loghub/Linux.log:25306:Feb 23 18:10:48 combo unix_chkpwd[6129]: check pass; user unknown
+datos/raw/loghub/Linux.log:25308:Feb 23 18:10:48 combo unix_chkpwd[6130]: check pass; user unknown
+datos/raw/loghub/Linux.log:25310:Feb 23 18:10:48 combo unix_chkpwd[6131]: check pass; user unknown
+datos/raw/loghub/Linux.log:25312:Feb 23 18:10:48 combo unix_chkpwd[6132]: check pass; user unknown
+datos/raw/loghub/Linux.log:25314:Feb 23 18:10:48 combo unix_chkpwd[6133]: check pass; user unknown
+datos/raw/loghub/Linux.log:25316:Feb 23 18:10:48 combo unix_chkpwd[6134]: check pass; user unknown
+datos/raw/loghub/Linux.log:25318:Feb 23 18:10:48 combo unix_chkpwd[6135]: check pass; user unknown
+datos/raw/loghub/Linux.log:25379:Feb 24 15:43:45 combo unix_chkpwd[6314]: check pass; user unknown
+datos/raw/loghub/Linux.log:25381:Feb 24 15:43:45 combo unix_chkpwd[6317]: check pass; user unknown
+datos/raw/loghub/Linux.log:25383:Feb 24 15:43:45 combo unix_chkpwd[6310]: check pass; user unknown
+datos/raw/loghub/Linux.log:25385:Feb 24 15:43:45 combo unix_chkpwd[6311]: check pass; user unknown
+datos/raw/loghub/Linux.log:25387:Feb 24 15:43:45 combo unix_chkpwd[6312]: check pass; user unknown
+datos/raw/loghub/Linux.log:25389:Feb 24 15:43:45 combo unix_chkpwd[6316]: check pass; user unknown
+datos/raw/loghub/Linux.log:25391:Feb 24 15:43:45 combo unix_chkpwd[6313]: check pass; user unknown
+datos/raw/loghub/Linux.log:25393:Feb 24 15:43:45 combo unix_chkpwd[6319]: check pass; user unknown
+datos/raw/loghub/Linux.log:25394:Feb 24 15:43:45 combo unix_chkpwd[6315]: check pass; user unknown
+datos/raw/loghub/Linux.log:25396:Feb 24 15:43:45 combo unix_chkpwd[6318]: check pass; user unknown
+datos/raw/loghub/Linux.log:25431:Feb 25 12:44:54 combo unix_chkpwd[6481]: check pass; user unknown
+datos/raw/loghub/Linux.log:25433:Feb 25 12:44:54 combo unix_chkpwd[6482]: check pass; user unknown
+datos/raw/loghub/Linux.log:25435:Feb 25 12:44:54 combo unix_chkpwd[6483]: check pass; user unknown
+datos/raw/loghub/Linux.log:25437:Feb 25 12:44:54 combo unix_chkpwd[6484]: check pass; user unknown
+datos/raw/loghub/Linux.log:25439:Feb 25 12:44:54 combo unix_chkpwd[6485]: check pass; user unknown
+datos/raw/loghub/Linux.log:25549:Feb 27 06:47:17 combo unix_chkpwd[6678]: check pass; user unknown
+datos/raw/loghub/Linux.log:25551:Feb 27 06:47:17 combo unix_chkpwd[6679]: check pass; user unknown
+datos/raw/loghub/Linux.log:25553:Feb 27 06:47:22 combo unix_chkpwd[6680]: check pass; user unknown
+datos/raw/loghub/Linux.log:25555:Feb 27 06:47:22 combo unix_chkpwd[6681]: check pass; user unknown
+Binary file datos/raw/movielens/ml-latest-small.zip matches
+datos/raw/movielens/ml-latest-small/movies.csv:275:314,"Secret of Roan Inish, The (1994)",Children|Drama|Fantasy|Mystery
+datos/raw/movielens/ml-latest-small/movies.csv:466:531,"Secret Garden, The (1993)",Children|Drama
+datos/raw/movielens/ml-latest-small/movies.csv:530:617,"Flower of My Secret, The (La flor de mi secreto) (1995)",Comedy|Drama
+datos/raw/movielens/ml-latest-small/movies.csv:797:1040,"Secret Agent, The (1996)",Drama
+datos/raw/movielens/ml-latest-small/movies.csv:798:1041,Secrets & Lies (1996),Drama
+datos/raw/movielens/ml-latest-small/movies.csv:1599:2139,"Secret of NIMH, The (1982)",Adventure|Animation|Children|Drama
+datos/raw/movielens/ml-latest-small/movies.csv:1659:2211,Secret Agent (1936),Thriller
+datos/raw/movielens/ml-latest-small/movies.csv:2542:3401,Baby... Secret of the Lost Legend (1985),Adventure|Sci-Fi
+datos/raw/movielens/ml-latest-small/movies.csv:2573:3439,Teenage Mutant Ninja Turtles II: The Secret of the Ooze (1991),Action|Children|Fantasy
+datos/raw/movielens/ml-latest-small/movies.csv:2630:3514,Joe Gould's Secret (2000),Drama
+datos/raw/movielens/ml-latest-small/movies.csv:2710:3633,On Her Majesty's Secret Service (1969),Action|Adventure|Romance|Thriller
+datos/raw/movielens/ml-latest-small/movies.csv:3853:5415,Divine Secrets of the Ya-Ya Sisterhood (2002),Comedy|Drama
+datos/raw/movielens/ml-latest-small/movies.csv:3915:5500,Top Secret! (1984),Comedy
+datos/raw/movielens/ml-latest-small/movies.csv:3924:5512,Secret Ballot (Raye makhfi) (2001),Comedy
+datos/raw/movielens/ml-latest-small/movies.csv:3983:5614,"His Secret Life (a.k.a. Ignorant Fairies, The) (Fate ignoranti, Le) (2001)",Drama|Romance
+datos/raw/movielens/ml-latest-small/movies.csv:3985:5617,Secretary (2002),Comedy|Drama|Romance
+datos/raw/movielens/ml-latest-small/movies.csv:4078:5816,Harry Potter and the Chamber of Secrets (2002),Adventure|Fantasy
+datos/raw/movielens/ml-latest-small/movies.csv:4189:6036,Secret Admirer (1985),Comedy|Romance
+datos/raw/movielens/ml-latest-small/movies.csv:4193:6042,Blind Spot: Hitler's Secretary (Im toten Winkel - Hitlers Sekretärin) (2002),Documentary
+datos/raw/movielens/ml-latest-small/movies.csv:4222:6125,"Secret Policeman's Other Ball, The (1982)",Comedy|Documentary|Musical
+datos/raw/movielens/ml-latest-small/movies.csv:4467:6592,"Secret Lives of Dentists, The (2002)",Drama
+datos/raw/movielens/ml-latest-small/movies.csv:4717:7033,"Secret of My Succe$s, The (a.k.a. The Secret of My Success) (1987)",Comedy|Romance
+datos/raw/movielens/ml-latest-small/movies.csv:4904:7347,Secret Window (2004),Mystery|Thriller
+datos/raw/movielens/ml-latest-small/movies.csv:5030:7826,"Secret Life of Walter Mitty, The (1947)",Comedy|Romance|Thriller
+datos/raw/movielens/ml-latest-small/movies.csv:5260:8632,Secret Society (2002),Comedy
+datos/raw/movielens/ml-latest-small/movies.csv:5298:8773,Sherlock Holmes and the Secret Weapon (1942),Crime|Mystery|Thriller
+datos/raw/movielens/ml-latest-small/movies.csv:6189:44931,Secrets of a Soul (Geheimnisse einer Seele) (1926),Drama
+datos/raw/movielens/ml-latest-small/movies.csv:6264:47202,"Secret Life of Words, The (2005)",Drama|Romance
+datos/raw/movielens/ml-latest-small/movies.csv:6649:56775,National Treasure: Book of Secrets (2007),Action|Adventure
+datos/raw/movielens/ml-latest-small/movies.csv:6871:62553,"Secret Life of Bees, The (2008)",Drama
+datos/raw/movielens/ml-latest-small/movies.csv:6996:67295,Kung Fu Panda: Secrets of the Furious Five (2008),Action|Animation|Children|Comedy
+datos/raw/movielens/ml-latest-small/movies.csv:7120:71033,"Secret in Their Eyes, The (El secreto de sus ojos) (2009)",Crime|Drama|Mystery|Romance|Thriller
+datos/raw/movielens/ml-latest-small/movies.csv:7266:74553,"Secret of Kells, The (2009)",Animation|Fantasy
+datos/raw/movielens/ml-latest-small/movies.csv:7431:80839,Secretariat (2010),Adventure|Drama
+datos/raw/movielens/ml-latest-small/movies.csv:7501:83132,"Secret World of Arrietty, The (Kari-gurashi no Arietti) (2010)",Animation|Children|Fantasy
+datos/raw/movielens/ml-latest-small/movies.csv:8314:106918,"Secret Life of Walter Mitty, The (2013)",Adventure|Comedy|Drama
+datos/raw/movielens/ml-latest-small/movies.csv:8638:119145,Kingsman: The Secret Service (2015),Action|Adventure|Comedy|Crime
+datos/raw/movielens/ml-latest-small/movies.csv:8640:119155,Night at the Museum: Secret of the Tomb (2014),Adventure|Children|Comedy|Fantasy
+datos/raw/movielens/ml-latest-small/movies.csv:8912:135436,The Secret Life of Pets (2016),Animation|Comedy
+datos/raw/movielens/ml-latest-small/movies.csv:8948:136556,Kung Fu Panda: Secrets of the Masters (2011),Animation|Children
+datos/raw/movielens/ml-latest-small/movies.csv:9021:140525,Secret in Their Eyes (2015),Crime|Drama|Mystery
+datos/raw/movielens/ml-latest-small/movies.csv:9030:140850,Every Secret Thing (2014),Crime|Drama|Mystery|Thriller
+datos/raw/movielens/ml-latest-small/movies.csv:9200:150993,Anacleto: Agente secreto (2015),Action|Comedy
+datos/raw/movielens/ml-latest-small/tags.csv:297:62,115149,secret society,1528152258
+datos/raw/movielens/ml-latest-small/tags.csv:384:62,168248,secret society,1528152282
+datos/raw/movielens/ml-latest-small/tags.csv:838:424,3176,secrets,1457845045
+Binary file datos/raw/newsgroups/20_newsgroups.tar.gz matches
+Binary file datos/raw/newsgroups/twenty_newsgroups.zip matches
+Binary file datos/raw/retail/online_retail_II.xlsx matches
+Binary file datos/raw/taxi/taxi_zones/taxi_zones/taxi_zones.shp matches
+Binary file datos/raw/taxi/yellow_tripdata_2024-01.parquet matches
+Binary file datos/raw/taxi/yellow_tripdata_2024-02.parquet matches
+Binary file datos/raw/taxi/yellow_tripdata_2024-03.parquet matches
+Binary file datos/raw/taxi/yellow_tripdata_2024-04.parquet matches
+Binary file datos/raw/taxi/yellow_tripdata_2024-05.parquet matches
+Binary file datos/raw/taxi/yellow_tripdata_2024-06.parquet matches
+Binary file datos/raw/taxi/yellow_tripdata_2024-07.parquet matches
+Binary file datos/raw/taxi/yellow_tripdata_2024-08.parquet matches
+Binary file datos/raw/taxi/yellow_tripdata_2024-09.parquet matches
+Binary file datos/raw/taxi/yellow_tripdata_2024-10.parquet matches
+Binary file datos/raw/taxi/yellow_tripdata_2024-11.parquet matches
+Binary file datos/raw/taxi/yellow_tripdata_2024-12.parquet matches
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:1305:489561,84466,TOP SECRET PEN SET,6,2009-12-01T12:57:00.000Z,1.25,14654,United Kingdom,Year 2009-2010,0,7.5,2009,12,1,12
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:2283:489597,84466,TOP SECRET PEN SET,3,2009-12-01T14:28:00.000Z,2.57,,United Kingdom,Year 2009-2010,0,7.709999999999999,2009,12,1,14
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:3982:489791,84466,TOP SECRET PEN SET,1,2009-12-02T12:06:00.000Z,1.25,15542,United Kingdom,Year 2009-2010,0,1.25,2009,12,2,12
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:3990:489791,84466,TOP SECRET PEN SET,1,2009-12-02T12:06:00.000Z,1.25,15542,United Kingdom,Year 2009-2010,0,1.25,2009,12,2,12
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:4231:489802,84466,TOP SECRET PEN SET,1,2009-12-02T12:32:00.000Z,1.25,15581,United Kingdom,Year 2009-2010,0,1.25,2009,12,2,12
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:5006:489856,84466,TOP SECRET PEN SET,1,2009-12-02T14:36:00.000Z,2.57,,United Kingdom,Year 2009-2010,0,2.57,2009,12,2,14
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:5563:489857,84466,TOP SECRET PEN SET,1,2009-12-02T14:43:00.000Z,2.57,,United Kingdom,Year 2009-2010,0,2.57,2009,12,2,14
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:7363:490024,84466,TOP SECRET PEN SET,1,2009-12-03T12:40:00.000Z,1.25,14606,United Kingdom,Year 2009-2010,0,1.25,2009,12,3,12
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:8241:490074,84466,TOP SECRET PEN SET,4,2009-12-03T14:39:00.000Z,2.57,,United Kingdom,Year 2009-2010,0,10.28,2009,12,3,14
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:9850:490149,84466,TOP SECRET PEN SET,2,2009-12-04T09:43:00.000Z,2.57,,United Kingdom,Year 2009-2010,0,5.14,2009,12,4,9
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:10944:490285,84466,TOP SECRET PEN SET,72,2009-12-04T12:59:00.000Z,0.95,16656,United Kingdom,Year 2009-2010,0,68.39999999999999,2009,12,4,12
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:11315:490300,84466,TOP SECRET PEN SET,2,2009-12-04T14:19:00.000Z,1.25,12970,United Kingdom,Year 2009-2010,0,2.5,2009,12,4,14
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:11625:490312,84466,TOP SECRET PEN SET,5,2009-12-04T15:16:00.000Z,1.25,17961,United Kingdom,Year 2009-2010,0,6.25,2009,12,4,15
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:11690:490323,84466,TOP SECRET PEN SET,1,2009-12-04T15:27:00.000Z,1.25,14087,United Kingdom,Year 2009-2010,0,1.25,2009,12,4,15
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:13162:C490469,84466,TOP SECRET PEN SET,-1,2009-12-06T12:23:00.000Z,1.25,16395,United Kingdom,Year 2009-2010,1,-1.25,2009,12,6,12
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:13323:490474,84466,TOP SECRET PEN SET,12,2009-12-06T12:34:00.000Z,1.25,13373,United Kingdom,Year 2009-2010,0,15,2009,12,6,12
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:15543:490693,84466,TOP SECRET PEN SET,2,2009-12-07T13:59:00.000Z,1.25,14670,United Kingdom,Year 2009-2010,0,2.5,2009,12,7,13
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:16444:490741,84466,TOP SECRET PEN SET,4,2009-12-07T17:56:00.000Z,2.57,,United Kingdom,Year 2009-2010,0,10.28,2009,12,7,17
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:17160:490745,84466,TOP SECRET PEN SET,2,2009-12-07T18:02:00.000Z,2.57,,United Kingdom,Year 2009-2010,0,5.14,2009,12,7,18
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:19010:490963,84466,TOP SECRET PEN SET,2,2009-12-08T15:49:00.000Z,2.57,,United Kingdom,Year 2009-2010,0,5.14,2009,12,8,15
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:20140:491041,84466,TOP SECRET PEN SET,2,2009-12-09T09:42:00.000Z,2.57,,United Kingdom,Year 2009-2010,0,5.14,2009,12,9,9
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:20396:491043,84466,TOP SECRET PEN SET,2,2009-12-09T09:51:00.000Z,2.57,,United Kingdom,Year 2009-2010,0,5.14,2009,12,9,9
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:22717:491155,84466,TOP SECRET PEN SET,2,2009-12-10T09:49:00.000Z,2.57,,United Kingdom,Year 2009-2010,0,5.14,2009,12,10,9
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:23561:491209,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,1,2009-12-10T14:19:00.000Z,3.75,15573,United Kingdom,Year 2009-2010,0,3.75,2009,12,10,14
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:24767:491435,84466,TOP SECRET PEN SET,2,2009-12-11T10:10:00.000Z,1.25,14606,United Kingdom,Year 2009-2010,0,2.5,2009,12,11,10
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:26679:491666,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,12,2009-12-13T11:34:00.000Z,3.75,13026,United Kingdom,Year 2009-2010,0,45,2009,12,13,11
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:26788:491671,84466,TOP SECRET PEN SET,4,2009-12-13T11:46:00.000Z,1.25,14161,United Kingdom,Year 2009-2010,0,5,2009,12,13,11
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:27136:491688,84466,TOP SECRET PEN SET,2,2009-12-13T13:03:00.000Z,1.25,14606,United Kingdom,Year 2009-2010,0,2.5,2009,12,13,13
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:28737:491804,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,1,2009-12-14T13:09:00.000Z,3.75,15920,United Kingdom,Year 2009-2010,0,3.75,2009,12,14,13
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:29689:491935,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,2,2009-12-14T15:38:00.000Z,3.75,16125,United Kingdom,Year 2009-2010,0,7.5,2009,12,14,15
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:29820:491951,84466,TOP SECRET PEN SET,7,2009-12-14T15:51:00.000Z,1.25,13206,United Kingdom,Year 2009-2010,0,8.75,2009,12,14,15
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:30454:491966,84466,TOP SECRET PEN SET,1,2009-12-14T17:16:00.000Z,2.57,,United Kingdom,Year 2009-2010,0,2.57,2009,12,14,17
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:30968:491969,84466,TOP SECRET PEN SET,1,2009-12-14T17:57:00.000Z,2.57,,United Kingdom,Year 2009-2010,0,2.57,2009,12,14,17
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:31950:491971,84466,TOP SECRET PEN SET,1,2009-12-14T18:37:00.000Z,2.57,,United Kingdom,Year 2009-2010,0,2.57,2009,12,14,18
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:33503:492209,84466,TOP SECRET PEN SET,1,2009-12-15T16:40:00.000Z,1.25,15768,United Kingdom,Year 2009-2010,0,1.25,2009,12,15,16
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:33710:492226,84466,TOP SECRET PEN SET,1,2009-12-15T18:33:00.000Z,2.57,,United Kingdom,Year 2009-2010,0,2.57,2009,12,15,18
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:34938:492303,84466,TOP SECRET PEN SET,1,2009-12-16T11:57:00.000Z,2.57,,United Kingdom,Year 2009-2010,0,2.57,2009,12,16,11
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:36239:492414,84466,TOP SECRET PEN SET,3,2009-12-16T17:01:00.000Z,2.57,,United Kingdom,Year 2009-2010,0,7.709999999999999,2009,12,16,17
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:37264:492425,84466,TOP SECRET PEN SET,3,2009-12-16T17:58:00.000Z,2.57,,United Kingdom,Year 2009-2010,0,7.709999999999999,2009,12,16,17
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:37543:492440,84466,TOP SECRET PEN SET,36,2009-12-17T10:52:00.000Z,1.25,13266,United Kingdom,Year 2009-2010,0,45,2009,12,17,10
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:38725:492594,84466,TOP SECRET PEN SET,12,2009-12-17T15:46:00.000Z,1.25,17631,United Kingdom,Year 2009-2010,0,15,2009,12,17,15
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:40774:492782,84466,TOP SECRET PEN SET,1,2009-12-18T17:06:00.000Z,2.57,,United Kingdom,Year 2009-2010,0,2.57,2009,12,18,17
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:41189:492783,84466,TOP SECRET PEN SET,1,2009-12-18T17:15:00.000Z,2.57,,United Kingdom,Year 2009-2010,0,2.57,2009,12,18,17
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:41473:492798,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,3,2009-12-20T11:25:00.000Z,3.75,16011,United Kingdom,Year 2009-2010,0,11.25,2009,12,20,11
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:41589:492804,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,2,2009-12-20T12:10:00.000Z,3.75,15456,United Kingdom,Year 2009-2010,0,7.5,2009,12,20,12
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:43005:493074,84466,TOP SECRET PEN SET,1,2009-12-22T09:45:00.000Z,2.57,,United Kingdom,Year 2009-2010,0,2.57,2009,12,22,9
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:43867:493257,84466,TOP SECRET PEN SET,216,2009-12-22T14:15:00.000Z,0.95,14063,United Kingdom,Year 2009-2010,0,205.2,2009,12,22,14
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:43989:493260,84466,TOP SECRET PEN SET,2,2009-12-22T14:31:00.000Z,2.57,,United Kingdom,Year 2009-2010,0,5.14,2009,12,22,14
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:44291:493265,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,1,2009-12-22T15:05:00.000Z,7.78,,United Kingdom,Year 2009-2010,0,7.78,2009,12,22,15
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:45658:493446,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,1,2010-01-04T14:00:00.000Z,3.75,17807,United Kingdom,Year 2009-2010,0,3.75,2010,1,4,14
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:47080:493759,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,3,2010-01-06T13:56:00.000Z,3.75,17965,United Kingdom,Year 2009-2010,0,11.25,2010,1,6,13
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:51657:494128,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,6,2010-01-11T13:11:00.000Z,3.75,17740,United Kingdom,Year 2009-2010,0,22.5,2010,1,11,13
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:53042:494239,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,1,2010-01-12T15:48:00.000Z,3.75,14081,United Kingdom,Year 2009-2010,0,3.75,2010,1,12,15
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:56198:494456,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,6,2010-01-14T14:10:00.000Z,3.75,13233,United Kingdom,Year 2009-2010,0,22.5,2010,1,14,14
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:56872:C494492,84466,TOP SECRET PEN SET,-4,2010-01-14T17:21:00.000Z,1.25,12712,Germany,Year 2009-2010,1,-5,2010,1,14,17
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:57567:494594,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,6,2010-01-15T12:14:00.000Z,3.75,15771,United Kingdom,Year 2009-2010,0,22.5,2010,1,15,12
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:58128:494640,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,1,2010-01-17T11:31:00.000Z,3.75,17801,United Kingdom,Year 2009-2010,0,3.75,2010,1,17,11
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:58264:494644,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,2,2010-01-17T12:12:00.000Z,3.75,16595,United Kingdom,Year 2009-2010,0,7.5,2010,1,17,12
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:60704:494797,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,1,2010-01-18T14:23:00.000Z,3.75,18036,United Kingdom,Year 2009-2010,0,3.75,2010,1,18,14
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:62952:494966,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,5,2010-01-20T11:01:00.000Z,3.75,14680,United Kingdom,Year 2009-2010,0,18.75,2010,1,20,11
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:63351:495016,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,1,2010-01-20T13:10:00.000Z,3.75,14649,United Kingdom,Year 2009-2010,0,3.75,2010,1,20,13
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:63499:495029,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,1,2010-01-20T14:03:00.000Z,3.75,16085,United Kingdom,Year 2009-2010,0,3.75,2010,1,20,14
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:65215:495225,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,1,2010-01-21T17:43:00.000Z,3.75,17180,United Kingdom,Year 2009-2010,0,3.75,2010,1,21,17
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:66526:495331,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,2,2010-01-22T16:28:00.000Z,3.75,17799,United Kingdom,Year 2009-2010,0,7.5,2010,1,22,16
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:69335:495531,84466,TOP SECRET PEN SET,4,2010-01-25T15:23:00.000Z,1.25,14606,United Kingdom,Year 2009-2010,0,5,2010,1,25,15
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:69614:495551,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,4,2010-01-25T16:17:00.000Z,3.75,17085,United Kingdom,Year 2009-2010,0,15,2010,1,25,16
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:71652:495887,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,1,2010-01-27T12:14:00.000Z,3.75,17797,United Kingdom,Year 2009-2010,0,3.75,2010,1,27,12
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:73112:495994,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,2,2010-01-28T11:36:00.000Z,3.75,15563,United Kingdom,Year 2009-2010,0,7.5,2010,1,28,11
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:75918:496313,84466,TOP SECRET PEN SET,1,2010-01-31T12:15:00.000Z,1.25,15013,United Kingdom,Year 2009-2010,0,1.25,2010,1,31,12
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:76882:C496362,84466,TOP SECRET PEN SET,-1,2010-02-01T10:22:00.000Z,1.25,17365,United Kingdom,Year 2009-2010,1,-1.25,2010,2,1,10
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:78898:496578,84466,TOP SECRET PEN SET,24,2010-02-02T13:42:00.000Z,1.25,12748,United Kingdom,Year 2009-2010,0,30,2010,2,2,13
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:81540:496882,84466,TOP SECRET PEN SET,2,2010-02-04T14:13:00.000Z,1.25,15167,United Kingdom,Year 2009-2010,0,2.5,2010,2,4,14
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:84261:497219,84466,TOP SECRET PEN SET,72,2010-02-07T14:39:00.000Z,0.95,16656,United Kingdom,Year 2009-2010,0,68.39999999999999,2010,2,7,14
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:87348:497588,84466,TOP SECRET PEN SET,2,2010-02-10T17:16:00.000Z,1.25,17377,United Kingdom,Year 2009-2010,0,2.5,2010,2,10,17
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:94554:C498295,84466,TOP SECRET PEN SET,-9,2010-02-18T09:04:00.000Z,1.25,17406,United Kingdom,Year 2009-2010,1,-11.25,2010,2,18,9
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:95003:498360,84466,TOP SECRET PEN SET,1,2010-02-18T13:29:00.000Z,1.25,12748,United Kingdom,Year 2009-2010,0,1.25,2010,2,18,13
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:95011:498360,84466,TOP SECRET PEN SET,1,2010-02-18T13:29:00.000Z,1.25,12748,United Kingdom,Year 2009-2010,0,1.25,2010,2,18,13
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:95041:498360,84466,TOP SECRET PEN SET,1,2010-02-18T13:29:00.000Z,1.25,12748,United Kingdom,Year 2009-2010,0,1.25,2010,2,18,13
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:96455:498445,84466,TOP SECRET PEN SET,144,2010-02-19T10:01:00.000Z,0.95,16656,United Kingdom,Year 2009-2010,0,136.79999999999998,2010,2,19,10
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:97601:498554,84466,TOP SECRET PEN SET,12,2010-02-21T11:08:00.000Z,1.25,13761,United Kingdom,Year 2009-2010,0,15,2010,2,21,11
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:103923:499307,84466,TOP SECRET PEN SET,12,2010-02-26T10:10:00.000Z,1.25,15366,United Kingdom,Year 2009-2010,0,15,2010,2,26,10
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:111726:500094,84466,TOP SECRET PEN SET,5,2010-03-04T12:24:00.000Z,1.25,15005,United Kingdom,Year 2009-2010,0,6.25,2010,3,4,12
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:115957:500378,84466,TOP SECRET PEN SET,12,2010-03-08T10:15:00.000Z,1.25,14404,United Kingdom,Year 2009-2010,0,15,2010,3,8,10
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:130266:501806,84466,TOP SECRET PEN SET,24,2010-03-19T14:02:00.000Z,1.25,17673,United Kingdom,Year 2009-2010,0,30,2010,3,19,14
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:131879:501893,84466,TOP SECRET PEN SET,4,2010-03-21T15:03:00.000Z,1.25,15005,United Kingdom,Year 2009-2010,0,5,2010,3,21,15
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:133142:502038,84466,TOP SECRET PEN SET,12,2010-03-22T13:49:00.000Z,1.25,13206,United Kingdom,Year 2009-2010,0,15,2010,3,22,13
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:133946:502102,84466,TOP SECRET PEN SET,72,2010-03-23T09:50:00.000Z,0.95,16656,United Kingdom,Year 2009-2010,0,68.39999999999999,2010,3,23,9
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:135646:502363,84466,TOP SECRET PEN SET,1,2010-03-24T11:19:00.000Z,1.25,14606,United Kingdom,Year 2009-2010,0,1.25,2010,3,24,11
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:143786:503062,84466,TOP SECRET PEN SET,2,2010-03-29T16:48:00.000Z,1.25,14606,United Kingdom,Year 2009-2010,0,2.5,2010,3,29,16
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:146996:503393,84466,TOP SECRET PEN SET,1,2010-03-31T15:14:00.000Z,1.25,,United Kingdom,Year 2009-2010,0,1.25,2010,3,31,15
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:148201:503507,84466,TOP SECRET PEN SET,3,2010-04-01T12:33:00.000Z,1.25,16713,United Kingdom,Year 2009-2010,0,3.75,2010,4,1,12
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:151394:503814,84466,TOP SECRET PEN SET,360,2010-04-07T14:36:00.000Z,0.95,16656,United Kingdom,Year 2009-2010,0,342,2010,4,7,14
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:153426:503951,84466,TOP SECRET PEN SET,12,2010-04-08T15:41:00.000Z,1.25,15062,United Kingdom,Year 2009-2010,0,15,2010,4,8,15
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:158428:C504485,84466,TOP SECRET PEN SET,-34,2010-04-14T10:54:00.000Z,1.25,13266,United Kingdom,Year 2009-2010,1,-42.5,2010,4,14,10
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:158791:C504545,84466,TOP SECRET PEN SET,-24,2010-04-14T12:24:00.000Z,0.95,16656,United Kingdom,Year 2009-2010,1,-22.799999999999997,2010,4,14,12
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:163856:504921,84466,TOP SECRET PEN SET,4,2010-04-19T10:43:00.000Z,2.51,,United Kingdom,Year 2009-2010,0,10.04,2010,4,19,10
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:187234:C507195,84466,TOP SECRET PEN SET,-309,2010-05-06T16:21:00.000Z,0.95,16656,United Kingdom,Year 2009-2010,1,-293.55,2010,5,6,16
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:192102:507622,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,1,2010-05-10T14:28:00.000Z,3.75,17579,United Kingdom,Year 2009-2010,0,3.75,2010,5,10,14
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:192352:507660,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,2,2010-05-10T16:44:00.000Z,3.75,12675,Italy,Year 2009-2010,0,7.5,2010,5,10,16
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:199211:508500,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,2,2010-05-16T15:33:00.000Z,3.75,15272,United Kingdom,Year 2009-2010,0,7.5,2010,5,16,15
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:206714:509389,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,1,2010-05-21T17:19:00.000Z,3.75,13174,United Kingdom,Year 2009-2010,0,3.75,2010,5,21,17
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:216782:510435,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,1,2010-05-30T13:39:00.000Z,3.75,14454,United Kingdom,Year 2009-2010,0,3.75,2010,5,30,13
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:233467:511990,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,1,2010-06-11T15:03:00.000Z,3.75,13601,United Kingdom,Year 2009-2010,0,3.75,2010,6,11,15
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:237809:512425,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,1,2010-06-15T14:42:00.000Z,3.75,14723,United Kingdom,Year 2009-2010,0,3.75,2010,6,15,14
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:246585:513268,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,12,2010-06-23T12:07:00.000Z,3.75,15920,United Kingdom,Year 2009-2010,0,45,2010,6,23,12
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:246586:513268,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,4,2010-06-23T12:07:00.000Z,3.75,15920,United Kingdom,Year 2009-2010,0,15,2010,6,23,12
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:250631:513605,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,1,2010-06-27T11:45:00.000Z,3.75,13230,United Kingdom,Year 2009-2010,0,3.75,2010,6,27,11
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:254954:513972,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,2,2010-06-29T16:13:00.000Z,3.75,15532,United Kingdom,Year 2009-2010,0,7.5,2010,6,29,16
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:270419:515593,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,1,2010-07-13T13:29:00.000Z,3.75,16435,United Kingdom,Year 2009-2010,0,3.75,2010,7,13,13
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:277662:516371,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,2,2010-07-20T10:54:00.000Z,3.75,15002,United Kingdom,Year 2009-2010,0,7.5,2010,7,20,10
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:284807:C517075,84466,TOP SECRET PEN SET,-15,2010-07-26T14:04:00.000Z,0.95,16656,United Kingdom,Year 2009-2010,1,-14.25,2010,7,26,14
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:291092:517739,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,1,2010-08-01T14:40:00.000Z,3.75,13474,United Kingdom,Year 2009-2010,0,3.75,2010,8,1,14
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:314007:519917,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,5,2010-08-22T14:31:00.000Z,3.75,15555,United Kingdom,Year 2009-2010,0,18.75,2010,8,22,14
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:322620:520825,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,2,2010-08-31T12:35:00.000Z,3.75,14433,United Kingdom,Year 2009-2010,0,7.5,2010,8,31,12
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:327134:521345,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,11,2010-09-03T14:02:00.000Z,3.75,16289,United Kingdom,Year 2009-2010,0,41.25,2010,9,3,14
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:327147:C521346,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,-10,2010-09-03T14:07:00.000Z,3.75,16289,United Kingdom,Year 2009-2010,1,-37.5,2010,9,3,14
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:346690:523129,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,2,2010-09-20T13:44:00.000Z,3.75,17841,United Kingdom,Year 2009-2010,0,7.5,2010,9,20,13
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:354309:523867,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,1,2010-09-24T12:43:00.000Z,3.75,13174,United Kingdom,Year 2009-2010,0,3.75,2010,9,24,12
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:358663:524160,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,1,2010-09-27T16:15:00.000Z,3.75,17757,United Kingdom,Year 2009-2010,0,3.75,2010,9,27,16
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:361288:524351,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,1,2010-09-28T16:25:00.000Z,3.75,13554,United Kingdom,Year 2009-2010,0,3.75,2010,9,28,16
+salidas/retail/queries/mongodb/csv/online_retail_ii_completo.csv:383411:526234,72789,BASKET/8 SCENTED LOVE TOKEN CANDLES,1,2010-10-10T16:01:00.000Z,3.75,18078,United Kingdom,Year 2009-2010,0,3.75,2010,10,10,16
+src/python/cargar_taxi_postgresql_optimizado.py:87:    "password": "CursoIA_2026",
+src/python/compara_bbdd.py:20:MARIADB_PASSWORD = os.getenv("MARIADB_PASSWORD") or getpass.getpass(
+src/python/compara_bbdd.py:28:POSTGRES_PASSWORD = os.getenv("PGPASSWORD") or getpass.getpass(
+src/python/compara_bbdd.py:36:    f"mysql+pymysql://{MARIADB_USER}:{MARIADB_PASSWORD}"
+src/python/compara_bbdd.py:41:    f"postgresql+psycopg2://{POSTGRES_USER}:{POSTGRES_PASSWORD}"
+src/python/migrar_curso_ia_postgresql_a_mongodb.py:55:    "password": os.getenv("PGPASSWORD", ""),
+src/python/retail_postgresql.py:294:PG_PASSWORD = os.getenv("PG_PASSWORD") or getpass(
+src/python/retail_postgresql.py:301:    password=PG_PASSWORD,
+src/r/analisis_taxi_postgresql.R:67:password <- Sys.getenv("PGPASSWORD")
+src/r/analisis_taxi_postgresql.R:69:if (password == "") {
+src/r/analisis_taxi_postgresql.R:70:  stop("ERROR: debes definir PGPASSWORD antes de ejecutar este script")
+src/r/analisis_taxi_postgresql.R:139:  password = password
+src/r/retail_mariadb.R:415:  password = {
+src/r/retail_mariadb.R:416:    mariadb_password <- Sys.getenv("MARIADB_PASSWORD")
+src/r/retail_mariadb.R:418:    if (mariadb_password == "") {
+src/r/retail_mariadb.R:419:        stop("ERROR: debes definir MARIADB_PASSWORD antes de ejecutar este script")
+src/r/retail_mariadb.R:422:    mariadb_password
+src/shell/ejecutar_taxi_completo.sh:75:: "${PGPASSWORD:?ERROR: debes definir PGPASSWORD antes de ejecutar este script}"
+src/shell/ejecutar_taxi_completo.sh:80:export PG_DSN="postgresql+psycopg2://${PGUSER}:${PGPASSWORD}@${PGHOST}:${PGPORT}/${PGDATABASE}"
+
+============================================================
+20. ARCHIVOS GRANDES
+============================================================
+131M|./datos/processed/retail/online_retail_ii_procesado.csv
+
+============================================================
+FIN DE LA AUDITORIA
+============================================================

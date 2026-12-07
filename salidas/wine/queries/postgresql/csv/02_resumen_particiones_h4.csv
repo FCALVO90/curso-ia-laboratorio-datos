@@ -1,0 +1,4 @@
+particion,filas,porcentaje,wine_id_unicos,grupos_unicos,quality_media,quality_mediana,quality_std,quality_min,quality_max,vino_red,vino_white
+train,4543,69.9246,4543,3725,5.819282,6.000000,0.873131,3,9,1115,3428
+validation,985,15.1608,985,800,5.808122,6.000000,0.874628,3,9,251,734
+test,969,14.9146,969,795,5.824561,6.000000,0.873257,3,9,233,736

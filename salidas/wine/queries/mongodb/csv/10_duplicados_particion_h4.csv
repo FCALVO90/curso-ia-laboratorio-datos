@@ -1,0 +1,4 @@
+particion,filas,grupos_unicos,duplicados_adicionales
+train,4543,3725,818
+validation,985,800,185
+test,969,795,174

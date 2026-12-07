@@ -1,0 +1,10 @@
+columna,nulos,porcentaje,unicos,tipo
+sex,11,3.2,2,str
+bill_length_mm,2,0.58,164,float64
+body_mass_g,2,0.58,94,float64
+bill_depth_mm,2,0.58,80,float64
+flipper_length_mm,2,0.58,55,float64
+penguin_id,0,0.0,344,int64
+species,0,0.0,3,str
+island,0,0.0,3,str
+year,0,0.0,3,int64

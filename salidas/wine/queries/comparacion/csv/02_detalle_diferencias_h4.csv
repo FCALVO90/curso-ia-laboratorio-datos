@@ -1,0 +1,3 @@
+consulta,tipo,clave,columna,postgresql,mongodb,diferencia,ok,observacion
+Q13,informativo,,,7,10,3,True,"MongoDB añade: filas_test, filas_train, filas_validation"
+Q15,informativo,resumen,validaciones_ok,7,10,3,True,MongoDB incorpora tres validaciones adicionales de tamaño de particion

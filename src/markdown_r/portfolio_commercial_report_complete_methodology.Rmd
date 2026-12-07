@@ -1,0 +1,257 @@
+---
+title: "Portfolio Optimization & Prediction System"
+subtitle: "Commercial Report | Complete Methodology from Data to Investment Decisions"
+author: "AI Investment Intelligence v3.0"
+date: "`r format(Sys.time(), '%d/%m/%Y %H:%M')`"
+output:
+  html_document:
+    theme: darkly
+    highlight: tango
+    toc: true
+    toc_depth: 4
+    toc_float: true
+    number_sections: true
+    self_contained: true
+    code_folding: hide
+    fig_width: 14
+    fig_height: 8
+  word_document:
+    toc: true
+    toc_depth: 4
+  pdf_document:
+    toc: true
+    toc_depth: 4
+    number_sections: true
+    latex_engine: xelatex
+geometry: margin=2cm
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo=FALSE,warning=FALSE,message=FALSE,error=FALSE,fig.align="center",out.width="100%",cache=FALSE)
+suppressPackageStartupMessages({library(DBI);library(RPostgres);library(data.table);library(knitr)})
+home_dir <- Sys.getenv("HOME"); if(!nzchar(home_dir)) stop("HOME environment variable is empty")
+base_dir <- normalizePath(file.path(home_dir,"curso_ia"),mustWork=TRUE); common_script <- file.path(base_dir,"src","r","pipeline_common.R")
+if(!file.exists(common_script)) stop("pipeline_common.R not found: ",common_script)
+source(common_script); cat("[REPORT] Project directory:",base_dir,"\n"); cat("[REPORT] Opening PostgreSQL connection...\n")
+con <- db_connect(); if(!DBI::dbIsValid(con)) stop("PostgreSQL connection is not valid")
+graph_dir <- file.path(base_dir,"salidas","yfinance","r","graficos"); cat("[REPORT] Charts directory:",graph_dir,"\n")
+fmt_int <- function(x) format(as.numeric(x),big.mark=",",scientific=FALSE,trim=TRUE)
+fmt_num <- function(x,d=3) ifelse(is.finite(x),format(round(x,d),nsmall=d),"-")
+fmt_pct <- function(x,d=1) ifelse(is.finite(x),sprintf(paste0("%.",d,"f%%"),100*x),"-")
+show_png <- function(file,title){path <- file.path(graph_dir,file);if(!file.exists(path)){cat("\n\n*Chart not available: `",file,"`.*\n\n",sep="");return(invisible(FALSE))};cat("\n\n### ",title,"\n\n",sep="");cat("![",title,"](",normalizePath(path,winslash="/",mustWork=FALSE),"){width=100%}\n\n",sep="");invisible(TRUE)}
+runs <- as.data.table(dbGetQuery(con,"SELECT run_id,COUNT(*) AS rows,COUNT(DISTINCT instrument_id) AS instruments,MIN(as_of_date) AS first_date,MAX(as_of_date) AS last_date FROM yahoo_finance.predicted_models GROUP BY run_id ORDER BY COUNT(*) DESC"))
+if(!nrow(runs)) stop("predicted_models is empty"); if(nrow(runs)!=1L) stop("predicted_models contains multiple run_ids")
+run_id <- as.character(runs$run_id[1]); cat("[REPORT] Active run:",run_id,"\n")
+pred_summary <- as.data.table(dbGetQuery(con,"SELECT record_type,horizon_sessions,COUNT(*) AS rows,COUNT(DISTINCT instrument_id) AS instruments,COUNT(DISTINCT model_name) AS models,MIN(as_of_date) AS first_date,MAX(as_of_date) AS last_date,MAX(realized_date) AS last_target FROM yahoo_finance.predicted_models WHERE run_id=$1 GROUP BY record_type,horizon_sessions ORDER BY record_type,horizon_sessions",params=list(run_id)))
+model_metrics <- as.data.table(dbGetQuery(con,"SELECT model_name,horizon_sessions,observations,mae_return,median_ae_return,rmse_return,r2_return,directional_accuracy,balanced_accuracy,precision_up,recall_up,specificity_down,f1_up,mcc,roc_auc,brier_score,spearman_return,top_decile_return_mean,top_decile_hit_rate FROM yahoo_finance.model_evaluation_metrics WHERE run_id=$1 ORDER BY horizon_sessions,model_name",params=list(run_id)))
+portfolio <- as.data.table(dbGetQuery(con,"SELECT * FROM yahoo_finance.portfolio_simulations WHERE run_id=$1 ORDER BY portfolio_name,rebalance_date",params=list(run_id)))
+if(!nrow(portfolio)) stop("portfolio_simulations has no rows for active run")
+portfolio[,`:=`(rebalance_date=as.Date(rebalance_date),horizon_sessions=as.integer(horizon_sessions))]
+for(column in intersect(c("net_return","cumulative_return","drawdown","turnover","invested_weight","cash_weight","positions_count"),names(portfolio))) set(portfolio,j=column,value=as.numeric(portfolio[[column]]))
+portfolio_summary <- portfolio[order(rebalance_date),{h <- as.integer(horizon_sessions[1]);r <- net_return[is.finite(net_return)];dd <- drawdown[is.finite(drawdown)];tr <- turnover[is.finite(turnover)];iw <- invested_weight[is.finite(invested_weight)];cw <- cash_weight[is.finite(cash_weight)];pc <- positions_count[is.finite(positions_count)];cr <- cumulative_return[is.finite(cumulative_return)];s <- if(length(r)>1L) sd(r) else NA_real_;down <- r[r<0];ds <- if(length(down)>1L) sd(down) else NA_real_;.(periods=.N,first_date=min(rebalance_date,na.rm=TRUE),last_date=max(rebalance_date,na.rm=TRUE),final_return=if(length(cr)) tail(cr,1L) else NA_real_,avg_net_return=if(length(r)) mean(r) else NA_real_,annualised_return=if(length(r)&&all(1+r>0)) prod(1+r)^(252/(h*length(r)))-1 else NA_real_,annualised_volatility=if(is.finite(s)) s*sqrt(252/h) else NA_real_,sharpe=if(is.finite(s)&&s>0) mean(r)/s*sqrt(252/h) else NA_real_,sortino=if(is.finite(ds)&&ds>0) mean(r)/ds*sqrt(252/h) else NA_real_,max_drawdown=if(length(dd)) min(dd) else NA_real_,hit_rate=if(length(r)) mean(r>0) else NA_real_,avg_turnover=if(length(tr)) mean(tr) else NA_real_,avg_invested=if(length(iw)) mean(iw) else NA_real_,avg_cash=if(length(cw)) mean(cw) else NA_real_,avg_positions=if(length(pc)) mean(pc) else NA_real_)},by=.(portfolio_name,strategy_name,risk_profile,horizon_sessions)]
+if(!nrow(portfolio_summary)) stop("Portfolio summary is empty")
+coverage <- as.data.table(dbGetQuery(con,"SELECT im.exchange_code,COUNT(DISTINCT pb.instrument_id) AS instruments,MIN(pb.price_date) AS earliest,MAX(pb.price_date) AS latest,COUNT(*) AS records FROM yahoo_finance.price_bar_daily pb JOIN yahoo_finance.instrument_master im USING(instrument_id) WHERE im.is_active=TRUE AND im.quote_type='EQUITY' GROUP BY im.exchange_code ORDER BY instruments DESC"))
+active_models <- model_metrics[model_name %in% c("glm","rf","xgb","nn","ensemble")]
+active_models[,selection_score:=fifelse(is.finite(balanced_accuracy),balanced_accuracy,.5)+fifelse(is.finite(mcc),mcc,0)+fifelse(is.finite(roc_auc),roc_auc-.5,0)+fifelse(is.finite(spearman_return),spearman_return,0)]
+selected_models <- active_models[order(horizon_sessions,-selection_score),.SD[1],by=horizon_sessions]
+cat("[REPORT] Prediction rows:",sum(pred_summary$rows),"| Portfolio rows:",nrow(portfolio),"| Metric rows:",nrow(model_metrics),"\n")
+```
+
+# Executive Summary
+
+This report documents the active automated equity-research pipeline for run **`r run_id`**. The system combines historical market data, stored machine-learning models, an ensemble, out-of-sample evaluation, complete-universe predictions and ten portfolio strategies.
+
+```{r executive-summary}
+executive <- data.table(Item=c("Active run","Prediction rows","Predicted instruments","Portfolio strategies","Portfolio rows","Evaluation rows"),Value=c(run_id,fmt_int(sum(pred_summary$rows)),fmt_int(max(pred_summary$instruments)),fmt_int(uniqueN(portfolio$strategy_name)),fmt_int(nrow(portfolio)),fmt_int(nrow(model_metrics))))
+knitr::kable(executive,caption="Current pipeline execution")
+```
+
+## Operational database behaviour
+
+- `trained_models` is replaced by the latest operational model bundle.
+- `predicted_models` is rebuilt atomically with `TRUNCATE + COPY + indexes`.
+- `portfolio_simulations` is rebuilt atomically after predictions.
+- `model_evaluation_metrics` keeps historical experiments by `run_id`.
+
+# 1. Data Layer
+
+The modelled universe contains active instruments classified as **EQUITY** with sufficient stored history. Effective dates are derived from PostgreSQL, not hard-coded.
+
+```{r coverage}
+knitr::kable(head(coverage,15),caption="Active-equity data coverage by exchange")
+```
+
+The principal source tables are `yahoo_finance.instrument_master` and `yahoo_finance.price_bar_daily`. Credentials are loaded from `.env.credentials`; passwords are never embedded in scripts or reports.
+
+# 2. Feature Engineering and Training Design
+
+The shared pipeline currently exposes **`r length(feature_cols)` model features**. The current expected feature set is shown below.
+
+```{r features}
+features <- data.table(Feature=feature_cols)
+knitr::kable(features,caption="Model features used by the shared pipeline")
+```
+
+Two model sets are stored:
+
+- **backtest:** trained before the last-year holdout and separated from the evaluation period by the configured embargo.
+- **forecast:** trained with observations whose future target is known.
+
+Training uses temporal mixed sampling, combining distributed historical observations with recent observations. Target winsorisation is fitted on training data only. Feature clipping, scaling and return scales are stored with each model bundle.
+
+# 3. Models and Evaluation
+
+The pipeline evaluates the stored models and ensemble using out-of-sample metrics. Exact model membership is defined by the shared pipeline configuration.
+
+## 3.1 Selected model by horizon
+
+```{r selected-models}
+sel <- selected_models[,.(Horizon=horizon_sessions,Model=model_name,`Balanced accuracy`=fmt_pct(balanced_accuracy),MCC=fmt_num(mcc),`ROC-AUC`=fmt_num(roc_auc),Brier=fmt_num(brier_score),Spearman=fmt_num(spearman_return),`Selection score`=fmt_num(selection_score))]
+knitr::kable(sel,caption="Best available model by horizon")
+```
+
+## 3.2 Complete out-of-sample metrics
+
+```{r model-table}
+mm <- model_metrics[,.(Model=model_name,Horizon=horizon_sessions,Observations=fmt_int(observations),MAE=fmt_pct(mae_return,2),`Median AE`=fmt_pct(median_ae_return,2),RMSE=fmt_pct(rmse_return,2),R2=fmt_num(r2_return,4),`Directional accuracy`=fmt_pct(directional_accuracy),`Balanced accuracy`=fmt_pct(balanced_accuracy),MCC=fmt_num(mcc),`ROC-AUC`=fmt_num(roc_auc),Brier=fmt_num(brier_score),Spearman=fmt_num(spearman_return),`Top-decile return`=fmt_pct(top_decile_return_mean),`Top-decile hit rate`=fmt_pct(top_decile_hit_rate))]
+knitr::kable(mm,caption="Extended model evaluation metrics")
+```
+
+Directional accuracy alone is insufficient. Balanced accuracy and MCC control for class imbalance; ROC-AUC evaluates probability ranking; Brier evaluates calibration; Spearman evaluates relative return ranking. A near-zero or negative R2 means exact return magnitude remains difficult even when directional or ranking information exists.
+
+```{r model-charts, results='asis'}
+show_png("P12_model_directional_accuracy.png","Directional and balanced accuracy")
+show_png("P13_model_mcc_auc_spearman.png","MCC, ROC-AUC edge and Spearman")
+show_png("P14_model_error_metrics.png","Return prediction errors")
+show_png("P15_top_decile_signal_quality.png","Top-decile signal quality")
+```
+
+# 4. Prediction Layer
+
+The active prediction table contains backtest and forecast records for the configured horizons. Backtest rows store realised outcomes. Forecast paths between direct prediction anchors are interpolated and intermediate steps are not independent direct model predictions.
+
+```{r prediction-summary}
+knitr::kable(pred_summary,caption="Stored predictions for the active run")
+```
+
+Future dates exclude weekends but may not exclude every exchange-specific holiday.
+
+# 5. Portfolio Construction
+
+Ten strategies are simulated for the configured horizons:
+
+```{r strategy-table}
+strategies <- data.table(Strategy=c("equal_weight","momentum","inverse_volatility","sharpe_weighted","probability_weighted","low_volatility","high_conviction","best_return","best_risk_return","exchange_diversified"),Profile=c("Neutral","Aggressive","Conservative","Balanced","Balanced","Conservative","Moderate","Aggressive","Balanced","Moderate"),Rule=c("Equal weight","Expected-return weights","Inverse-volatility weights","Return/volatility weights","Probability-edge weights","Lowest-volatility signals","Highest-confidence signals","Top return signals","Top return/risk","Maximum names per exchange"))
+knitr::kable(strategies,caption="Portfolio strategies")
+```
+
+Active strategies can retain cash when too few valid positive opportunities exist. Backtests use non-overlapping holding periods and deduct transaction costs from turnover.
+
+# 6. Portfolio Results
+
+```{r portfolio-results}
+ps <- portfolio_summary[order(horizon_sessions,-final_return),.(Portfolio=portfolio_name,Horizon=horizon_sessions,Periods=periods,`Final return`=fmt_pct(final_return),`Annualised return`=fmt_pct(annualised_return),`Annualised volatility`=fmt_pct(annualised_volatility),Sharpe=fmt_num(sharpe,2),Sortino=fmt_num(sortino,2),`Max drawdown`=fmt_pct(max_drawdown),`Hit rate`=fmt_pct(hit_rate),`Average turnover`=fmt_pct(avg_turnover),`Average invested`=fmt_pct(avg_invested),`Average cash`=fmt_pct(avg_cash),`Average positions`=fmt_num(avg_positions,1))]
+knitr::kable(ps,caption="Portfolio backtest results")
+```
+
+```{r portfolio-charts, results='asis'}
+show_png("P01_portfolio_returns_by_strategy.png","Cumulative return by strategy")
+show_png("P02_risk_return_profile.png","Annualised risk-return profile")
+show_png("P03_holdings_distribution.png","Average holdings")
+show_png("P04_top_holdings_by_strategy.png","Latest top holdings")
+show_png("P05_hit_rate_by_strategy.png","Portfolio hit rate")
+show_png("P06_concentration_analysis.png","Portfolio concentration")
+show_png("P07_exchange_allocation.png","Exchange allocation")
+show_png("P08_strategy_comparison_matrix.png","Strategy comparison matrix")
+show_png("P09_portfolio_drawdown.png","Drawdown through time")
+show_png("P10_turnover_and_costs.png","Turnover and estimated costs")
+show_png("P11_invested_vs_cash.png","Invested capital and cash")
+```
+
+# 7. Predicted versus Realised
+
+```{r pva-charts, results='asis'}
+show_png("P16_predicted_vs_real_top_holdings.png","Predicted versus realised price for top holdings")
+show_png("P17_market_predicted_vs_real.png","Market-wide predicted versus realised return")
+show_png("P18_predicted_vs_real_scatter.png","Predicted versus realised return scatter")
+```
+
+# 8. Risk and Methodological Limitations
+
+| Risk | Current mitigation |
+|---|---|
+| Model risk | Multiple stored models, ensemble and independent selection by horizon |
+| Class imbalance | Balanced accuracy, MCC, precision, recall and F1 |
+| Probability quality | ROC-AUC and Brier score |
+| Lookahead bias | Backtest model set, configured embargo and training-only preprocessing |
+| Outliers | Training-target winsorisation and robust median-error metrics |
+| Concentration | Diversified strategies, concentration charts and exchange controls |
+| Weak opportunities | Active portfolios may hold cash |
+| Transaction costs | Turnover-based cost deduction |
+| Currency risk | Results are percentage returns in local currencies; FX is not modelled |
+| Calendar approximation | Forecast dates exclude weekends, not every market holiday |
+
+The system is a research pipeline, not investment advice. It does not guarantee future returns. Portfolio weights are heuristic, not a full covariance-based optimiser. The holdout should be complemented with longer walk-forward evaluations.
+
+# 9. Technical Execution Flow
+
+```text
+Python/yfinance incremental or full load
+  -> PostgreSQL price_bar_daily + instrument_master
+  -> train_and_store_models.R
+       -> trained_models replaced
+       -> model_evaluation_metrics appended by run_id
+  -> predict_from_stored_models.R
+       -> predicted_models rebuilt atomically
+       -> indexes + ANALYZE
+  -> build_portfolio_simulations.R
+       -> portfolio_simulations rebuilt atomically
+  -> portfolio_strategy_visualizations_10strategies.R
+       -> P01-P18 PNG files when the corresponding data are available
+  -> top_picks_analysis.R
+       -> CSV + PNG + RDS
+  -> render_top_picks.R
+       -> HTML + Word + PDF when PDF dependencies are available
+  -> general commercial report
+       -> HTML + Word + optional PDF
+```
+
+# 10. SQL Validation Examples
+
+```sql
+SELECT run_id,record_type,horizon_sessions,COUNT(*)
+FROM yahoo_finance.predicted_models
+GROUP BY run_id,record_type,horizon_sessions;
+
+SELECT run_id,model_name,horizon_sessions,balanced_accuracy,mcc,roc_auc,brier_score,spearman_return
+FROM yahoo_finance.model_evaluation_metrics
+ORDER BY generated_at DESC,horizon_sessions,balanced_accuracy DESC NULLS LAST;
+
+SELECT strategy_name,horizon_sessions,COUNT(*) AS periods,AVG(net_return) AS avg_net_return,MIN(drawdown) AS max_drawdown,AVG(invested_weight) AS avg_invested,AVG(cash_weight) AS avg_cash
+FROM yahoo_finance.portfolio_simulations
+GROUP BY strategy_name,horizon_sessions;
+```
+
+# 11. Conclusion
+
+The current version provides a reproducible equity-research workflow with leakage-aware training, stored model bundles, extended evaluation metrics, full-universe predictions, ten portfolio strategies, explicit transaction costs, cash management, visual diagnostics and multi-format reporting.
+
+The most important interpretation rule is to separate three questions:
+
+1. **Direction:** evaluated with balanced accuracy, MCC and ROC-AUC.
+2. **Ranking:** evaluated with Spearman and top-decile outcomes.
+3. **Magnitude:** evaluated with MAE, median AE, RMSE and R2.
+
+A model can help rank opportunities without accurately predicting the exact future price.
+
+```{r cleanup, include=FALSE}
+if(!is.null(con)&&DBI::dbIsValid(con)){DBI::dbDisconnect(con);cat("[REPORT] PostgreSQL connection closed\n")}
+```
+
+---
+
+**Report generated:** `r format(Sys.time(), '%Y-%m-%d %H:%M:%S')`  
+**System version:** 3.0  
+**Run ID:** `r run_id`  
+**Data period:** effective PostgreSQL history through the latest stored market date  
+**Notice:** research output only; not investment advice.

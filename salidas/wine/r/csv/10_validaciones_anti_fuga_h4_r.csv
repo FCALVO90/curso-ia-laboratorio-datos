@@ -1,0 +1,11 @@
+"validacion","resultado","esperado","ok"
+"wine_id_train_validation",0,0,TRUE
+"wine_id_train_test",0,0,TRUE
+"wine_id_validation_test",0,0,TRUE
+"grupos_train_validation",0,0,TRUE
+"grupos_train_test",0,0,TRUE
+"grupos_validation_test",0,0,TRUE
+"wine_id_totales",6497,6497,TRUE
+"quality9_train",3,3,TRUE
+"quality9_validation",1,1,TRUE
+"quality9_test",1,1,TRUE

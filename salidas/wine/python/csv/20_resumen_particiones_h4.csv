@@ -1,0 +1,4 @@
+particion,filas,porcentaje,grupos_unicos,quality_media,quality_min,quality_max,red,white
+train,4543,69.9246,3725,5.8193,3,9,1115,3428
+validation,985,15.1608,800,5.8081,3,9,251,734
+test,969,14.9146,795,5.8246,3,9,233,736

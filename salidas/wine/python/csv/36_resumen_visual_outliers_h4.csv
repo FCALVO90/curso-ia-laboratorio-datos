@@ -1,0 +1,34 @@
+particion,variable,outliers,porcentaje
+train,fixed acidity,264,5.811138014527845
+train,volatile acidity,277,6.097292537970504
+train,citric acid,344,7.572088928021131
+train,residual sugar,92,2.0250935505172794
+train,chlorides,209,4.600484261501211
+train,free sulfur dioxide,41,0.9024873431653093
+train,total sulfur dioxide,5,0.11005943209333038
+train,density,2,0.04402377283733216
+train,pH,53,1.1666299801893023
+train,sulphates,131,2.8835571208452566
+train,alcohol,1,0.02201188641866608
+validation,fixed acidity,53,5.380710659898477
+validation,volatile acidity,54,5.4822335025380715
+validation,citric acid,56,5.685279187817259
+validation,residual sugar,21,2.131979695431472
+validation,chlorides,47,4.771573604060913
+validation,free sulfur dioxide,14,1.4213197969543148
+validation,total sulfur dioxide,3,0.3045685279187817
+validation,density,1,0.10152284263959391
+validation,pH,18,1.8274111675126905
+validation,sulphates,29,2.9441624365482233
+validation,alcohol,0,0.0
+test,fixed acidity,40,4.12796697626419
+test,volatile acidity,44,4.540763673890609
+test,citric acid,66,6.811145510835913
+test,residual sugar,8,0.8255933952528379
+test,chlorides,38,3.9215686274509802
+test,free sulfur dioxide,7,0.7223942208462332
+test,total sulfur dioxide,3,0.30959752321981426
+test,density,0,0.0
+test,pH,2,0.20639834881320948
+test,sulphates,31,3.199174406604747
+test,alcohol,2,0.20639834881320948

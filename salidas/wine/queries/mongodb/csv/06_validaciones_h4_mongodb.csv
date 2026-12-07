@@ -1,0 +1,11 @@
+validacion,resultado,esperado,ok,origen,_id
+filas_totales,6497,6497,True,MongoDB,6b0293aeb6fbb026408a7e5e
+wine_id_unicos,6497,6497,True,MongoDB,6b0293aeb6fbb026408a7e5f
+grupos_unicos,5320,5320,True,MongoDB,6b0293aeb6fbb026408a7e60
+grupos_con_fuga,0,0,True,MongoDB,6b0293aeb6fbb026408a7e61
+filas_train,4543,4543,True,MongoDB,6b0293aeb6fbb026408a7e62
+filas_validation,985,985,True,MongoDB,6b0293aeb6fbb026408a7e63
+filas_test,969,969,True,MongoDB,6b0293aeb6fbb026408a7e64
+quality9_train,3,3,True,MongoDB,6b0293aeb6fbb026408a7e65
+quality9_validation,1,1,True,MongoDB,6b0293aeb6fbb026408a7e66
+quality9_test,1,1,True,MongoDB,6b0293aeb6fbb026408a7e67

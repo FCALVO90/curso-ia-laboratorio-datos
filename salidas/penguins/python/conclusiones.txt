@@ -1,0 +1,13 @@
+H5 PALMER PENGUINS - CONCLUSIONES AUTOMÁTICAS
+====================================================
+Observaciones analizadas: 344
+Modelo seleccionado por CV: Regresion_logistica
+F1 macro en TEST: 0.9860
+Exactitud balanceada en TEST: 0.9912
+Componentes PCA para >=80%: 2
+Componentes PCA para >=90%: 3
+
+- PCA describe la estructura de X.
+- El modelo se selecciona mediante CV exclusivamente sobre TRAIN.
+- TEST permanece reservado para la evaluación final.
+- Imputación, transformación y codificación viven dentro del pipeline.

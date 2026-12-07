@@ -1,0 +1,189 @@
+---
+title: "Top Picks: Most Profitable, Safer Assets on the Rise"
+subtitle: "Full-universe screening with model quality, consensus, risk and trend controls"
+author: "AI Investment Intelligence v3.0"
+date: "`r format(Sys.time(), '%d/%m/%Y %H:%M')`"
+output:
+  html_document:
+    theme: flatly
+    toc: true
+    toc_depth: 3
+    toc_float: true
+    number_sections: true
+    self_contained: true
+    code_folding: hide
+    fig_width: 13
+    fig_height: 8
+  word_document:
+    toc: true
+    toc_depth: 3
+  pdf_document:
+    toc: true
+    toc_depth: 3
+    number_sections: true
+    latex_engine: xelatex
+geometry: margin=2cm
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo=FALSE, warning=FALSE, message=FALSE, error=FALSE, fig.align="center", out.width="100%", cache=FALSE)
+suppressPackageStartupMessages({ library(data.table); library(knitr) })
+
+home_dir <- Sys.getenv("HOME")
+if(!nzchar(home_dir)) stop("HOME environment variable is empty")
+base_dir <- normalizePath(file.path(home_dir,"curso_ia"),mustWork=TRUE)
+default_out_dir <- file.path(base_dir,"salidas","yfinance","r","top_picks")
+out_dir_env <- trimws(Sys.getenv("TOP_PICKS_DIR",""))
+out_dir <- if(nzchar(out_dir_env)) normalizePath(out_dir_env,mustWork=FALSE) else default_out_dir
+results_file <- file.path(out_dir,"top_picks_results.rds")
+if(!dir.exists(out_dir)) stop("Top-Picks output directory not found: ",out_dir)
+if(!file.exists(results_file)) stop("top_picks_results.rds not found: run src/r/top_picks_analysis.R first")
+R <- readRDS(results_file)
+required_fields <- c("run_id","as_of","generated_at","parameters","score_weights","horizons","selected_models","picks","survivors","n_pass","funnel","model_metrics","plots","csv_files","csv_columns","model_columns")
+missing_fields <- setdiff(required_fields,names(R)); if(length(missing_fields)) stop("RDS missing fields: ",paste(missing_fields,collapse=", "))
+run_id <- as.character(R$run_id)[1]; as_of_date <- as.Date(R$as_of)
+hm <- as.integer(R$horizons[["main"]]); ht <- as.integer(R$horizons[["tactical"]])
+if(is.na(run_id)||!nzchar(run_id)||is.na(as_of_date)||is.na(hm)||is.na(ht)||hm==ht) stop("Invalid run/as-of/horizon metadata in RDS")
+pm <- if(!is.null(R$picks[["main"]])) as.data.table(R$picks[["main"]]) else data.table()
+pt <- if(!is.null(R$picks[["tactical"]])) as.data.table(R$picks[["tactical"]]) else data.table()
+model_metrics <- as.data.table(R$model_metrics); selected_models <- as.data.table(R$selected_models); funnel <- as.data.table(R$funnel)
+if(!"instruments" %in% names(funnel) && "n" %in% names(funnel)) setnames(funnel,"n","instruments")
+pr <- function(x,digits=1){ if(is.null(x)||!length(x)) return("-"); x<-suppressWarnings(as.numeric(x)); z<-rep("-",length(x)); ok<-is.finite(x); z[ok]<-sprintf(paste0("%.",digits,"f%%"),100*x[ok]); z }
+num <- function(x,digits=2){ if(is.null(x)||!length(x)) return("-"); x<-suppressWarnings(as.numeric(x)); z<-rep("-",length(x)); ok<-is.finite(x); z[ok]<-format(round(x[ok],digits),big.mark=",",scientific=FALSE,trim=TRUE,nsmall=digits); z }
+integer_fmt <- function(x){ if(is.null(x)||!length(x)) return("-"); x<-suppressWarnings(as.numeric(x)); z<-rep("-",length(x)); ok<-is.finite(x); z[ok]<-format(round(x[ok]),big.mark=",",scientific=FALSE,trim=TRUE); z }
+safe_mean <- function(x){ if(is.null(x)||!length(x)) return(NA_real_); x<-suppressWarnings(as.numeric(x)); x<-x[is.finite(x)]; if(!length(x)) NA_real_ else mean(x) }
+safe_scalar <- function(x,default=NA){ if(is.null(x)||!length(x)||is.na(x[1])) default else x[1] }
+show_plot <- function(id){ info<-R$plots[[id]]; if(is.null(info)||is.null(info$file)) return(invisible(FALSE)); f<-file.path(out_dir,basename(as.character(info$file[1]))); if(!file.exists(f)) return(invisible(FALSE)); ttl<-if(!is.null(info$title)) as.character(info$title[1]) else id; cat("\n\n### ",ttl,"\n\n",sep=""); cat(sprintf("![%s](%s){width=100%%}\n\n",ttl,normalizePath(f,winslash="/",mustWork=TRUE))); invisible(TRUE) }
+show_plots <- function(ids) invisible(vapply(ids,show_plot,logical(1)))
+picks_table <- function(p){ if(is.null(p)||!nrow(p)) return(knitr::asis_output("_No asset passes every filter._")); denom<-if(length(R$model_columns)) sum(as.character(R$model_columns)!="ensemble") else 5L; d<-p[,.(Rank=rank,Symbol=symbol,Name=substr(long_name,1,36),Exchange=exchange_code,Currency=currency_code,Price=num(last_price,3),Model=selected_model,`Selected return`=pr(selected_return),`Median return`=pr(forecast_median),`P(up)`=pr(probability_up,0),`Models positive`=paste0(agreement_positive,"/",denom),Volatility=pr(volatility_annual,0),`Max DD 1y`=pr(max_drawdown_1y,0),`Return 60`=pr(return_60,0),Opportunity=num(opportunity_score,1),Confidence=num(confidence_score,1))]; knitr::kable(d,caption="Ranked Top Picks") }
+model_table <- function(m){ if(!nrow(m)) return(knitr::asis_output("_No model metrics available._")); d<-m[,.(Model=model_name,Horizon=h,Observations=integer_fmt(observations),MAE=pr(mae_return,2),`Median AE`=pr(median_ae_return,2),RMSE=pr(rmse_return,2),`Directional accuracy`=pr(directional_accuracy),`Balanced accuracy`=pr(balanced_accuracy),MCC=num(mcc,3),`ROC-AUC`=num(roc_auc,3),Brier=num(brier_score,3),Spearman=num(spearman_return,3),`Top-decile return`=pr(top_decile_return_mean),`Top-decile hit rate`=pr(top_decile_hit_rate))]; knitr::kable(d,caption="Out-of-sample model evaluation") }
+model_selection_table <- function(s){ if(!nrow(s)) return(knitr::asis_output("_No selected-model details available._")); d<-s[,.(Horizon=h,`Selected model`=selected_model,`Quality score`=num(model_quality,3),`Balanced accuracy`=pr(balanced_accuracy),MCC=num(mcc,3),`ROC-AUC`=num(roc_auc,3),Brier=num(brier_score,3),Spearman=num(spearman_return,3))]; knitr::kable(d,caption="Model selected independently for each horizon") }
+main_model <- as.character(safe_scalar(selected_models[h==hm,selected_model],"not available")); tactical_model <- as.character(safe_scalar(selected_models[h==ht,selected_model],"not available"))
+main_universe <- safe_scalar(funnel[h==hm & stage=="Universe with forecast",instruments],0L); tactical_universe <- safe_scalar(funnel[h==ht & stage=="Universe with forecast",instruments],0L)
+main_pass <- safe_scalar(R$n_pass[["main"]],0L); tactical_pass <- safe_scalar(R$n_pass[["tactical"]],0L)
+```
+
+# Executive summary
+
+This report analyses model run **`r run_id`**, using market data available as of **`r format(as_of_date, "%d/%m/%Y")`**. The report does not retrain models or recalculate rankings.
+
+```{r executive-kpis}
+kpis <- data.table(Horizon=c(paste0(hm," sessions - main"),paste0(ht," sessions - tactical")),Universe=c(integer_fmt(main_universe),integer_fmt(tactical_universe)),`Pass every filter`=c(integer_fmt(main_pass),integer_fmt(tactical_pass)),`Top picks`=c(nrow(pm),nrow(pt)),`Selected model`=c(main_model,tactical_model),`Avg median forecast`=c(pr(safe_mean(pm$forecast_median)),pr(safe_mean(pt$forecast_median))),`Avg P(up)`=c(pr(safe_mean(pm$probability_up),0),pr(safe_mean(pt$probability_up),0)),`Avg opportunity score`=c(num(safe_mean(pm$opportunity_score),1),num(safe_mean(pt$opportunity_score),1)),`Avg confidence score`=c(num(safe_mean(pm$confidence_score),1),num(safe_mean(pt$confidence_score),1)))
+knitr::kable(kpis,caption="Top-Picks summary")
+```
+
+Expected returns are model estimates, not guarantees. This report is statistical research and **not investment advice**.
+
+# Model selection and reliability
+
+```{r selected-models}
+model_selection_table(selected_models)
+```
+
+```{r model-metrics}
+model_table(copy(model_metrics))
+```
+
+```{r model-quality-plots, results='asis'}
+show_plots(c("T02_model_accuracy","T03_model_quality","T04_backtest_calibration","T05_backtest_hit_rate","T18_market_pred_vs_real","T19_pred_vs_real_scatter"))
+```
+
+# Selection methodology
+
+Only direct H5/H60 forecast anchors are used for ranking. Intermediate path rows are interpolations, not independently trained horizons. Candidates must pass positive-signal, probability, model-consensus, price, liquidity, history, data-quality, volatility, drawdown and trend filters.
+
+```{r funnel-plot, results='asis'}
+show_plot("T01_selection_funnel")
+```
+
+```{r funnel-table}
+funnel_table <- dcast(funnel,stage~paste0("H",h),value.var="instruments")
+knitr::kable(funnel_table,format.args=list(big.mark=","),caption="Selection funnel")
+```
+
+# Opportunity score
+
+```{r score-weights}
+score_names <- c(risk_adjusted_return="Risk-adjusted expected return",probability="Probability",model_agreement="Model agreement",momentum="Momentum",low_drawdown="Drawdown quality",model_quality="Historical model quality",forecast_consistency="Forecast consistency",cross_horizon_agreement="H5/H60 agreement",liquidity="Liquidity")
+known <- intersect(names(R$score_weights),names(score_names)); score_table <- data.table(Component=unname(score_names[known]),Weight=unlist(R$score_weights[known],use.names=FALSE)); score_table[,Weight:=pr(Weight,0)]
+knitr::kable(score_table,caption="Opportunity-score composition")
+```
+
+# Main list: Top Picks at `r hm` sessions
+
+Selected operating model: **`r main_model`**
+
+```{r main-table}
+picks_table(pm)
+```
+
+```{r main-plots, results='asis'}
+if(nrow(pm)) show_plots(c(paste0("T07_risk_return_h",hm),paste0("T08_top_expected_return_h",hm),paste0("T09_score_breakdown_h",hm),paste0("T10_model_agreement_h",hm),paste0("T11_safety_profile_h",hm),paste0("T12_momentum_h",hm),paste0("T13_exchange_mix_h",hm),paste0("T14_price_small_multiples_h",hm),paste0("T15_normalised_performance_h",hm),paste0("T16_correlation_h",hm),paste0("T17_pred_vs_real_h",hm))) else cat("_No asset passed every filter for the main horizon._")
+```
+
+# Tactical list: Top Picks at `r ht` sessions
+
+Selected operating model: **`r tactical_model`**
+
+```{r tactical-table}
+picks_table(pt)
+```
+
+```{r tactical-plots, results='asis'}
+if(nrow(pt)) show_plots(c(paste0("T07_risk_return_h",ht),paste0("T08_top_expected_return_h",ht),paste0("T09_score_breakdown_h",ht),paste0("T10_model_agreement_h",ht),paste0("T11_safety_profile_h",ht),paste0("T12_momentum_h",ht),paste0("T13_exchange_mix_h",ht),paste0("T14_price_small_multiples_h",ht),paste0("T15_normalised_performance_h",ht),paste0("T16_correlation_h",ht),paste0("T17_pred_vs_real_h",ht))) else cat("_No asset passed every filter for the tactical horizon._")
+```
+
+# Market context
+
+```{r market-context, results='asis'}
+show_plot("T06_expected_return_distribution")
+```
+
+# Interpretation
+
+- **Balanced accuracy** controls for unequal frequencies of rising and falling observations.
+- **MCC** summarises binary-classification quality.
+- **ROC-AUC** evaluates probability ranking.
+- **Brier score** evaluates probability calibration; lower is better.
+- **MAE / Median AE / RMSE** evaluate return-magnitude error.
+- **Spearman correlation** evaluates ranking quality rather than exact magnitude.
+- **Top-decile return and hit rate** evaluate the strongest predicted opportunities.
+
+# Limitations
+
+1. Predictions and probabilities are estimates, not guarantees.
+2. Exact return magnitudes can remain difficult to forecast even when directional or ranking information exists.
+3. Currency movements are not forecast.
+4. Liquidity is approximated from stored price and volume information.
+5. Intermediate future paths are interpolated between direct H5 and H60 anchors.
+6. Forecast calendars exclude weekends but may not reflect every exchange-specific holiday.
+7. Historical out-of-sample performance does not guarantee future performance.
+8. The asset ranking is not a personalised portfolio allocation.
+
+# Generated files
+
+```{r files}
+expected_files <- c(paste0("full_universe_h",hm,".csv"),paste0("full_universe_h",ht,".csv"),paste0("top_picks_h",hm,".csv"),paste0("top_picks_h",ht,".csv"),paste0("all_survivors_h",hm,".csv"),paste0("all_survivors_h",ht,".csv"),"selection_funnel.csv","model_quality_metrics.csv","selected_models_by_horizon.csv","backtest_calibration.csv","top_picks_results.rds")
+paths <- file.path(out_dir,expected_files); ok <- file.exists(paths); sizes <- rep(NA_real_,length(paths)); sizes[ok] <- file.info(paths[ok])$size
+knitr::kable(data.table(File=expected_files,Exists=ok,`Size (KB)`=ifelse(is.finite(sizes),round(sizes/1024,1),NA_real_)),caption="Analysis output files")
+```
+
+```{r charts}
+if(length(R$plots)){ valid <- Filter(function(x) !is.null(x$title)&&!is.null(x$file),R$plots); if(length(valid)){ d <- data.table(Chart=vapply(valid,function(x) as.character(x$title[1]),character(1)),File=vapply(valid,function(x) as.character(x$file[1]),character(1))); d[,Exists:=file.exists(file.path(out_dir,basename(File)))]; knitr::kable(d,caption="Generated charts") } else cat("_No valid chart metadata available._") } else cat("_No charts recorded in the analysis RDS._")
+```
+
+# Reproducibility
+
+```{r reproducibility}
+repro <- data.table(Item=c("Model run ID","Forecast as-of date","Report generated","Main horizon","Tactical horizon","Main model","Tactical model","Minimum agreement","Minimum probability","Minimum price","Minimum average daily value","Minimum history","Annual volatility range","Maximum one-year drawdown"),Value=c(run_id,format(as_of_date,"%d/%m/%Y"),format(Sys.time(),"%d/%m/%Y %H:%M:%S"),paste0(hm," sessions"),paste0(ht," sessions"),main_model,tactical_model,paste0(R$parameters$min_agreement," base models"),pr(R$parameters$min_probability,0),num(R$parameters$min_price,2),num(R$parameters$min_average_daily_value,0),integer_fmt(R$parameters$min_observations),paste0(pr(R$parameters$min_annual_volatility,0)," - ",pr(R$parameters$max_annual_volatility,0)),pr(R$parameters$max_drawdown_1y,0)))
+knitr::kable(repro,caption="Reproducibility and screening configuration")
+```
+
+---
+
+**Methodology note:** price levels use each instrument's local trading currency. Percentage returns are comparable for research screening, but realised investor returns may additionally depend on foreign-exchange movements, taxes, transaction costs and execution.
+
+**Run ID:** `r run_id`  
+**Analysis as-of:** `r format(as_of_date, "%d/%m/%Y")`  
+**System version:** 3.0  
+**Notice:** research output only; not investment advice.

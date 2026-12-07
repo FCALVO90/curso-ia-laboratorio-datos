@@ -102,7 +102,50 @@ Thumbs.db
 .env.credentials.local
 
 !.env.credentials.example
-/src/r/salidas/
-/nohup.out
-/env/
-/datos/raw/github_archive/
+
+# Metadatos de Windows y descargas incompletas
+*:Zone.Identifier
+*.crdownload
+
+# ============================================================
+# DATOS MASIVOS Y DESCARGAS REGENERABLES
+# ============================================================
+datos/raw/github_archive/
+datos/raw/yfinance/
+datos/processed/github_archive/
+
+# Respuestas crudas especialmente grandes
+datos/raw/yfinance/oecd_schema_discovery/
+
+# ============================================================
+# LOGS DE EJECUCION
+# ============================================================
+salidas/logs/
+salidas/**/logs/*.log
+salidas/**/logs/*error*
+src/python/salidas/
+
+# ============================================================
+# MODELOS Y ARTEFACTOS BINARIOS REGENERABLES
+# ============================================================
+salidas/**/modelos/
+*.pkl
+*.pickle
+*.joblib
+*.rds
+*.RData
+*.Rhistory
+
+# ============================================================
+# ARCHIVOS TEMPORALES
+# ============================================================
+__pycache__/
+*.py[cod]
+.Rproj.user/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+*.tmp
+*.temp
+*.bak
+*~

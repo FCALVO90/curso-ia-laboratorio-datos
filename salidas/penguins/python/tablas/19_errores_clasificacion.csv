@@ -1,0 +1,2 @@
+bill_length_mm,bill_depth_mm,flipper_length_mm,body_mass_g,island,sex,species_real,species_predicha,acierto,prob_Adelie,prob_Chinstrap,prob_Gentoo,confianza,segunda_probabilidad,margen_decision,nivel_confianza
+42.2,18.5,180.0,3550.0,Dream,female,Adelie,Chinstrap,False,0.3777061189428418,0.6211466359438119,0.0011472451133462901,0.6211466359438119,0.3777061189428418,0.24344051700097014,MEDIA

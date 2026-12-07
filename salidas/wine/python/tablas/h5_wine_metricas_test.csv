@@ -1,0 +1,2 @@
+modelo_ganador,accuracy,balanced_accuracy,precision_macro,recall_macro,f1_macro,roc_auc_white
+svm_rbf_scaled,0.9961568024596464,0.994293132008155,0.9953377088534052,0.994293132008155,0.9948140760564974,0.999154243119266

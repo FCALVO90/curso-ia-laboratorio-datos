@@ -1,0 +1,43 @@
+{
+  "hito": "H4",
+  "dataset": "Wine Quality",
+  "lenguaje": "Python",
+  "fecha_ejecucion": "2026-11-22T07:41:41",
+  "filas": 6497,
+  "grupos_unicos": 5320,
+  "grupos_con_fuga": 0,
+  "variables_numericas": [
+    "fixed acidity",
+    "volatile acidity",
+    "citric acid",
+    "residual sugar",
+    "chlorides",
+    "free sulfur dioxide",
+    "total sulfur dioxide",
+    "density",
+    "pH",
+    "sulphates",
+    "alcohol"
+  ],
+  "graficos_generados": [
+    "09_distribucion_quality_particiones_h4",
+    "10_quality_tipo_vino_particiones_h4",
+    "11_histogramas_variables_particiones_h4",
+    "12_densidades_variables_particiones_h4",
+    "13_boxplots_variables_particiones_h4",
+    "14_boxplots_variables_quality_h4",
+    "15_boxplots_variables_tipo_vino_h4",
+    "16_medias_variables_quality_particiones_h4",
+    "17_scatter_variables_quality_h4",
+    "18_matrices_correlacion_particiones_h4",
+    "19_ranking_correlaciones_quality_train_h4",
+    "20_control_deriva_particiones_h4",
+    "21_outliers_iqr_particiones_h4",
+    "22_panel_ejecutivo_h4_wine"
+  ],
+  "formatos": [
+    "PNG",
+    "PDF"
+  ],
+  "estado": "OK"
+}

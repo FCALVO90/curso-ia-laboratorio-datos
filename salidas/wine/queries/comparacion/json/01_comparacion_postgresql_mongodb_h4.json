@@ -1,0 +1,16 @@
+{
+  "hito": "H4",
+  "dataset": "Wine Quality",
+  "fecha": "2026-11-22T08:15:11",
+  "motores": [
+    "PostgreSQL",
+    "MongoDB"
+  ],
+  "consultas": 15,
+  "consultas_ok": 15,
+  "consultas_error": 0,
+  "tolerancia_absoluta": 1e-06,
+  "tolerancia_relativa": 1e-06,
+  "nota_q13": "MongoDB incluye tres validaciones adicionales de tamaño de particion.",
+  "estado": "OK"
+}

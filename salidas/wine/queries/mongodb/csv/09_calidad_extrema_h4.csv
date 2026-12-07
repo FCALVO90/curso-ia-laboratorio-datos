@@ -1,0 +1,10 @@
+particion,quality,filas
+train,3,21
+train,8,136
+train,9,3
+validation,3,5
+validation,8,32
+validation,9,1
+test,3,4
+test,8,25
+test,9,1

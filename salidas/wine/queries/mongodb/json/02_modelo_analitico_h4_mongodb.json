@@ -1,0 +1,18 @@
+{
+  "hito": "H4",
+  "dataset": "Wine Quality",
+  "motor": "MongoDB",
+  "database": "wine",
+  "fecha": "2026-11-22T08:03:10",
+  "colecciones": {
+    "h4_particiones": 6497,
+    "h4_metricas_particiones": 3,
+    "h4_perfil_variables": 36,
+    "h4_parametros_pipeline": 12,
+    "h4_validaciones": 10,
+    "h4_dashboard_quality": 39
+  },
+  "validaciones_ok": 10,
+  "validaciones_error": 0,
+  "estado": "OK"
+}

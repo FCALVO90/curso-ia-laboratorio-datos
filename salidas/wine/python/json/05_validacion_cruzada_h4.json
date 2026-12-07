@@ -1,0 +1,193 @@
+{
+  "hito": "H4",
+  "dataset": "Wine Quality",
+  "filas_totales": 6497,
+  "grupos_unicos": 5320,
+  "particiones": {
+    "train": 4543,
+    "validation": 985,
+    "test": 969
+  },
+  "quality_9": {
+    "train": 3,
+    "validation": 1,
+    "test": 1
+  },
+  "fuentes_validadas": [
+    "CSV_Python",
+    "R",
+    "PostgreSQL",
+    "MongoDB"
+  ],
+  "validaciones": [
+    {
+      "validacion": "csv_train_filas",
+      "resultado": 4543,
+      "esperado": 4543,
+      "ok": true
+    },
+    {
+      "validacion": "csv_train_quality9",
+      "resultado": 3,
+      "esperado": 3,
+      "ok": true
+    },
+    {
+      "validacion": "csv_validation_filas",
+      "resultado": 985,
+      "esperado": 985,
+      "ok": true
+    },
+    {
+      "validacion": "csv_validation_quality9",
+      "resultado": 1,
+      "esperado": 1,
+      "ok": true
+    },
+    {
+      "validacion": "csv_test_filas",
+      "resultado": 969,
+      "esperado": 969,
+      "ok": true
+    },
+    {
+      "validacion": "csv_test_quality9",
+      "resultado": 1,
+      "esperado": 1,
+      "ok": true
+    },
+    {
+      "validacion": "csv_filas_totales",
+      "resultado": 6497,
+      "esperado": 6497,
+      "ok": true
+    },
+    {
+      "validacion": "csv_wine_id_unicos",
+      "resultado": 6497,
+      "esperado": 6497,
+      "ok": true
+    },
+    {
+      "validacion": "csv_grupos_unicos",
+      "resultado": 5320,
+      "esperado": 5320,
+      "ok": true
+    },
+    {
+      "validacion": "csv_grupos_con_fuga",
+      "resultado": 0,
+      "esperado": 0,
+      "ok": true
+    },
+    {
+      "validacion": "r_train_filas",
+      "resultado": 4543,
+      "esperado": 4543,
+      "ok": true
+    },
+    {
+      "validacion": "r_validation_filas",
+      "resultado": 985,
+      "esperado": 985,
+      "ok": true
+    },
+    {
+      "validacion": "r_test_filas",
+      "resultado": 969,
+      "esperado": 969,
+      "ok": true
+    },
+    {
+      "validacion": "postgresql_train_filas",
+      "resultado": 4543,
+      "esperado": 4543,
+      "ok": true
+    },
+    {
+      "validacion": "postgresql_train_quality9",
+      "resultado": 3,
+      "esperado": 3,
+      "ok": true
+    },
+    {
+      "validacion": "postgresql_validation_filas",
+      "resultado": 985,
+      "esperado": 985,
+      "ok": true
+    },
+    {
+      "validacion": "postgresql_validation_quality9",
+      "resultado": 1,
+      "esperado": 1,
+      "ok": true
+    },
+    {
+      "validacion": "postgresql_test_filas",
+      "resultado": 969,
+      "esperado": 969,
+      "ok": true
+    },
+    {
+      "validacion": "postgresql_test_quality9",
+      "resultado": 1,
+      "esperado": 1,
+      "ok": true
+    },
+    {
+      "validacion": "postgresql_grupos_con_fuga",
+      "resultado": 0,
+      "esperado": 0,
+      "ok": true
+    },
+    {
+      "validacion": "mongodb_total",
+      "resultado": 6497,
+      "esperado": 6497,
+      "ok": true
+    },
+    {
+      "validacion": "mongodb_train_filas",
+      "resultado": 4543,
+      "esperado": 4543,
+      "ok": true
+    },
+    {
+      "validacion": "mongodb_train_quality9",
+      "resultado": 3,
+      "esperado": 3,
+      "ok": true
+    },
+    {
+      "validacion": "mongodb_validation_filas",
+      "resultado": 985,
+      "esperado": 985,
+      "ok": true
+    },
+    {
+      "validacion": "mongodb_validation_quality9",
+      "resultado": 1,
+      "esperado": 1,
+      "ok": true
+    },
+    {
+      "validacion": "mongodb_test_filas",
+      "resultado": 969,
+      "esperado": 969,
+      "ok": true
+    },
+    {
+      "validacion": "mongodb_test_quality9",
+      "resultado": 1,
+      "esperado": 1,
+      "ok": true
+    },
+    {
+      "validacion": "mongodb_grupos_con_fuga",
+      "resultado": 0,
+      "esperado": 0,
+      "ok": true
+    }
+  ],
+  "estado": "OK"
+}

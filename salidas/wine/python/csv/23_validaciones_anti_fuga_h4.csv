@@ -1,0 +1,6 @@
+validacion,resultado,esperado,ok
+grupos_train_validation,0,0,True
+grupos_train_test,0,0,True
+grupos_validation_test,0,0,True
+wine_id_solapados,0,0,True
+filas_totales_recuperadas,6497,6497,True

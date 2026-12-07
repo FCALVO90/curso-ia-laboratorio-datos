@@ -1,0 +1,4 @@
+particion,filas,porcentaje,quality_9
+train,4543,69.9246,3
+validation,985,15.1608,1
+test,969,14.9146,1

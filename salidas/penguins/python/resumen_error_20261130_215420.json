@@ -1,0 +1,88 @@
+{
+  "run_id": "20261130_215420",
+  "inicio": "2026-11-30T21:54:20",
+  "configuracion": {
+    "random_state": 42,
+    "test_size": 0.25,
+    "cv_folds": 5,
+    "target": "species",
+    "numeric_features": [
+      "bill_length_mm",
+      "bill_depth_mm",
+      "flipper_length_mm",
+      "body_mass_g"
+    ],
+    "categorical_features": [
+      "island",
+      "sex"
+    ]
+  },
+  "auditoria": {
+    "filas_iniciales": 344,
+    "columnas_iniciales": 9,
+    "duplicados_completos": 0,
+    "ids_duplicados": 0,
+    "nulos": {
+      "penguin_id": 0,
+      "species": 0,
+      "island": 0,
+      "bill_length_mm": 2,
+      "bill_depth_mm": 2,
+      "flipper_length_mm": 2,
+      "body_mass_g": 2,
+      "sex": 11,
+      "year": 0
+    },
+    "distribucion_target": {
+      "Adelie": 152,
+      "Gentoo": 124,
+      "Chinstrap": 68
+    }
+  },
+  "filas_limpias": 344,
+  "pca": {
+    "varianza_explicada": [
+      0.6781806538960642,
+      0.19418303027366296,
+      0.09451634188682667,
+      0.033119973943446186
+    ],
+    "varianza_acumulada": [
+      0.6781806538960642,
+      0.8723636841697271,
+      0.9668800260565538,
+      1.0
+    ],
+    "componentes_80": 2,
+    "componentes_90": 3,
+    "loadings": {
+      "PC1": {
+        "bill_length_mm": 0.46537308608121364,
+        "bill_depth_mm": -0.39236718493665873,
+        "flipper_length_mm": 0.576069549196215,
+        "body_mass_g": 0.5455453761374932
+      },
+      "PC2": {
+        "bill_length_mm": 0.554737739725618,
+        "bill_depth_mm": 0.8240516309649975,
+        "flipper_length_mm": 0.0043854631681471,
+        "body_mass_g": 0.11482907881211926
+      },
+      "PC3": {
+        "bill_length_mm": 0.6706374942027891,
+        "bill_depth_mm": -0.3654560676608205,
+        "flipper_length_mm": -0.21391939961868287,
+        "body_mass_g": -0.6090367020517525
+      },
+      "PC4": {
+        "bill_length_mm": -0.16105676714985684,
+        "bill_depth_mm": 0.18283534750889455,
+        "flipper_length_mm": 0.7888999509877362,
+        "body_mass_g": -0.564153189114522
+      }
+    }
+  },
+  "estado": "ERROR",
+  "error": "\nAll the 5 fits failed.\nIt is very likely that your model is misconfigured.\nYou can try to debug the error by setting error_score='raise'.\n\nBelow are more details about the failures:\n--------------------------------------------------------------------------------\n5 fits failed with the following error:\nTraceback (most recent call last):\n  File \"/home/fcqdevadmin/anaconda3/lib/python3.14/site-packages/sklearn/model_selection/_validation.py\", line 856, in _fit_and_score\n    estimator.fit(X_train, y_train, **fit_params)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/fcqdevadmin/anaconda3/lib/python3.14/site-packages/sklearn/base.py\", line 1403, in wrapper\n    return fit_method(estimator, *args, **kwargs)\n  File \"/home/fcqdevadmin/anaconda3/lib/python3.14/site-packages/sklearn/pipeline.py\", line 636, in fit\n    Xt = self._fit(\n        X, y, routed_params, raw_params=params, callback_ctx=callback_ctx\n    )\n  File \"/home/fcqdevadmin/anaconda3/lib/python3.14/site-packages/sklearn/pipeline.py\", line 565, in _fit\n    X, fitted_transformer = fit_transform_one_cached(\n                            ~~~~~~~~~~~~~~~~~~~~~~~~^\n        cloned_transformer,\n        ^^^^^^^^^^^^^^^^^^^\n    ...<7 lines>...\n        callback_ctx=subcontext,\n        ^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/home/fcqdevadmin/anaconda3/lib/python3.14/site-packages/joblib/memory.py\", line 326, in __call__\n    return self.func(*args, **kwargs)\n           ~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/home/fcqdevadmin/anaconda3/lib/python3.14/site-packages/sklearn/pipeline.py\", line 1593, in _fit_transform_one_with_callbacks\n    Xt, transformer = _fit_transform_one(\n                      ~~~~~~~~~~~~~~~~~~^\n        transformer, X, y, weight, message_clsname, message, params\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/home/fcqdevadmin/anaconda3/lib/python3.14/site-packages/sklearn/pipeline.py\", line 1566, in _fit_transform_one\n    res = transformer.fit_transform(X, y, **params.get(\"fit_transform\", {}))\n  File \"/home/fcqdevadmin/anaconda3/lib/python3.14/site-packages/sklearn/utils/_set_output.py\", line 319, in wrapped\n    data_to_wrap = f(self, X, *args, **kwargs)\n  File \"/home/fcqdevadmin/anaconda3/lib/python3.14/site-packages/sklearn/base.py\", line 1403, in wrapper\n    return fit_method(estimator, *args, **kwargs)\n  File \"/home/fcqdevadmin/anaconda3/lib/python3.14/site-packages/sklearn/compose/_column_transformer.py\", line 979, in fit_transform\n    result = self._call_func_on_transformers(\n        X,\n    ...<3 lines>...\n        routed_params=routed_params,\n    )\n  File \"/home/fcqdevadmin/anaconda3/lib/python3.14/site-packages/sklearn/compose/_column_transformer.py\", line 889, in _call_func_on_transformers\n    return Parallel(n_jobs=self.n_jobs)(jobs)\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^\n  File \"/home/fcqdevadmin/anaconda3/lib/python3.14/site-packages/sklearn/utils/parallel.py\", line 91, in __call__\n    return super().__call__(iterable_with_config_and_warning_filters)\n           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/fcqdevadmin/anaconda3/lib/python3.14/site-packages/joblib/parallel.py\", line 1986, in __call__\n    return output if self.return_generator else list(output)\n                                                ~~~~^^^^^^^^\n  File \"/home/fcqdevadmin/anaconda3/lib/python3.14/site-packages/joblib/parallel.py\", line 1914, in _get_sequential_output\n    res = func(*args, **kwargs)\n  File \"/home/fcqdevadmin/anaconda3/lib/python3.14/site-packages/sklearn/utils/parallel.py\", line 184, in __call__\n    return self.function(*args, **kwargs)\n           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/home/fcqdevadmin/anaconda3/lib/python3.14/site-packages/sklearn/pipeline.py\", line 1566, in _fit_transform_one\n    res = transformer.fit_transform(X, y, **params.get(\"fit_transform\", {}))\n  File \"/home/fcqdevadmin/anaconda3/lib/python3.14/site-packages/sklearn/base.py\", line 1403, in wrapper\n    return fit_method(estimator, *args, **kwargs)\n  File \"/home/fcqdevadmin/anaconda3/lib/python3.14/site-packages/sklearn/pipeline.py\", line 716, in fit_transform\n    Xt = self._fit(X, y, routed_params, callback_ctx=callback_ctx)\n  File \"/home/fcqdevadmin/anaconda3/lib/python3.14/site-packages/sklearn/pipeline.py\", line 565, in _fit\n    X, fitted_transformer = fit_transform_one_cached(\n                            ~~~~~~~~~~~~~~~~~~~~~~~~^\n        cloned_transformer,\n        ^^^^^^^^^^^^^^^^^^^\n    ...<7 lines>...\n        callback_ctx=subcontext,\n        ^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/home/fcqdevadmin/anaconda3/lib/python3.14/site-packages/joblib/memory.py\", line 326, in __call__\n    return self.func(*args, **kwargs)\n           ~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/home/fcqdevadmin/anaconda3/lib/python3.14/site-packages/sklearn/pipeline.py\", line 1593, in _fit_transform_one_with_callbacks\n    Xt, transformer = _fit_transform_one(\n                      ~~~~~~~~~~~~~~~~~~^\n        transformer, X, y, weight, message_clsname, message, params\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/home/fcqdevadmin/anaconda3/lib/python3.14/site-packages/sklearn/pipeline.py\", line 1566, in _fit_transform_one\n    res = transformer.fit_transform(X, y, **params.get(\"fit_transform\", {}))\n  File \"/home/fcqdevadmin/anaconda3/lib/python3.14/site-packages/sklearn/utils/_set_output.py\", line 319, in wrapped\n    data_to_wrap = f(self, X, *args, **kwargs)\n  File \"/home/fcqdevadmin/anaconda3/lib/python3.14/site-packages/sklearn/base.py\", line 972, in fit_transform\n    return self.fit(X, y, **fit_params).transform(X)\n           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/home/fcqdevadmin/anaconda3/lib/python3.14/site-packages/sklearn/base.py\", line 1403, in wrapper\n    return fit_method(estimator, *args, **kwargs)\n  File \"/home/fcqdevadmin/anaconda3/lib/python3.14/site-packages/sklearn/impute/_base.py\", line 467, in fit\n    self.statistics_ = self._dense_fit(\n                       ~~~~~~~~~~~~~~~^\n        X, self.strategy, self.missing_values, fill_value\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/home/fcqdevadmin/anaconda3/lib/python3.14/site-packages/sklearn/impute/_base.py\", line 531, in _dense_fit\n    missing_mask = _get_mask(X, missing_values)\n  File \"/home/fcqdevadmin/anaconda3/lib/python3.14/site-packages/sklearn/utils/_mask.py\", line 59, in _get_mask\n    return _get_dense_mask(X, value_to_mask)\n  File \"/home/fcqdevadmin/anaconda3/lib/python3.14/site-packages/sklearn/utils/_mask.py\", line 32, in _get_dense_mask\n    Xt = _object_dtype_isnan(X)\n  File \"/home/fcqdevadmin/anaconda3/lib/python3.14/site-packages/sklearn/utils/fixes.py\", line 54, in _object_dtype_isnan\n    return X != X\n           ^^^^^^\n  File \"pandas/_libs/missing.pyx\", line 462, in pandas._libs.missing.NAType.__bool__\nTypeError: boolean value of NA is ambiguous\n",
+  "fin": "2026-11-30T21:54:33"
+}

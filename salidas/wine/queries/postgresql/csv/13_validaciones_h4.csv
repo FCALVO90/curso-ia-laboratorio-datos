@@ -1,0 +1,8 @@
+validacion,resultado,esperado,ok,origen
+filas_totales,6497,6497,t,PostgreSQL
+grupos_con_fuga,0,0,t,PostgreSQL
+grupos_unicos,5320,5320,t,PostgreSQL
+quality9_test,1,1,t,PostgreSQL
+quality9_train,3,3,t,PostgreSQL
+quality9_validation,1,1,t,PostgreSQL
+wine_id_unicos,6497,6497,t,PostgreSQL

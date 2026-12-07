@@ -1,0 +1,23 @@
+{
+  "run_id": "20261130_214316",
+  "inicio": "2026-11-30T21:43:16",
+  "configuracion": {
+    "random_state": 42,
+    "test_size": 0.25,
+    "cv_folds": 5,
+    "target": "species",
+    "numeric_features": [
+      "bill_length_mm",
+      "bill_depth_mm",
+      "flipper_length_mm",
+      "body_mass_g"
+    ],
+    "categorical_features": [
+      "island",
+      "sex"
+    ]
+  },
+  "estado": "ERROR",
+  "error": "(psycopg2.OperationalError) connection to server at \"localhost\" (127.0.0.1), port 5432 failed: fe_sendauth: no password supplied\n\n(Background on this error at: https://sqlalche.me/e/20/e3q8)",
+  "fin": "2026-11-30T21:43:17"
+}

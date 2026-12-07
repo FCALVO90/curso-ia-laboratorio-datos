@@ -1,0 +1,11 @@
+validacion,resultado,esperado,ok,origen
+filas_test,969,969,true,MongoDB
+filas_totales,6497,6497,true,MongoDB
+filas_train,4543,4543,true,MongoDB
+filas_validation,985,985,true,MongoDB
+grupos_con_fuga,0,0,true,MongoDB
+grupos_unicos,5320,5320,true,MongoDB
+quality9_test,1,1,true,MongoDB
+quality9_train,3,3,true,MongoDB
+quality9_validation,1,1,true,MongoDB
+wine_id_unicos,6497,6497,true,MongoDB

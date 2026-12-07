@@ -1,0 +1,12 @@
+H4 - Taller MongoDB Wine
+==================================================
+Consultas ejecutadas: 15
+CSV generados: 15
+Filas: 6497
+wine_id unicos: 6497
+Grupos unicos: 5320
+Validaciones OK: 10
+Validaciones ERROR: 0
+Perfiles variables: 36
+Parametros pipeline: 12
+Filas dashboard: 39

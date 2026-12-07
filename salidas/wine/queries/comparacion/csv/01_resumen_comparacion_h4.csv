@@ -1,0 +1,16 @@
+consulta,archivo,filas_postgresql,filas_mongodb,estado,observacion
+Q01,01_inventario_h4.csv,1,1,OK,
+Q02,02_resumen_particiones_h4.csv,3,3,OK,
+Q03,03_distribucion_quality_h4.csv,21,21,OK,
+Q04,04_tipo_vino_quality_h4.csv,39,39,OK,
+Q05,05_perfil_variables_h4.csv,36,36,OK,
+Q06,06_resumen_tipo_vino_h4.csv,6,6,OK,
+Q07,07_correlaciones_quality_h4.csv,33,33,OK,
+Q08,08_medias_por_quality_h4.csv,39,39,OK,
+Q09,09_calidad_extrema_h4.csv,9,9,OK,
+Q10,10_duplicados_particion_h4.csv,3,3,OK,
+Q11,11_control_fuga_h4.csv,1,1,OK,
+Q12,12_parametros_pipeline_h4.csv,12,12,OK,
+Q13,13_validaciones_h4.csv,7,10,OK,Comparacion normalizada por diferencias de diseño
+Q14,14_dashboard_quality_h4.csv,39,39,OK,
+Q15,15_resumen_final_h4.csv,1,1,OK,Comparacion normalizada por diferencias de diseño
