@@ -79,6 +79,8 @@ def leer_simbolos(name):
     valor_env = os.getenv(name)
     if valor_env is None:
         return list(TARGET_SYMBOLS)
+    if valor_env.strip().upper() in {"ALL", "TODOS", "*"}:
+        return None
     simbolos = sorted({s.strip().upper() for s in valor_env.split(",") if s.strip()})
     if not simbolos:
         raise ValueError(f"{name} debe contener al menos un símbolo separado por comas")
