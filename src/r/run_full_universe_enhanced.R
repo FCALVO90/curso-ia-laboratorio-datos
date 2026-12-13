@@ -10,8 +10,7 @@
 #      - siguientes 60 sesiones
 #   3. Construir portfolios -> 10 estrategias -> portfolio_simulations
 #   4. Generar gráficos de estrategias
-#   5. Informe comercial -> HTML + Word obligatorios; PDF opcional si existe LaTeX
-#   6. TOP PICKS -> rentables + seguros + tendencia alcista
+#   5. TOP PICKS -> rentables + seguros + tendencia alcista
 #
 # EJECUCIÓN:
 #   Rscript src/r/run_full_universe_enhanced.R
@@ -44,10 +43,12 @@ config <- list(
   base_dir=BASE_DIR,
   script_dir=file.path(BASE_DIR,"src","r"),
   output_dir=file.path(BASE_DIR,"salidas","yfinance","r"),
-  report_dir=file.path(BASE_DIR,"src","markdown_r"),
-  log_dir=file.path(BASE_DIR,"salidas","yfinance","r","logs"),
+  log_dir=Sys.getenv(
+    "PIPELINE_RUN_LOG_DIR",
+    file.path(BASE_DIR,"salidas","logs","yfinance","v4_full",format(Sys.time(),"%Y%m%d_%H%M%S"))
+  ),
   run_predictions=TRUE, run_simulations=TRUE, run_visualizations=TRUE,
-  run_report=TRUE, run_top_picks=TRUE, skip_db_check=FALSE
+  run_top_picks=TRUE, skip_db_check=FALSE
 )
 
 # Creamos únicamente directorios de salida que ya forman parte de la arquitectura.
@@ -62,7 +63,16 @@ log_msg <- function(msg,level="INFO"){
 }
 
 # Estados: NA=no ejecutada, TRUE=correcta, FALSE=fallida.
-phase_status <- list(training=NA,predictions=NA,simulations=NA,visualizations=NA,report=NA,top_picks=NA)
+phase_status <- list(
+  training=NA,
+  fx_training=NA,
+  predictions=NA,
+  fx_walkforward=NA,
+  simulations=NA,
+  visualizations=NA,
+  investment_simulations=NA,
+  top_picks=NA
+)
 
 log_msg("════════════════════════ PIPELINE START ════════════════════════","START")
 log_msg(paste("HOME.............:",HOME_DIR))
@@ -71,6 +81,38 @@ log_msg(paste("Scripts R........:",config$script_dir))
 log_msg(paste("Salidas..........:",config$output_dir))
 log_msg(paste("Logs.............:",config$log_dir))
 log_msg(paste("Log actual.......:",LOG_FILE))
+log_msg(paste("Currencies.......:",Sys.getenv("PIPELINE_CURRENCIES","<NOT SET>")))
+log_msg(paste("Base currency....:",Sys.getenv("PIPELINE_BASE_CURRENCY","<NOT SET>")))
+log_msg(paste("FX enabled.......:",Sys.getenv("PIPELINE_FX_ENABLED","<NOT SET>")))
+log_msg(paste("FX forecast mode.:",Sys.getenv("PIPELINE_FX_FORECAST_MODE","<NOT SET>")))
+log_msg(paste("Realized quality.:",Sys.getenv("PORTFOLIO_MAX_ABS_REALIZED_LOG_RETURN","<NOT SET>")))
+log_msg(paste("Max instruments..:",Sys.getenv("PIPELINE_MAX_INSTRUMENTS","ALL")))
+
+required_v4_environment <- c(
+  PIPELINE_CURRENCIES="EUR,USD,GBP",
+  PIPELINE_BASE_CURRENCY="EUR",
+  PIPELINE_FX_ENABLED="true",
+  PIPELINE_FX_FORECAST_MODE="zero",
+  PORTFOLIO_MAX_ABS_REALIZED_LOG_RETURN="0.40"
+)
+
+for(environment_name in names(required_v4_environment)){
+  actual_value <- Sys.getenv(environment_name,"")
+  expected_value <- required_v4_environment[[environment_name]]
+  if(!identical(tolower(actual_value),tolower(expected_value))){
+    stop(
+      "Invalid V4 environment: ",environment_name,
+      " | expected=",expected_value,
+      " | actual=",if(nzchar(actual_value)) actual_value else "<EMPTY>"
+    )
+  }
+}
+
+if(nzchar(Sys.getenv("PIPELINE_MAX_INSTRUMENTS",""))){
+  stop("PIPELINE_MAX_INSTRUMENTS must be unset for the full-universe parent run")
+}
+
+log_msg("✓ V4 environment validated | full universe | FX ZERO | base EUR | realized-quality 0.40","CHECK")
 
 # ═════════════════════════════════════════════════════════════════════════════
 # 2. CREDENCIALES POSTGRESQL
@@ -117,20 +159,89 @@ validate_script <- function(path){
 }
 
 # Ejecutor común: valida script, mide tiempo, captura errores y devuelve TRUE/FALSE.
-run_phase_script <- function(script,label){
-  validate_script(script); t0 <- Sys.time()
-  log_msg(paste("▶ INICIANDO:",label),"START")
-  log_msg(paste("  Script:",script))
+# Ejecutor común:
+# - valida que el script exista
+# - ejecuta cada fase en un proceso R independiente
+# - evita compartir conexiones/objetos externos entre fases
+# - conserva stdout/stderr en la consola del orquestador
+# - mide tiempo y devuelve TRUE/FALSE según el exit status
+run_phase_script <- function(script, label) {
+
+  validate_script(script)
+  t0 <- Sys.time()
+
+  log_msg(paste("▶ INICIANDO:", label), "START")
+  log_msg(paste("  Script:", script))
+
   result <- tryCatch({
-    source(script,local=new.env(parent=globalenv()))
-    elapsed <- as.numeric(difftime(Sys.time(),t0,units="mins"))
-    log_msg(sprintf("✓ FINALIZADO: %s | %.2f minutos",label,elapsed),"SUCCESS"); TRUE
-  },error=function(e){
-    elapsed <- as.numeric(difftime(Sys.time(),t0,units="mins"))
-    log_msg(sprintf("✗ ERROR EN: %s | %.2f minutos",label,elapsed),"ERROR")
-    log_msg(paste("  Motivo:",conditionMessage(e)),"ERROR"); FALSE
+
+    rscript_bin <- file.path(R.home("bin"), "Rscript")
+
+    status <- system2(
+      command = rscript_bin,
+      args = script,
+      stdout = "",
+      stderr = ""
+    )
+
+    elapsed <- as.numeric(
+      difftime(Sys.time(), t0, units = "mins")
+    )
+
+    if (is.null(status) || identical(as.integer(status), 0L)) {
+
+      log_msg(
+        sprintf(
+          "✓ FINALIZADO: %s | %.2f minutos",
+          label,
+          elapsed
+        ),
+        "SUCCESS"
+      )
+
+      TRUE
+
+    } else {
+
+      log_msg(
+        sprintf(
+          "✗ ERROR EN: %s | %.2f minutos | exit_status=%s",
+          label,
+          elapsed,
+          as.character(status)
+        ),
+        "ERROR"
+      )
+
+      FALSE
+    }
+
+  }, error = function(e) {
+
+    elapsed <- as.numeric(
+      difftime(Sys.time(), t0, units = "mins")
+    )
+
+    log_msg(
+      sprintf(
+        "✗ ERROR EN: %s | %.2f minutos",
+        label,
+        elapsed
+      ),
+      "ERROR"
+    )
+
+    log_msg(
+      paste("  Motivo:", conditionMessage(e)),
+      "ERROR"
+    )
+
+    FALSE
   })
-  gc(verbose=FALSE); result
+
+  gc(verbose = FALSE)
+
+  result
 }
 
 # ═════════════════════════════════════════════════════════════════════════════
@@ -166,9 +277,9 @@ if(!config$skip_db_check){
 }else log_msg("⊘ Validación PostgreSQL desactivada por configuración.","WARNING")
 
 # ═════════════════════════════════════════════════════════════════════════════
-# FASE 1/6 - ENTRENAMIENTO DE LOS 5 MODELOS
+# FASE 1/5 - ENTRENAMIENTO DE LOS 5 MODELOS
 # ═════════════════════════════════════════════════════════════════════════════
-log_msg("════════ FASE 1/6 - TRAIN + STORE MODELS ════════","PHASE")
+log_msg("════════ FASE 1/5 - TRAIN + STORE MODELS ════════","PHASE")
 if(config$run_predictions){
   log_msg("Objetivo: entrenar 5 modelos con TODO el histórico.")
   log_msg("Destino esperado: trained_models + model_evaluation_metrics.")
@@ -176,10 +287,45 @@ if(config$run_predictions){
   phase_status$training <- run_phase_script(train_script,"Entrenamiento y almacenamiento de modelos")
 }else{log_msg("⊘ Entrenamiento desactivado.","WARNING");phase_status$training <- NA}
 
+# ============================================================================
+# FASE 1B - ENTRENAMIENTO Y ALMACENAMIENTO DE MODELOS FX
+# ============================================================================
+log_msg("════════ FASE 1B - TRAIN + STORE FX MODELS ════════","PHASE")
+
+if(
+  config$run_predictions &&
+  isTRUE(phase_status$training)
+){
+  log_msg("Objetivo: entrenar y almacenar los modelos de divisa a partir de fx_rates.")
+  log_msg("Destinos esperados: fx_trained_models + fx_model_evaluation_metrics.")
+
+  fx_train_script <- file.path(
+    config$script_dir,
+    "train_and_store_fx_models.R"
+  )
+
+  phase_status$fx_training <- run_phase_script(
+    fx_train_script,
+    "Entrenamiento y almacenamiento de modelos FX"
+  )
+
+}else if(config$run_predictions){
+
+  log_msg(
+    "⊘ ENTRENAMIENTO FX OMITIDO: el entrenamiento MARKET anterior no terminó correctamente.",
+    "ERROR"
+  )
+
+  phase_status$fx_training <- FALSE
+
+}else{
+
+  phase_status$fx_training <- NA
+}
 # ═════════════════════════════════════════════════════════════════════════════
-# FASE 2/6 - PREDICCIONES
+# FASE 2/5 - PREDICCIONES
 # ═════════════════════════════════════════════════════════════════════════════
-log_msg("════════ FASE 2/6 - PREDICTIONS ════════","PHASE")
+log_msg("════════ FASE 2/5 - PREDICTIONS ════════","PHASE")
 if(config$run_predictions && isTRUE(phase_status$training)){
   log_msg("Objetivo: cargar modelos almacenados y generar predicciones.")
   log_msg("Ventana histórica esperada: último año diario frente al valor real.")
@@ -188,14 +334,70 @@ if(config$run_predictions && isTRUE(phase_status$training)){
   predict_script <- file.path(config$script_dir,"predict_from_stored_models.R")
   phase_status$predictions <- run_phase_script(predict_script,"Predicción desde modelos almacenados")
 }else if(config$run_predictions){
-  log_msg("⊘ PREDICCIONES OMITIDAS: el entrenamiento anterior no terminó correctamente.","ERROR")
+  log_msg(
+  "⊘ PREDICCIONES OMITIDAS: MARKET o FX training no terminaron correctamente.",
+  "ERROR"
+)
   phase_status$predictions <- FALSE
 }else phase_status$predictions <- NA
 
+# ============================================================================
+# FASE 2B - VALIDACION WALK-FORWARD FX
+# ============================================================================
+log_msg("════════ FASE 2B - FX WALK-FORWARD VALIDATION ════════","PHASE")
+
+if(
+  config$run_predictions &&
+  isTRUE(phase_status$fx_training) &&
+  isTRUE(phase_status$predictions)
+){
+
+  log_msg("Objetivo: validar fuera de muestra los modelos FX.")
+  log_msg("Destinos esperados: fx_walkforward_predictions + fx_walkforward_model_metrics.")
+
+  fx_walkforward_script <- file.path(
+    config$script_dir,
+    "validate_fx_walkforward.R"
+  )
+
+Sys.setenv(
+  FX_WF_CURRENCIES="USD,GBP",
+  FX_WF_HORIZONS="5,60",
+  FX_WF_MODELS="zero,ols,rf,xgb,nn,ensemble",
+  FX_WF_FOLDS="250",
+  FX_WF_STEP_SESSIONS="5",
+  FX_WF_MIN_TRAIN_ROWS="2000",
+  FX_WF_RF_TREES="100",
+  FX_WF_XGB_ROUNDS="150",
+  FX_WF_NN_SIZE="6",
+  FX_WF_NN_MAXIT="100",
+  FX_WF_SEED="42",
+  FX_WF_WRITE_LEGACY="false"
+)
+
+  phase_status$fx_walkforward <- run_phase_script(
+    fx_walkforward_script,
+    "Validacion walk-forward FX"
+  )
+
+}else if(config$run_predictions){
+
+  log_msg(
+    "⊘ FX WALK-FORWARD OMITIDO: FX training o predictions no terminaron correctamente.",
+    "ERROR"
+  )
+
+  phase_status$fx_walkforward <- FALSE
+
+}else{
+
+  phase_status$fx_walkforward <- NA
+}
+
 # ═════════════════════════════════════════════════════════════════════════════
-# FASE 3/6 - SIMULACIÓN DE PORTFOLIOS
+# FASE 3/5 - SIMULACIÓN DE PORTFOLIOS
 # ═════════════════════════════════════════════════════════════════════════════
-log_msg("════════ FASE 3/6 - PORTFOLIO SIMULATIONS ════════","PHASE")
+log_msg("════════ FASE 3/5 - PORTFOLIO SIMULATIONS ════════","PHASE")
 if(config$run_simulations && isTRUE(phase_status$predictions)){
   log_msg("Objetivo: construir portfolios utilizando predicted_models.")
   log_msg("Estrategias esperadas: 10.")
@@ -208,9 +410,9 @@ if(config$run_simulations && isTRUE(phase_status$predictions)){
 }else phase_status$simulations <- NA
 
 # ═════════════════════════════════════════════════════════════════════════════
-# FASE 4/6 - VISUALIZACIONES
+# FASE 4/5 - VISUALIZACIONES
 # ═════════════════════════════════════════════════════════════════════════════
-log_msg("════════ FASE 4/6 - VISUALIZATIONS ════════","PHASE")
+log_msg("════════ FASE 4/5 - VISUALIZATIONS ════════","PHASE")
 if(config$run_visualizations && isTRUE(phase_status$simulations)){
   log_msg("Objetivo: generar gráficos de las estrategias de portfolio.")
   log_msg("Incluye visualizaciones de predicción frente a valores reales.")
@@ -221,54 +423,138 @@ if(config$run_visualizations && isTRUE(phase_status$simulations)){
   phase_status$visualizations <- FALSE
 }else phase_status$visualizations <- NA
 
-# ═════════════════════════════════════════════════════════════════════════════
-# FASE 5/6 - INFORME COMERCIAL
-# ═════════════════════════════════════════════════════════════════════════════
-log_msg("════════ FASE 5/6 - COMMERCIAL REPORT ════════","PHASE")
-if(config$run_report && isTRUE(phase_status$visualizations)){
-  report_template <- file.path(config$report_dir,"portfolio_commercial_report_complete_methodology.Rmd")
-  log_msg(paste("Template:",report_template))
-  log_msg("Formatos obligatorios: HTML + Word.")
-  log_msg("Formato opcional: PDF, dependiente de LaTeX.")
+# ============================================================================
+# INVESTMENT SIMULATIONS
+# MARKET + FX -> investment_simulations -> investment_simulation_summary
+# Debe completarse antes de TOP PICKS.
+# ============================================================================
+log_msg("════════ INVESTMENT SIMULATIONS ════════","PHASE")
 
-  if(!file.exists(report_template)){log_msg("✗ Template Rmd no encontrado.","ERROR");phase_status$report <- FALSE
-  }else if(!requireNamespace("rmarkdown",quietly=TRUE)){log_msg("✗ Falta el paquete R 'rmarkdown'.","ERROR");phase_status$report <- FALSE
-  }else{
-    report_start <- Sys.time(); stamp <- format(Sys.time(),"%Y%m%d_%H%M%S"); base_name <- paste0("portfolio_report_",stamp)
-    formats <- list(html=list(fmt="html_document",ext="html",mandatory=TRUE),word=list(fmt="word_document",ext="docx",mandatory=TRUE),pdf=list(fmt="pdf_document",ext="pdf",mandatory=FALSE))
-    succeeded <- character(0); failed <- character(0)
+if(
+  config$run_top_picks &&
+  isTRUE(phase_status$predictions) &&
+  isTRUE(phase_status$fx_walkforward)
+){
 
-    for(nm in names(formats)){
-      f <- formats[[nm]]; t0 <- Sys.time(); output_name <- paste0(base_name,".",f$ext)
-      log_msg(paste("▶ Generando",toupper(nm),"->",output_name))
-      ok <- tryCatch({
-        rmarkdown::render(input=report_template,output_format=f$fmt,output_file=output_name,output_dir=config$output_dir,quiet=TRUE,envir=new.env(parent=globalenv()))
-        log_msg(sprintf("✓ %s generado | %.1f segundos",toupper(nm),as.numeric(difftime(Sys.time(),t0,units="secs"))),"SUCCESS"); TRUE
-      },error=function(e){
-        level <- if(isTRUE(f$mandatory)) "ERROR" else "WARNING"
-        log_msg(sprintf("✗ %s falló | %.1f segundos",toupper(nm),as.numeric(difftime(Sys.time(),t0,units="secs"))),level)
-        log_msg(paste("  Motivo:",conditionMessage(e)),level); FALSE
-      })
-      if(ok) succeeded <- c(succeeded,nm) else failed <- c(failed,nm)
+  investment_script <- file.path(
+    config$script_dir,
+    "build_investment_simulations.R"
+  )
+
+  validate_script(investment_script)
+
+  # Obtenemos exclusivamente el run_id más reciente de forecasts.
+  # Este mismo run_id se transmite al constructor de simulaciones.
+  con_investment <- NULL
+
+  current_investment_run_id <- tryCatch({
+
+    con_investment <- DBI::dbConnect(
+      RPostgres::Postgres(),
+      host=config$db_host,
+      port=config$db_port,
+      dbname=config$db_name,
+      user=config$db_user,
+      password=config$db_pass,
+      connect_timeout=10
+    )
+
+    run_info <- DBI::dbGetQuery(
+      con_investment,
+      "
+      SELECT
+          run_id,
+          MAX(as_of_date) AS as_of_date,
+          COUNT(*) AS forecast_rows,
+          COUNT(DISTINCT instrument_id) AS instruments
+      FROM yahoo_finance.current_market_forecasts
+      GROUP BY run_id
+      ORDER BY
+          MAX(as_of_date) DESC,
+          run_id DESC
+      LIMIT 1
+      "
+    )
+
+    if(!nrow(run_info))
+      stop("current_market_forecasts does not contain a forecast run")
+
+    selected_run_id <- as.character(run_info$run_id[[1]])
+
+    if(!nzchar(selected_run_id))
+      stop("Forecast run_id is empty")
+
+    log_msg(
+      paste(
+        "Investment run seleccionado:",
+        selected_run_id,
+        "| as_of=",
+        as.character(run_info$as_of_date[[1]]),
+        "| forecasts=",
+        format(
+          as.numeric(run_info$forecast_rows[[1]]),
+          big.mark=",",
+          scientific=FALSE
+        ),
+        "| instruments=",
+        format(
+          as.numeric(run_info$instruments[[1]]),
+          big.mark=",",
+          scientific=FALSE
+        )
+      ),
+      "CHECK"
+    )
+
+    selected_run_id
+
+  }, finally={
+
+    if(
+      !is.null(con_investment) &&
+      DBI::dbIsValid(con_investment)
+    ){
+      DBI::dbDisconnect(con_investment)
     }
 
-    # HTML y WORD determinan el éxito de esta fase. PDF no bloquea el pipeline.
-    phase_status$report <- all(c("html","word") %in% succeeded)
-    log_msg(paste("Informes correctos:",if(length(succeeded)) paste(succeeded,collapse=", ") else "ninguno"))
-    if(length(failed)) log_msg(paste("Informes fallidos:",paste(failed,collapse=", ")),"WARNING")
-    log_msg(sprintf("Tiempo total informes: %.2f minutos",as.numeric(difftime(Sys.time(),report_start,units="mins"))))
-    if(isTRUE(phase_status$report)) log_msg("✓ INFORME OK: HTML + Word generados correctamente.","SUCCESS") else log_msg("✗ INFORME KO: falta HTML y/o Word.","ERROR")
-  }
-}else if(config$run_report){
-  log_msg("⊘ INFORME OMITIDO: las visualizaciones no terminaron correctamente.","ERROR")
-  phase_status$report <- FALSE
-}else phase_status$report <- NA
+  })
+
+  # build_investment_simulations.R ya soporta esta variable.
+  Sys.setenv(
+    INVESTMENT_RUN_ID=current_investment_run_id
+  )
+
+  phase_status$investment_simulations <- run_phase_script(
+    investment_script,
+    paste0(
+      "Simulaciones de inversión | run_id=",
+      current_investment_run_id
+    )
+  )
+
+}else if(config$run_top_picks){
+
+  log_msg(
+    "⊘ INVESTMENT SIMULATIONS OMITIDAS: predictions o FX walk-forward no terminaron correctamente.",
+    "ERROR"
+  )
+
+  phase_status$investment_simulations <- FALSE
+
+}else{
+
+  phase_status$investment_simulations <- NA
+}
 
 # ═════════════════════════════════════════════════════════════════════════════
-# FASE 6/6 - TOP PICKS
+# FASE 5/5 - TOP PICKS
 # ═════════════════════════════════════════════════════════════════════════════
-log_msg("════════ FASE 6/6 - TOP PICKS ════════","PHASE")
-if(config$run_top_picks && isTRUE(phase_status$predictions)){
+log_msg("════════ FASE 5/5 - TOP PICKS ════════","PHASE")
+if(
+  config$run_top_picks &&
+  isTRUE(phase_status$predictions) &&
+  isTRUE(phase_status$investment_simulations)
+){
   log_msg("Objetivo: localizar activos rentables, seguros y con tendencia alcista.")
   log_msg("Salidas esperadas: PNG + HTML + Word + CSV.")
   tp_analysis <- file.path(config$script_dir,"top_picks_analysis.R")
@@ -276,22 +562,52 @@ if(config$run_top_picks && isTRUE(phase_status$predictions)){
   tp_start <- Sys.time()
 
   phase_status$top_picks <- tryCatch({
-    validate_script(tp_analysis); validate_script(tp_render)
+    validate_script(tp_analysis)
+    validate_script(tp_render)
+
     log_msg("▶ Ejecutando selección y análisis TOP PICKS...")
     source(tp_analysis,local=new.env(parent=globalenv()))
     log_msg("✓ Análisis TOP PICKS terminado.","SUCCESS")
+
     log_msg("▶ Generando gráficos/informes TOP PICKS...")
     source(tp_render,local=new.env(parent=globalenv()))
-    log_msg(sprintf("✓ TOP PICKS terminado | %.2f minutos | %s",as.numeric(difftime(Sys.time(),tp_start,units="mins")),file.path(config$output_dir,"top_picks")),"SUCCESS")
+
+    log_msg(
+      sprintf(
+        "✓ TOP PICKS terminado | %.2f minutos | %s",
+        as.numeric(difftime(Sys.time(),tp_start,units="mins")),
+        file.path(config$output_dir,"top_picks")
+      ),
+      "SUCCESS"
+    )
+
     TRUE
+
   },error=function(e){
-    log_msg(paste("✗ TOP PICKS FALLÓ:",conditionMessage(e)),"ERROR"); FALSE
+
+    log_msg(
+      paste("✗ TOP PICKS FALLÓ:",conditionMessage(e)),
+      "ERROR"
+    )
+
+    FALSE
   })
+
   gc(verbose=FALSE)
+
 }else if(config$run_top_picks){
-  log_msg("⊘ TOP PICKS OMITIDO: las predicciones no terminaron correctamente.","ERROR")
+
+  log_msg(
+    "⊘ TOP PICKS OMITIDO: predictions o investment simulations no terminaron correctamente.",
+    "ERROR"
+  )
+
   phase_status$top_picks <- FALSE
-}else phase_status$top_picks <- NA
+
+}else{
+
+  phase_status$top_picks <- NA
+}
 
 # ═════════════════════════════════════════════════════════════════════════════
 # RESUMEN FINAL

@@ -469,6 +469,7 @@ run_training <- function() {
   msg("Chunk size: ", chunk_size)
   msg("Holdout H5/H60: every ", holdout_every_h5, "/", holdout_every_h60, " sessions")
   msg("Winsor limits: ", winsor_low, "/", winsor_high)
+  msg("Market quality mode: ", market_quality_mode)
 
   # --------------------------------------------------------------------------
   # Determine holdout and training boundaries.
@@ -568,8 +569,11 @@ run_training <- function() {
       next
     }
 
-    valid_base <- complete.cases(x[, ..feature_cols]) &
-                  is.finite(x$adj_close) & x$adj_close >= min_price
+    base_feature_valid <- complete.cases(x[, ..feature_cols]) &
+                          is.finite(x$adj_close) & x$adj_close >= min_price
+    if(market_quality_mode!="legacy") summarize_market_quality(x,paste0("training chunk ",i))
+    valid_base <- base_feature_valid & quality_gate(x)
+    if(market_quality_mode=="clean_v1") msg("  CLEAN V1 gate | base-valid=",format(sum(base_feature_valid),big.mark=",")," | retained=",format(sum(valid_base),big.mark=",")," | removed=",format(sum(base_feature_valid & !quality_gate(x)),big.mark=","))
 
     has_5 <- is.finite(x$fwd_lr_5) & !is.na(x$fwd_date_5)
     has_60 <- is.finite(x$fwd_lr_60) & !is.na(x$fwd_date_60)
@@ -612,7 +616,7 @@ run_training <- function() {
       elapsed
     ))
 
-    rm(x, bt_candidates, fc_candidates, valid_base, has_5, has_60, has_targets)
+    rm(x, bt_candidates, fc_candidates, base_feature_valid, valid_base, has_5, has_60, has_targets)
     gc(FALSE)
   }
 

@@ -128,8 +128,27 @@ backtest_days <- suppressWarnings(as.integer(Sys.getenv("PIPELINE_BACKTEST_DAYS"
 embargo_days <- suppressWarnings(as.integer(Sys.getenv("PIPELINE_EMBARGO_DAYS", "90")))
 forecast_steps <- suppressWarnings(as.integer(Sys.getenv("PIPELINE_FORECAST_STEPS", "60")))
 max_instruments <- suppressWarnings(as.integer(Sys.getenv("PIPELINE_MAX_INSTRUMENTS", "0")))
-currency_filter <- toupper(trimws(Sys.getenv("PIPELINE_CURRENCY", "")))
+# Monedas del universo. PIPELINE_CURRENCIES tiene prioridad y admite una lista
+# separada por comas. PIPELINE_CURRENCY se conserva como compatibilidad V3.x.
+currencies_env <- trimws(Sys.getenv("PIPELINE_CURRENCIES", ""))
+legacy_currency_env <- trimws(Sys.getenv("PIPELINE_CURRENCY", ""))
+if (!nzchar(currencies_env) && nzchar(legacy_currency_env)) currencies_env <- legacy_currency_env
+currency_filters <- unique(toupper(trimws(strsplit(currencies_env, ",", fixed=TRUE)[[1]])))
+currency_filters <- currency_filters[nzchar(currency_filters)]
+currency_filter <- if (length(currency_filters) == 1L) currency_filters[[1L]] else paste(currency_filters, collapse=",")
+base_currency <- toupper(trimws(Sys.getenv("PIPELINE_BASE_CURRENCY", "EUR")))
+fx_enabled <- tolower(trimws(Sys.getenv("PIPELINE_FX_ENABLED", "false"))) %in% c("1", "true", "yes", "y")
 exclude_complex_products <- tolower(trimws(Sys.getenv("PIPELINE_EXCLUDE_COMPLEX_PRODUCTS", "false"))) %in% c("1", "true", "yes", "y")
+market_quality_mode <- tolower(trimws(Sys.getenv("PIPELINE_MARKET_QUALITY_MODE", "legacy")))
+if (!market_quality_mode %in% c("legacy", "diagnostic", "clean_v1")) stop("PIPELINE_MARKET_QUALITY_MODE must be legacy, diagnostic or clean_v1")
+market_quality_window <- suppressWarnings(as.integer(Sys.getenv("PIPELINE_MARKET_QUALITY_WINDOW", "60")))
+market_quality_min_ohlc_rate <- suppressWarnings(as.numeric(Sys.getenv("PIPELINE_MARKET_QUALITY_MIN_OHLC_RATE", "0.90")))
+market_quality_min_volume_rate <- suppressWarnings(as.numeric(Sys.getenv("PIPELINE_MARKET_QUALITY_MIN_VOLUME_RATE", "0.50")))
+market_quality_min_change_rate <- suppressWarnings(as.numeric(Sys.getenv("PIPELINE_MARKET_QUALITY_MIN_CHANGE_RATE", "0.50")))
+market_quality_max_extreme_returns <- suppressWarnings(as.integer(Sys.getenv("PIPELINE_MARKET_QUALITY_MAX_EXTREME_RETURNS", "2")))
+market_quality_extreme_log_return <- suppressWarnings(as.numeric(Sys.getenv("PIPELINE_MARKET_QUALITY_EXTREME_LOG_RETURN", as.character(log(2)))))
+market_quality_change_epsilon <- suppressWarnings(as.numeric(Sys.getenv("PIPELINE_MARKET_QUALITY_CHANGE_EPSILON", "1e-12")))
+market_quality_config <- list(version="clean_v1", window=market_quality_window, min_ohlc_rate=market_quality_min_ohlc_rate, min_volume_rate=market_quality_min_volume_rate, min_change_rate=market_quality_min_change_rate, max_extreme_returns=market_quality_max_extreme_returns, extreme_log_return=market_quality_extreme_log_return, change_epsilon=market_quality_change_epsilon, history_lag=1L)
 
 if (is.na(history_start)) stop("PIPELINE_HISTORY_START is not a valid date")
 if (is.na(min_obs) || min_obs < 60L) stop("PIPELINE_MIN_OBS must be >= 60")
@@ -138,20 +157,35 @@ if (is.na(backtest_days) || backtest_days < 30L) stop("PIPELINE_BACKTEST_DAYS mu
 if (is.na(embargo_days) || embargo_days < 0L) stop("PIPELINE_EMBARGO_DAYS must be >= 0")
 if (is.na(forecast_steps) || forecast_steps < 1L) stop("PIPELINE_FORECAST_STEPS must be >= 1")
 if (is.na(max_instruments) || max_instruments < 0L) stop("PIPELINE_MAX_INSTRUMENTS must be >= 0")
-if (nzchar(currency_filter) && !grepl("^[A-Z]{3}$", currency_filter))
-  stop("PIPELINE_CURRENCY must be empty or a 3-letter currency code")
+if (is.na(market_quality_window) || market_quality_window < 20L) stop("PIPELINE_MARKET_QUALITY_WINDOW must be >= 20")
+for (quality_rate_name in c("market_quality_min_ohlc_rate", "market_quality_min_volume_rate", "market_quality_min_change_rate")) {
+  quality_rate_value <- get(quality_rate_name)
+  if (is.na(quality_rate_value) || !is.finite(quality_rate_value) || quality_rate_value < 0 || quality_rate_value > 1) stop(quality_rate_name, " must be between 0 and 1")
+}
+if (is.na(market_quality_max_extreme_returns) || market_quality_max_extreme_returns < 0L) stop("PIPELINE_MARKET_QUALITY_MAX_EXTREME_RETURNS must be >= 0")
+if (is.na(market_quality_extreme_log_return) || !is.finite(market_quality_extreme_log_return) || market_quality_extreme_log_return <= 0) stop("PIPELINE_MARKET_QUALITY_EXTREME_LOG_RETURN must be > 0")
+if (is.na(market_quality_change_epsilon) || !is.finite(market_quality_change_epsilon) || market_quality_change_epsilon < 0) stop("PIPELINE_MARKET_QUALITY_CHANGE_EPSILON must be >= 0")
+if (length(currency_filters) && any(!grepl("^[A-Z]{3}$", currency_filters)))
+  stop("PIPELINE_CURRENCIES must be empty or contain comma-separated 3-letter currency codes")
+if (!grepl("^[A-Z]{3}$", base_currency))
+  stop("PIPELINE_BASE_CURRENCY must be a 3-letter currency code")
 
 msg("Pipeline architecture | horizons=", paste(horizons, collapse=", "),
     " | base_models=", paste(base_models, collapse=", "),
     " | ensemble=TRUE | feature_set=", feature_set,
     " | features=", length(feature_cols))
 msg("Universe configuration | history_start=", history_start,
-    " | currency=", if (nzchar(currency_filter)) currency_filter else "ALL",
+    " | currencies=", if (length(currency_filters)) paste(currency_filters, collapse=",") else "ALL",
+    " | base_currency=", base_currency, " | fx_enabled=", fx_enabled,
     " | min_obs=", min_obs, " | min_price=", min_price,
     " | max_instruments=", if (max_instruments > 0L) max_instruments else "ALL",
     " | exclude_complex_products=", exclude_complex_products)
 msg("Temporal configuration | backtest_days=", backtest_days,
     " | embargo_days=", embargo_days, " | forecast_steps=", forecast_steps)
+msg("Market quality | mode=", market_quality_mode, " | window=", market_quality_window,
+    " | min_OHLC=", market_quality_min_ohlc_rate, " | min_volume=", market_quality_min_volume_rate,
+    " | min_change=", market_quality_min_change_rate, " | max_extreme_returns=", market_quality_max_extreme_returns,
+    " | extreme_abs_log_return=", round(market_quality_extreme_log_return,6), " | history_lag=1")
 
 # ============================================================================
 # FEATURES AND FORWARD TARGETS
@@ -214,12 +248,64 @@ add_features <- function(x){
 }
 
 # ============================================================================
+# MARKET DATA QUALITY - CLEAN V1
+# ============================================================================
+# Eligibility only. All rolling statistics use t-60 ... t-1; no future target,
+# future price or realized return participates in this gate.
+add_market_quality <- function(x){
+  if (!nrow(x)) return(x)
+  setorder(x, instrument_id, price_date)
+  x[, quality_eligible := TRUE]
+  x[, quality_reason := "LEGACY_NOT_EVALUATED"]
+  if (market_quality_mode == "legacy") return(x)
+  required <- c("instrument_id","price_date","adj_close","valid_ohlc","positive_volume","ret")
+  missing <- setdiff(required,names(x)); if(length(missing)) stop("add_market_quality(): missing columns: ",paste(missing,collapse=", "))
+  window <- as.integer(market_quality_window)
+  x[, quality_history_count := seq_len(.N)-1L, by=instrument_id]
+  x[, quality_ohlc_rate := frollmean(shift(as.numeric(valid_ohlc),1L),window,align="right",na.rm=FALSE), by=instrument_id]
+  x[, quality_volume_rate := frollmean(shift(as.numeric(positive_volume),1L),window,align="right",na.rm=FALSE), by=instrument_id]
+  x[, quality_price_changed__ := as.numeric(is.finite(ret) & abs(ret)>market_quality_change_epsilon)]
+  x[, quality_change_rate := frollmean(shift(quality_price_changed__,1L),window,align="right",na.rm=FALSE), by=instrument_id]
+  x[, quality_extreme_return__ := as.numeric(is.finite(ret) & abs(ret)>market_quality_extreme_log_return)]
+  x[, quality_extreme_count := frollsum(shift(quality_extreme_return__,1L),window,align="right",na.rm=FALSE), by=instrument_id]
+  x[, quality_eligible := quality_history_count>=window & is.finite(quality_ohlc_rate) & quality_ohlc_rate>=market_quality_min_ohlc_rate & is.finite(quality_volume_rate) & quality_volume_rate>=market_quality_min_volume_rate & is.finite(quality_change_rate) & quality_change_rate>=market_quality_min_change_rate & is.finite(quality_extreme_count) & quality_extreme_count<=market_quality_max_extreme_returns]
+  x[, quality_reason := fcase(
+    quality_history_count<window,"INSUFFICIENT_HISTORY",
+    !is.finite(quality_ohlc_rate)|quality_ohlc_rate<market_quality_min_ohlc_rate,"LOW_OHLC_COVERAGE",
+    !is.finite(quality_volume_rate)|quality_volume_rate<market_quality_min_volume_rate,"LOW_VOLUME_COVERAGE",
+    !is.finite(quality_change_rate)|quality_change_rate<market_quality_min_change_rate,"STALE_PRICE_HISTORY",
+    !is.finite(quality_extreme_count)|quality_extreme_count>market_quality_max_extreme_returns,"EXCESS_HISTORICAL_JUMPS",
+    default="OK")]
+  x[, c("quality_price_changed__","quality_extreme_return__") := NULL]
+  x
+}
+summarize_market_quality <- function(x,label="market data"){
+  if(market_quality_mode=="legacy" || !nrow(x)) return(invisible(NULL))
+  eligible <- sum(x$quality_eligible %in% TRUE)
+  msg("Quality diagnostic | ",label," | rows=",format(nrow(x),big.mark=",")," | eligible=",format(eligible,big.mark=",")," (",round(100*eligible/max(1L,nrow(x)),2),"%) | rejected=",format(nrow(x)-eligible,big.mark=","))
+  reasons <- x[quality_reason!="OK",.N,by=quality_reason][order(-N)]
+  if(nrow(reasons)) msg("Quality reasons | ",label," | ",paste0(reasons$quality_reason,"=",format(reasons$N,big.mark=","),collapse=" | "))
+  invisible(reasons)
+}
+quality_gate <- function(x){
+  if(market_quality_mode!="clean_v1") return(rep(TRUE,nrow(x)))
+  if(!"quality_eligible" %in% names(x)) stop("quality_gate(): quality_eligible is missing")
+  !is.na(x$quality_eligible) & x$quality_eligible
+}
+
+# ============================================================================
 # MARKET CONTEXT CACHE AND ENRICHED FEATURES
 # ============================================================================
 .market_context_cache <- new.env(parent=emptyenv())
 
+currency_sql_condition <- function(column_name){
+  if (!length(currency_filters)) return("")
+  quoted <- paste(sprintf("'%s'", currency_filters), collapse=",")
+  sprintf("AND UPPER(TRIM(%s)) IN (%s)", column_name, quoted)
+}
+
 market_context_cache_key <- function(from){
-  paste(format(as.Date(from), "%Y-%m-%d"), currency_filter, exclude_complex_products, sep="|")
+  paste(format(as.Date(from), "%Y-%m-%d"), paste(currency_filters, collapse=","), base_currency, fx_enabled, exclude_complex_products, sep="|")
 }
 
 load_market_context <- function(con, from){
@@ -230,18 +316,11 @@ load_market_context <- function(con, from){
   if(exists(key,envir=.market_context_cache,inherits=FALSE)){
     msg(
       "Using cached market context | from=",warmup_from,
-      " | currency=",if(nzchar(currency_filter)) currency_filter else "ALL"
+      " | currencies=",if(length(currency_filters)) paste(currency_filters, collapse=",") else "ALL"
     )
     return(copy(get(key,envir=.market_context_cache,inherits=FALSE)))
   }
-  currency_sql <- if(nzchar(currency_filter)){
-    sprintf(
-      "AND UPPER(TRIM(im.currency_code))='%s'",
-      currency_filter
-    )
-  }else{
-    ""
-  }
+  currency_sql <- currency_sql_condition("im.currency_code")
   complex_sql <- if(isTRUE(exclude_complex_products)){
     "
       AND NOT (
@@ -304,7 +383,7 @@ load_market_context <- function(con, from){
   )
   msg(
     "Loading market context | from=",warmup_from,
-    " | currency=",if(nzchar(currency_filter)) currency_filter else "ALL"
+    " | currencies=",if(length(currency_filters)) paste(currency_filters, collapse=",") else "ALL"
   )
   raw <- as.data.table(DBI::dbGetQuery(con,query))
   if(!nrow(raw))
@@ -544,6 +623,7 @@ load_prices <- function(con, ids, from){
       " | positive_volume=", round(mean(prices$positive_volume)*100, 2), "%")
 
   prices <- add_features(prices)
+  prices <- add_market_quality(prices)
   if (feature_set %in% c("enriched", "hybrid")){
     context <- load_market_context(con, from)
     prices <- add_market_features(prices, context)
@@ -557,10 +637,8 @@ load_prices <- function(con, ids, from){
 load_universe <- function(con){
   optional_filters <- character()
 
-  if (nzchar(currency_filter)){
-    optional_filters <- c(optional_filters,
-      sprintf("AND UPPER(TRIM(im.currency_code))='%s'", currency_filter))
-  }
+  currency_condition <- currency_sql_condition("im.currency_code")
+  if (nzchar(currency_condition)) optional_filters <- c(optional_filters, currency_condition)
 
   if (isTRUE(exclude_complex_products)){
     optional_filters <- c(optional_filters, "
@@ -581,6 +659,9 @@ load_universe <- function(con){
        FROM yahoo_finance.price_bar_daily pb
        JOIN yahoo_finance.instrument_master im USING(instrument_id)
       WHERE im.is_active=TRUE
+        AND im.currency_code IS NOT NULL
+        AND BTRIM(im.currency_code) <> ''
+        AND UPPER(BTRIM(im.currency_code)) ~ '^[A-Z]{3}$'
         AND im.quote_type='EQUITY'
         AND pb.price_date>=DATE '%s'
         AND pb.adj_close>0
@@ -597,7 +678,8 @@ load_universe <- function(con){
   msg("Loading investment universe...")
   msg("Universe filters | history_start=", history_start,
       " | min_obs=", min_obs, " | min_price=", min_price,
-      " | currency=", if (nzchar(currency_filter)) currency_filter else "ALL",
+      " | currencies=", if (length(currency_filters)) paste(currency_filters, collapse=",") else "ALL",
+      " | base_currency=", base_currency, " | fx_enabled=", fx_enabled,
       " | exclude_complex_products=", exclude_complex_products)
 
   universe <- as.data.table(DBI::dbGetQuery(con, query))
@@ -616,6 +698,11 @@ load_universe <- function(con){
   if (anyNA(universe$instrument_id)) stop("Universe contains missing instrument identifiers")
   if (anyNA(universe$symbol) || any(!nzchar(universe$symbol))) stop("Universe contains missing symbols")
   if (anyDuplicated(universe$instrument_id)) stop("Universe contains duplicated instrument identifiers")
+  universe[, currency_code := toupper(trimws(currency_code))]
+  if (anyNA(universe$currency_code) || any(!grepl("^[A-Z]{3}$", universe$currency_code)))
+    stop("Universe contains missing or invalid currency codes")
+  if (length(currency_filters) && any(!universe$currency_code %in% currency_filters))
+    stop("Universe contains currencies outside PIPELINE_CURRENCIES")
 
   msg("Universe after quality filters: ", format(nrow(universe), big.mark=","), " instruments")
   msg("Instrument type distribution: ", paste(capture.output(print(universe[, .N, by=instrument_type][order(-N)])), collapse=" | "))
@@ -635,55 +722,1330 @@ load_universe <- function(con){
 }
 
 # ============================================================================
+# FX LAYER V4.0 - SAFE EUR BASE CONVERSION
+# ============================================================================
+# Purpose:
+#   Shared and auditable FX functions for training, prediction, portfolios and
+#   reports. This layer does not alter model targets automatically. Callers must
+#   opt in explicitly, which preserves the current V3.3 behaviour.
+#
+# Source table:
+#   yahoo_finance.fx_rates
+#
+# Stored quotation:
+#   currency_to_eur = EUR received for one unit of the local currency.
+#
+# Temporal safety:
+#   Every lookup is an as-of backward join. A row dated t can only use an FX
+#   observation dated t or earlier. A future FX observation is never selected.
+#
+# Exact total return for an investor whose base currency is EUR:
+#   (1 + local_return) * (1 + fx_return) - 1
+# ============================================================================
+
+.fx_cache <- new.env(parent=emptyenv())
+
+normalise_currency_codes <- function(codes){
+  codes <- unique(toupper(trimws(as.character(codes))))
+  codes <- codes[nzchar(codes) & !is.na(codes)]
+  invalid <- codes[!grepl("^[A-Z]{3}$", codes)]
+  if(length(invalid)) stop("Invalid currency codes: ", paste(invalid, collapse=", "))
+  codes
+}
+
+validate_fx_table <- function(con, currencies=c("EUR", "USD", "GBP"), max_lag_days=10L){
+  currencies <- normalise_currency_codes(currencies)
+  non_eur <- setdiff(currencies, "EUR")
+  max_lag_days <- as.integer(max_lag_days)
+  if(is.na(max_lag_days) || max_lag_days < 0L) stop("max_lag_days must be >= 0")
+
+  exists <- DBI::dbExistsTable(con, DBI::Id(schema="yahoo_finance", table="fx_rates"))
+  if(!exists) stop("Missing table yahoo_finance.fx_rates")
+
+  required <- c("fecha", "moneda", "eur_to_currency", "currency_to_eur")
+  fields <- DBI::dbListFields(con, DBI::Id(schema="yahoo_finance", table="fx_rates"))
+  missing <- setdiff(required, fields)
+  if(length(missing)) stop("fx_rates is missing columns: ", paste(missing, collapse=", "))
+
+  if(!length(non_eur)){
+    msg("FX validation ready | requested currencies=EUR | EUR factor=1")
+    return(invisible(data.table(currency_code="EUR", observations=Inf,
+                                first_date=as.Date(NA), last_date=Sys.Date(), lag_days=0L)))
+  }
+
+  currency_sql <- paste(DBI::dbQuoteString(con, non_eur), collapse=",")
+  query <- paste0(
+    "SELECT UPPER(TRIM(moneda)) AS currency_code, COUNT(*) AS observations, ",
+    "MIN(fecha) AS first_date, MAX(fecha) AS last_date ",
+    "FROM yahoo_finance.fx_rates ",
+    "WHERE UPPER(TRIM(moneda)) IN (", currency_sql, ") ",
+    "AND currency_to_eur > 0 ",
+    "GROUP BY UPPER(TRIM(moneda)) ORDER BY 1"
+  )
+  coverage <- as.data.table(DBI::dbGetQuery(con, query))
+  found <- if(nrow(coverage)) coverage$currency_code else character()
+  absent <- setdiff(non_eur, found)
+  if(length(absent)) stop("No valid FX observations for: ", paste(absent, collapse=", "))
+
+  coverage[, `:=`(first_date=as.Date(first_date), last_date=as.Date(last_date))]
+  coverage[, lag_days := as.integer(Sys.Date()-last_date)]
+  stale <- coverage[lag_days > max_lag_days]
+  if(nrow(stale)){
+    stop("Stale FX coverage: ", paste0(stale$currency_code, "=", stale$last_date,
+         " (", stale$lag_days, " days)", collapse="; "))
+  }
+
+  msg("FX table validated | currencies=", paste(currencies, collapse=","),
+      " | non_EUR=", nrow(coverage),
+      " | latest=", max(coverage$last_date),
+      " | max_lag_days=", max_lag_days)
+  invisible(coverage)
+}
+
+load_fx_rates <- function(con, currencies, from, to=Sys.Date(), warmup_days=10L,
+                          use_cache=TRUE){
+  currencies <- normalise_currency_codes(currencies)
+  non_eur <- setdiff(currencies, "EUR")
+  from <- as.Date(from); to <- as.Date(to); warmup_days <- as.integer(warmup_days)
+  if(is.na(from) || is.na(to) || from > to) stop("load_fx_rates(): invalid date range")
+  if(is.na(warmup_days) || warmup_days < 0L) stop("warmup_days must be >= 0")
+
+  key <- paste(paste(sort(currencies), collapse=","), from, to, warmup_days, sep="|")
+  if(isTRUE(use_cache) && exists(key, envir=.fx_cache, inherits=FALSE)){
+    msg("Using cached FX rates | currencies=", paste(currencies, collapse=","),
+        " | dates=", from, " -> ", to)
+    return(copy(get(key, envir=.fx_cache, inherits=FALSE)))
+  }
+
+  fx <- data.table()
+  if(length(non_eur)){
+    currency_sql <- paste(DBI::dbQuoteString(con, non_eur), collapse=",")
+    from_sql <- as.character(DBI::dbQuoteString(con, format(from-warmup_days, "%Y-%m-%d")))
+    to_sql <- as.character(DBI::dbQuoteString(con, format(to, "%Y-%m-%d")))
+    query <- paste0(
+      "SELECT fecha AS fx_date, UPPER(TRIM(moneda)) AS currency_code, ",
+      "currency_to_eur AS fx_to_eur ",
+      "FROM yahoo_finance.fx_rates ",
+      "WHERE UPPER(TRIM(moneda)) IN (", currency_sql, ") ",
+      "AND fecha BETWEEN DATE ", from_sql, " AND DATE ", to_sql, " ",
+      "AND currency_to_eur > 0 ORDER BY moneda, fecha"
+    )
+    fx <- as.data.table(DBI::dbGetQuery(con, query))
+  }
+
+  if(nrow(fx)){
+    fx[, `:=`(fx_date=as.Date(fx_date), currency_code=as.character(currency_code),
+              fx_to_eur=as.numeric(fx_to_eur))]
+    fx <- fx[!is.na(fx_date) & is.finite(fx_to_eur) & fx_to_eur > 0]
+  }
+
+  eur <- data.table(fx_date=sort(unique(c(from-warmup_days, from, to))),
+                    currency_code="EUR", fx_to_eur=1.0)
+  fx <- rbindlist(list(fx, eur), use.names=TRUE, fill=TRUE)
+  setorder(fx, currency_code, fx_date)
+  fx <- unique(fx, by=c("currency_code", "fx_date"), fromLast=TRUE)
+
+  missing <- setdiff(non_eur, unique(fx$currency_code))
+  if(length(missing)) stop("No FX rows loaded for: ", paste(missing, collapse=", "))
+
+  msg("FX rates loaded | rows=", format(nrow(fx), big.mark=","),
+      " | currencies=", paste(sort(unique(fx$currency_code)), collapse=","),
+      " | dates=", min(fx$fx_date), " -> ", max(fx$fx_date))
+
+  if(isTRUE(use_cache)) assign(key, copy(fx), envir=.fx_cache)
+  fx
+}
+
+attach_fx_asof <- function(
+  data,
+  fx,
+  date_col="price_date",
+  currency_col="currency_code",
+  max_gap_days=10L
+){
+
+  # ==========================================================================
+  # FX AS-OF JOIN V4.1
+  # ==========================================================================
+  #
+  # MONEDA BASE EUR
+  # ----------------
+  # EUR no necesita cotización contra sí misma:
+  #
+  #     1 EUR = 1 EUR
+  #
+  # Por tanto, para cualquier observación denominada en EUR:
+  #
+  #     fx_date     = fecha solicitada
+  #     fx_to_eur   = 1
+  #     fx_gap_days = 0
+  #
+  # OTRAS MONEDAS
+  # -------------
+  # Para USD, GBP y cualquier otra moneda se busca el último tipo disponible:
+  #
+  #     fx_date <= fecha solicitada
+  #
+  # Nunca se utiliza una cotización futura.
+  # ==========================================================================
+
+  x <- as.data.table(copy(data))
+  rates <- as.data.table(copy(fx))
+
+  if(!nrow(x)){
+    return(x)
+  }
+
+  max_gap_days <- suppressWarnings(
+    as.integer(max_gap_days)
+  )
+
+  if(is.na(max_gap_days) || max_gap_days < 0L){
+    stop(
+      "attach_fx_asof(): max_gap_days must be >= 0"
+    )
+  }
+
+
+  # --------------------------------------------------------------------------
+  # VALIDAR COLUMNAS DE ENTRADA
+  # --------------------------------------------------------------------------
+
+  required_x <- c(
+    date_col,
+    currency_col
+  )
+
+  missing_x <- setdiff(
+    required_x,
+    names(x)
+  )
+
+  if(length(missing_x)){
+    stop(
+      "attach_fx_asof(): missing data columns: ",
+      paste(missing_x,collapse=", ")
+    )
+  }
+
+  required_fx <- c(
+    "fx_date",
+    "currency_code",
+    "fx_to_eur"
+  )
+
+  missing_fx <- setdiff(
+    required_fx,
+    names(rates)
+  )
+
+  if(length(missing_fx)){
+    stop(
+      "attach_fx_asof(): missing FX columns: ",
+      paste(missing_fx,collapse=", ")
+    )
+  }
+
+
+  # --------------------------------------------------------------------------
+  # PREPARAR OBSERVACIONES
+  # --------------------------------------------------------------------------
+
+  x[,fx_lookup_date__:=as.Date(
+    get(date_col)
+  )]
+
+  x[,fx_currency__:=toupper(
+    trimws(
+      as.character(
+        get(currency_col)
+      )
+    )
+  )]
+
+  x[,fx_row_id__:=seq_len(.N)]
+
+  invalid_rows <- x[
+    is.na(fx_lookup_date__) |
+    is.na(fx_currency__) |
+    !grepl("^[A-Z]{3}$",fx_currency__)
+  ]
+
+  if(nrow(invalid_rows)){
+    stop(
+      "attach_fx_asof(): invalid date/currency rows=",
+      nrow(invalid_rows)
+    )
+  }
+
+
+  # --------------------------------------------------------------------------
+  # PREPARAR TIPOS FX
+  # --------------------------------------------------------------------------
+
+  rates[,`:=`(
+    fx_date=as.Date(fx_date),
+
+    currency_code=toupper(
+      trimws(
+        as.character(currency_code)
+      )
+    ),
+
+    fx_to_eur=as.numeric(fx_to_eur)
+  )]
+
+  rates <- rates[
+    !is.na(fx_date) &
+    !is.na(currency_code) &
+    grepl("^[A-Z]{3}$",currency_code) &
+    is.finite(fx_to_eur) &
+    fx_to_eur>0
+  ]
+
+  if(!nrow(rates)){
+    stop(
+      "attach_fx_asof(): FX table contains no usable rates"
+    )
+  }
+
+  duplicated_rates <- rates[
+    ,
+    .N,
+    by=.(currency_code,fx_date)
+  ][N>1L]
+
+  if(nrow(duplicated_rates)){
+    print(
+      head(
+        duplicated_rates,
+        20
+      )
+    )
+
+    stop(
+      "attach_fx_asof(): duplicated currency/date FX rates"
+    )
+  }
+
+
+  # --------------------------------------------------------------------------
+  # SEPARAR MONEDA BASE Y MONEDAS EXTRANJERAS
+  # --------------------------------------------------------------------------
+
+  base_lookup <- x[
+    fx_currency__=="EUR",
+    .(
+      fx_row_id__,
+
+      currency_code=fx_currency__,
+
+      lookup_date=fx_lookup_date__,
+
+      # EUR siempre tiene factor uno en la fecha exacta solicitada.
+      fx_date=fx_lookup_date__,
+
+      fx_to_eur=1.0,
+
+      fx_gap_days=0L
+    )
+  ]
+
+  foreign_lookup <- x[
+    fx_currency__!="EUR",
+    .(
+      fx_row_id__,
+
+      currency_code=fx_currency__,
+
+      lookup_date=fx_lookup_date__
+    )
+  ]
+
+
+  # --------------------------------------------------------------------------
+  # ROLLING JOIN PARA USD, GBP Y OTRAS MONEDAS
+  # --------------------------------------------------------------------------
+
+  foreign_joined <- data.table(
+    fx_row_id__=integer(),
+    currency_code=character(),
+    lookup_date=as.Date(character()),
+    fx_date=as.Date(character()),
+    fx_to_eur=numeric(),
+    fx_gap_days=integer()
+  )
+
+  if(nrow(foreign_lookup)){
+
+    foreign_currencies <- sort(
+      unique(
+        foreign_lookup$currency_code
+      )
+    )
+
+    foreign_rates <- rates[
+      currency_code %in% foreign_currencies &
+      currency_code!="EUR"
+    ]
+
+    missing_currencies <- setdiff(
+      foreign_currencies,
+      unique(foreign_rates$currency_code)
+    )
+
+    if(length(missing_currencies)){
+      stop(
+        "attach_fx_asof(): no FX rates available for: ",
+        paste(missing_currencies,collapse=", ")
+      )
+    }
+
+    setkey(
+      foreign_rates,
+      currency_code,
+      fx_date
+    )
+
+    # Rolling join hacia atrás:
+    #
+    #   último fx_date <= lookup_date
+    #
+    # lookup_date se conserva explícitamente mediante i.lookup_date.
+    foreign_joined <- foreign_rates[
+      foreign_lookup,
+
+      on=.(
+        currency_code,
+        fx_date=lookup_date
+      ),
+
+      roll=Inf,
+
+      .(
+        fx_row_id__=i.fx_row_id__,
+
+        currency_code=i.currency_code,
+
+        lookup_date=i.lookup_date,
+
+        fx_date=x.fx_date,
+
+        fx_to_eur=x.fx_to_eur
+      )
+    ]
+
+    foreign_joined[,fx_gap_days:=as.integer(
+      lookup_date-fx_date
+    )]
+
+
+    # ------------------------------------------------------------------------
+    # PROHIBIR LOOK-AHEAD
+    # ------------------------------------------------------------------------
+
+    future_rows <- foreign_joined[
+      !is.na(fx_date) &
+      fx_date>lookup_date
+    ]
+
+    if(nrow(future_rows)){
+      print(
+        head(
+          future_rows,
+          20
+        )
+      )
+
+      stop(
+        "attach_fx_asof(): FX look-ahead detected in ",
+        nrow(future_rows),
+        " rows"
+      )
+    }
+
+
+    # ------------------------------------------------------------------------
+    # LIMITAR ANTIGÜEDAD DEL TIPO OBSERVADO
+    # ------------------------------------------------------------------------
+
+    foreign_joined[
+      is.na(fx_date) |
+      !is.finite(fx_to_eur) |
+      fx_to_eur<=0 |
+      is.na(fx_gap_days) |
+      fx_gap_days<0L |
+      fx_gap_days>max_gap_days,
+
+      `:=`(
+        fx_date=as.Date(NA),
+        fx_to_eur=NA_real_,
+        fx_gap_days=NA_integer_
+      )
+    ]
+  }
+
+
+  # --------------------------------------------------------------------------
+  # COMBINAR EUR Y DIVISAS EXTRANJERAS
+  # --------------------------------------------------------------------------
+
+  joined <- rbindlist(
+    list(
+      base_lookup,
+      foreign_joined
+    ),
+    use.names=TRUE,
+    fill=TRUE
+  )
+
+  if(nrow(joined)!=nrow(x)){
+    stop(
+      "attach_fx_asof(): row count changed during FX join | input=",
+      nrow(x),
+      " | output=",
+      nrow(joined)
+    )
+  }
+
+  if(anyDuplicated(joined$fx_row_id__)){
+    stop(
+      "attach_fx_asof(): duplicated row identifiers after FX join"
+    )
+  }
+
+  setorder(
+    joined,
+    fx_row_id__
+  )
+
+
+  # --------------------------------------------------------------------------
+  # ADJUNTAR RESULTADO AL DATASET ORIGINAL
+  # --------------------------------------------------------------------------
+
+  x[
+    joined,
+
+    on=.(fx_row_id__),
+
+    `:=`(
+      fx_date=i.fx_date,
+      fx_to_eur=i.fx_to_eur,
+      fx_gap_days=i.fx_gap_days
+    )
+  ]
+
+  setorder(
+    x,
+    fx_row_id__
+  )
+
+
+  # --------------------------------------------------------------------------
+  # VALIDACIONES FINALES
+  # --------------------------------------------------------------------------
+
+  observation_dates <- as.Date(
+    x[[date_col]]
+  )
+
+  missing_rates <- x[
+    is.na(fx_date) |
+    !is.finite(fx_to_eur) |
+    fx_to_eur<=0 |
+    is.na(fx_gap_days),
+    .N
+  ]
+
+  if(missing_rates){
+    missing_summary <- x[
+      is.na(fx_date) |
+      !is.finite(fx_to_eur) |
+      fx_to_eur<=0 |
+      is.na(fx_gap_days),
+
+      .N,
+
+      by=.(currency=fx_currency__)
+    ][order(-N)]
+
+    print(missing_summary)
+
+    stop(
+      "attach_fx_asof(): rows without safe backward FX rate=",
+      missing_rates
+    )
+  }
+
+  if(any(
+    !is.na(x$fx_date) &
+    x$fx_date>observation_dates
+  )){
+    stop(
+      "attach_fx_asof(): final temporal validation detected future FX"
+    )
+  }
+
+
+  # EUR debe mantener exactamente el factor 1, fecha solicitada y gap 0.
+  eur_invalid <- x[
+    fx_currency__=="EUR" &
+    (
+      abs(fx_to_eur-1)>1e-12 |
+      fx_date!=fx_lookup_date__ |
+      fx_gap_days!=0L
+    )
+  ]
+
+  if(nrow(eur_invalid)){
+    print(
+      head(
+        eur_invalid,
+        20
+      )
+    )
+
+    stop(
+      "attach_fx_asof(): invalid base-currency conversion rows=",
+      nrow(eur_invalid)
+    )
+  }
+
+
+  # Las monedas extranjeras deben respetar max_gap_days.
+  foreign_invalid <- x[
+    fx_currency__!="EUR" &
+    (
+      fx_gap_days<0L |
+      fx_gap_days>max_gap_days
+    )
+  ]
+
+  if(nrow(foreign_invalid)){
+    print(
+      head(
+        foreign_invalid,
+        20
+      )
+    )
+
+    stop(
+      "attach_fx_asof(): invalid foreign FX gap rows=",
+      nrow(foreign_invalid)
+    )
+  }
+
+
+  max_foreign_gap <- x[
+    fx_currency__!="EUR",
+    suppressWarnings(
+      max(
+        fx_gap_days,
+        na.rm=TRUE
+      )
+    )
+  ]
+
+  if(
+    !length(max_foreign_gap) ||
+    !is.finite(max_foreign_gap)
+  ){
+    max_foreign_gap <- 0L
+  }
+
+
+  # --------------------------------------------------------------------------
+  # LIMPIAR COLUMNAS AUXILIARES
+  # --------------------------------------------------------------------------
+
+  x[,c(
+    "fx_lookup_date__",
+    "fx_currency__",
+    "fx_row_id__"
+  ):=NULL]
+
+
+  msg(
+    "FX as-of join complete | rows=",
+    format(nrow(x),big.mark=","),
+    " | base_currency_rows=",
+    format(nrow(base_lookup),big.mark=","),
+    " | foreign_currency_rows=",
+    format(nrow(foreign_joined),big.mark=","),
+    " | maximum_foreign_gap_days=",
+    max_foreign_gap,
+    " | future_rates_used=0"
+  )
+
+  x
+}
+
+add_eur_values <- function(data, local_price_cols, fx_col="fx_to_eur"){
+  x <- as.data.table(copy(data))
+  local_price_cols <- as.character(local_price_cols)
+  missing <- setdiff(c(local_price_cols, fx_col), names(x))
+  if(length(missing)) stop("add_eur_values(): missing columns: ", paste(missing, collapse=", "))
+  fx_value <- as.numeric(x[[fx_col]])
+  if(any(!is.finite(fx_value) | fx_value <= 0)) stop("add_eur_values(): invalid FX factors")
+  for(column in local_price_cols){
+    values <- as.numeric(x[[column]])
+    set(x, j=paste0(column, "_eur"), value=values*fx_value)
+  }
+  x
+}
+
+calculate_fx_aware_return <- function(local_return, fx_start, fx_end){
+  local_return <- as.numeric(local_return)
+  fx_start <- as.numeric(fx_start); fx_end <- as.numeric(fx_end)
+  valid <- is.finite(local_return) & is.finite(fx_start) & fx_start > 0 &
+           is.finite(fx_end) & fx_end > 0
+  fx_return <- rep(NA_real_, length(local_return))
+  total_return_eur <- rep(NA_real_, length(local_return))
+  fx_return[valid] <- fx_end[valid]/fx_start[valid]-1
+  total_return_eur[valid] <- (1+local_return[valid])*(1+fx_return[valid])-1
+  data.table(local_return=local_return, fx_return=fx_return,
+             total_return_eur=total_return_eur)
+}
+
+validate_no_fx_lookahead <- function(data, observation_date_col="price_date",
+                                     fx_date_col="fx_date"){
+  x <- as.data.table(data)
+  missing <- setdiff(c(observation_date_col, fx_date_col), names(x))
+  if(length(missing)) stop("validate_no_fx_lookahead(): missing columns: ", paste(missing, collapse=", "))
+  future <- x[!is.na(get(fx_date_col)) & as.Date(get(fx_date_col)) > as.Date(get(observation_date_col))]
+  if(nrow(future)) stop("FX look-ahead detected in ", nrow(future), " rows")
+  msg("FX temporal validation OK | rows=", format(nrow(x), big.mark=","),
+      " | future_rates_used=0")
+  invisible(TRUE)
+}
+
+# ============================================================================
 # SCHEMA CREATION AND MIGRATIONS
 # ============================================================================
 ensure_schema <- function(con){
+
+  # ==========================================================================
+  # ENSURE SCHEMA V4
+  # ==========================================================================
+  #
+  # Esta funcion soporta:
+  #
+  #   - una base nueva donde no existen tablas de modelos;
+  #   - una base parcialmente inicializada;
+  #   - una base existente que necesita columnas nuevas.
+  #
+  # Orden obligatorio:
+  #
+  #   1. CREATE SCHEMA
+  #   2. CREATE TABLE IF NOT EXISTS
+  #   3. ALTER TABLE / migraciones
+  #   4. CREATE INDEX
+  #   5. validacion de columnas
+  #
+  # Todo el bloque se ejecuta en una transaccion. Si falla cualquier sentencia,
+  # PostgreSQL revierte las operaciones de esta llamada.
+  # ==========================================================================
+
+  if(is.null(con) || !DBI::dbIsValid(con)){
+    stop("ensure_schema(): PostgreSQL connection is not valid")
+  }
+
   msg("Checking yahoo_finance pipeline tables and migrations")
-  DBI::dbExecute(con, "CREATE SCHEMA IF NOT EXISTS yahoo_finance")
-  DBI::dbExecute(con, "
-    CREATE TABLE IF NOT EXISTS yahoo_finance.trained_models(
-      model_set_id text NOT NULL,purpose text NOT NULL,
-      horizon_sessions integer NOT NULL,model_name text NOT NULL,
-      train_start date,train_end date,training_samples integer,
-      model_blob bytea NOT NULL,created_at timestamptz NOT NULL DEFAULT now(),
-      PRIMARY KEY(model_set_id,purpose,horizon_sessions,model_name)
-    )")
-  DBI::dbExecute(con, "
-    ALTER TABLE yahoo_finance.predicted_models
-    ADD COLUMN IF NOT EXISTS step_sessions integer NOT NULL DEFAULT 0")
-  DBI::dbExecute(con, "
-    ALTER TABLE yahoo_finance.model_evaluation_metrics
-      ADD COLUMN IF NOT EXISTS median_ae_return DOUBLE PRECISION,
-      ADD COLUMN IF NOT EXISTS r2_return DOUBLE PRECISION,
-      ADD COLUMN IF NOT EXISTS explained_variance_return DOUBLE PRECISION,
-      ADD COLUMN IF NOT EXISTS pearson_return DOUBLE PRECISION,
-      ADD COLUMN IF NOT EXISTS spearman_return DOUBLE PRECISION,
-      ADD COLUMN IF NOT EXISTS mae_price DOUBLE PRECISION,
-      ADD COLUMN IF NOT EXISTS mape_price DOUBLE PRECISION,
-      ADD COLUMN IF NOT EXISTS median_ape_price DOUBLE PRECISION,
-      ADD COLUMN IF NOT EXISTS balanced_accuracy DOUBLE PRECISION,
-      ADD COLUMN IF NOT EXISTS precision_up DOUBLE PRECISION,
-      ADD COLUMN IF NOT EXISTS recall_up DOUBLE PRECISION,
-      ADD COLUMN IF NOT EXISTS specificity_down DOUBLE PRECISION,
-      ADD COLUMN IF NOT EXISTS f1_up DOUBLE PRECISION,
-      ADD COLUMN IF NOT EXISTS mcc DOUBLE PRECISION,
-      ADD COLUMN IF NOT EXISTS roc_auc DOUBLE PRECISION,
-      ADD COLUMN IF NOT EXISTS brier_score DOUBLE PRECISION,
-      ADD COLUMN IF NOT EXISTS positive_class_rate DOUBLE PRECISION,
-      ADD COLUMN IF NOT EXISTS predicted_positive_rate DOUBLE PRECISION,
-      ADD COLUMN IF NOT EXISTS top_decile_return_mean DOUBLE PRECISION,
-      ADD COLUMN IF NOT EXISTS top_decile_hit_rate DOUBLE PRECISION,
-      ADD COLUMN IF NOT EXISTS information_coefficient DOUBLE PRECISION,
-      ADD COLUMN IF NOT EXISTS coverage DOUBLE PRECISION,
-      ADD COLUMN IF NOT EXISTS sampling_method TEXT,
-      ADD COLUMN IF NOT EXISTS holdout_every INTEGER,
-      ADD COLUMN IF NOT EXISTS train_rows_per_instrument INTEGER,
-      ADD COLUMN IF NOT EXISTS winsor_low DOUBLE PRECISION,
-      ADD COLUMN IF NOT EXISTS winsor_high DOUBLE PRECISION")
-  DBI::dbExecute(con, "CREATE INDEX IF NOT EXISTS model_evaluation_metrics_model_horizon_idx ON yahoo_finance.model_evaluation_metrics(model_name,horizon_sessions,evaluation_end DESC)")
-  DBI::dbExecute(con, "CREATE INDEX IF NOT EXISTS model_evaluation_metrics_run_idx ON yahoo_finance.model_evaluation_metrics(run_id)")
-  DBI::dbExecute(con, "CREATE UNIQUE INDEX IF NOT EXISTS model_evaluation_metrics_run_model_horizon_uq ON yahoo_finance.model_evaluation_metrics(run_id,model_name,horizon_sessions,evaluation_name)")
-  msg("Schema and migrations ready")
+
+  DBI::dbWithTransaction(con, {
+
+    # ========================================================================
+    # 1. SCHEMA
+    # ========================================================================
+
+    DBI::dbExecute(
+      con,
+      "CREATE SCHEMA IF NOT EXISTS yahoo_finance"
+    )
+
+
+    # ========================================================================
+    # 2. TRAINED MODELS
+    #
+    # Tabla operacional de bundles backtest y forecast.
+    # Si ya existe, no se modifica ni se eliminan sus datos.
+    # ========================================================================
+
+    DBI::dbExecute(con, "
+      CREATE TABLE IF NOT EXISTS yahoo_finance.trained_models (
+        model_set_id TEXT NOT NULL,
+        purpose TEXT NOT NULL,
+        horizon_sessions INTEGER NOT NULL,
+        model_name TEXT NOT NULL,
+        train_start DATE,
+        train_end DATE,
+        training_samples INTEGER,
+        model_blob BYTEA NOT NULL,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+
+        PRIMARY KEY (
+          model_set_id,
+          purpose,
+          horizon_sessions,
+          model_name
+        )
+      )
+    ")
+
+
+    # ========================================================================
+    # 3. MODEL EVALUATION METRICS
+    #
+    # Columnas producidas por calculate_metric_row() en:
+    #
+    #   train_and_store_models.R
+    #
+    # Las columnas adicionales se incluyen ya en CREATE TABLE para que una
+    # instalacion nueva no dependa de ALTER TABLE posteriores.
+    # ========================================================================
+
+    DBI::dbExecute(con, "
+      CREATE TABLE IF NOT EXISTS yahoo_finance.model_evaluation_metrics (
+        run_id TEXT NOT NULL,
+        model_name TEXT NOT NULL,
+        evaluation_name TEXT NOT NULL,
+        horizon_sessions INTEGER NOT NULL,
+
+        observations DOUBLE PRECISION,
+
+        mae_return DOUBLE PRECISION,
+        rmse_return DOUBLE PRECISION,
+        directional_accuracy DOUBLE PRECISION,
+
+        evaluation_start DATE,
+        evaluation_end DATE,
+
+        median_ae_return DOUBLE PRECISION,
+        r2_return DOUBLE PRECISION,
+        explained_variance_return DOUBLE PRECISION,
+        pearson_return DOUBLE PRECISION,
+        spearman_return DOUBLE PRECISION,
+
+        mae_price DOUBLE PRECISION,
+        mape_price DOUBLE PRECISION,
+        median_ape_price DOUBLE PRECISION,
+
+        balanced_accuracy DOUBLE PRECISION,
+        precision_up DOUBLE PRECISION,
+        recall_up DOUBLE PRECISION,
+        specificity_down DOUBLE PRECISION,
+        f1_up DOUBLE PRECISION,
+        mcc DOUBLE PRECISION,
+        roc_auc DOUBLE PRECISION,
+        brier_score DOUBLE PRECISION,
+
+        positive_class_rate DOUBLE PRECISION,
+        predicted_positive_rate DOUBLE PRECISION,
+
+        top_decile_return_mean DOUBLE PRECISION,
+        top_decile_hit_rate DOUBLE PRECISION,
+        information_coefficient DOUBLE PRECISION,
+        coverage DOUBLE PRECISION,
+
+        sampling_method TEXT,
+        holdout_every INTEGER,
+        train_rows_per_instrument INTEGER,
+        winsor_low DOUBLE PRECISION,
+        winsor_high DOUBLE PRECISION,
+
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+
+        PRIMARY KEY (
+          run_id,
+          model_name,
+          horizon_sessions,
+          evaluation_name
+        )
+      )
+    ")
+
+
+    # ========================================================================
+    # 4. PREDICTED MODELS
+    #
+    # Contiene:
+    #
+    #   - backtest out-of-sample;
+    #   - forecast futuro;
+    #   - anclas directas H5/H60;
+    #   - pasos interpolados.
+    #
+    # prediction_id y generated_at los genera PostgreSQL. No forman parte del
+    # vector prediction_columns escrito por predict_from_stored_models.R.
+    # ========================================================================
+
+    DBI::dbExecute(con, "
+      CREATE TABLE IF NOT EXISTS yahoo_finance.predicted_models (
+        prediction_id BIGSERIAL PRIMARY KEY,
+
+        run_id TEXT NOT NULL,
+        instrument_id BIGINT NOT NULL,
+
+        symbol TEXT NOT NULL,
+        instrument_type TEXT,
+        exchange_code TEXT,
+        region_code TEXT,
+        currency_code VARCHAR(3) NOT NULL,
+
+        as_of_date DATE NOT NULL,
+        horizon_sessions INTEGER NOT NULL,
+
+        model_name TEXT NOT NULL,
+        record_type TEXT NOT NULL,
+
+        training_samples INTEGER,
+
+        base_adj_close DOUBLE PRECISION NOT NULL,
+
+        predicted_log_return DOUBLE PRECISION NOT NULL,
+        predicted_return DOUBLE PRECISION NOT NULL,
+        predicted_adj_close DOUBLE PRECISION NOT NULL,
+
+        realized_date DATE,
+        actual_return DOUBLE PRECISION,
+        actual_adj_close DOUBLE PRECISION,
+
+        predicted_probability DOUBLE PRECISION,
+
+        step_sessions INTEGER NOT NULL DEFAULT 0,
+
+        generated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+
+        CONSTRAINT predicted_models_record_type_chk
+          CHECK (record_type IN ('backtest','forecast')),
+
+        CONSTRAINT predicted_models_horizon_chk
+          CHECK (horizon_sessions > 0),
+
+        CONSTRAINT predicted_models_step_chk
+          CHECK (step_sessions >= 0),
+
+        CONSTRAINT predicted_models_currency_chk
+          CHECK (currency_code ~ '^[A-Z]{3}$'),
+
+        CONSTRAINT predicted_models_base_price_chk
+          CHECK (base_adj_close > 0)
+      )
+    ")
+
+
+    # ========================================================================
+    # 5. PORTFOLIO SIMULATIONS
+    #
+    # Las 21 columnas escritas por build_portfolio_simulations.R se conservan
+    # con sus nombres exactos.
+    #
+    # simulation_id y created_at son columnas gestionadas por PostgreSQL.
+    # positions se guarda como JSONB para poder consultar posteriormente:
+    #
+    #   - retorno local previsto;
+    #   - retorno FX previsto;
+    #   - retorno previsto en EUR;
+    #   - retorno local realizado;
+    #   - FX realizado;
+    #   - retorno realizado en EUR.
+    # ========================================================================
+
+    DBI::dbExecute(con, "
+      CREATE TABLE IF NOT EXISTS yahoo_finance.portfolio_simulations (
+        simulation_id BIGSERIAL PRIMARY KEY,
+
+        run_id TEXT NOT NULL,
+        portfolio_name TEXT NOT NULL,
+        strategy_name TEXT NOT NULL,
+        risk_profile TEXT NOT NULL,
+
+        budget DOUBLE PRECISION NOT NULL,
+        currency_code VARCHAR(3) NOT NULL,
+        horizon_sessions INTEGER NOT NULL,
+
+        rebalance_date DATE NOT NULL,
+        realized_date DATE,
+
+        starting_value DOUBLE PRECISION NOT NULL,
+        ending_value DOUBLE PRECISION NOT NULL,
+
+        gross_return DOUBLE PRECISION,
+        net_return DOUBLE PRECISION,
+        cumulative_return DOUBLE PRECISION,
+        drawdown DOUBLE PRECISION,
+
+        invested_weight DOUBLE PRECISION,
+        cash_weight DOUBLE PRECISION,
+
+        positions_count INTEGER NOT NULL,
+        turnover DOUBLE PRECISION,
+        transaction_cost_bps DOUBLE PRECISION,
+
+        positions JSONB NOT NULL,
+
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+
+        CONSTRAINT portfolio_simulations_horizon_chk
+          CHECK (horizon_sessions > 0),
+
+        CONSTRAINT portfolio_simulations_currency_chk
+          CHECK (currency_code ~ '^[A-Z]{3}$'),
+
+        CONSTRAINT portfolio_simulations_budget_chk
+          CHECK (budget > 0),
+
+        CONSTRAINT portfolio_simulations_values_chk
+          CHECK (starting_value > 0 AND ending_value > 0),
+
+        CONSTRAINT portfolio_simulations_positions_chk
+          CHECK (positions_count > 0),
+
+        CONSTRAINT portfolio_simulations_weights_chk
+          CHECK (
+            invested_weight >= 0
+            AND invested_weight <= 1.0000001
+            AND cash_weight >= 0
+            AND cash_weight <= 1.0000001
+          )
+      )
+    ")
+
+
+    # ========================================================================
+    # 6. MIGRACIONES PARA BASES YA EXISTENTES
+    # ========================================================================
+
+    DBI::dbExecute(con, "
+      ALTER TABLE yahoo_finance.predicted_models
+      ADD COLUMN IF NOT EXISTS step_sessions
+        INTEGER NOT NULL DEFAULT 0
+    ")
+
+    DBI::dbExecute(con, "
+      ALTER TABLE yahoo_finance.model_evaluation_metrics
+        ADD COLUMN IF NOT EXISTS median_ae_return DOUBLE PRECISION,
+        ADD COLUMN IF NOT EXISTS r2_return DOUBLE PRECISION,
+        ADD COLUMN IF NOT EXISTS explained_variance_return DOUBLE PRECISION,
+        ADD COLUMN IF NOT EXISTS pearson_return DOUBLE PRECISION,
+        ADD COLUMN IF NOT EXISTS spearman_return DOUBLE PRECISION,
+        ADD COLUMN IF NOT EXISTS mae_price DOUBLE PRECISION,
+        ADD COLUMN IF NOT EXISTS mape_price DOUBLE PRECISION,
+        ADD COLUMN IF NOT EXISTS median_ape_price DOUBLE PRECISION,
+        ADD COLUMN IF NOT EXISTS balanced_accuracy DOUBLE PRECISION,
+        ADD COLUMN IF NOT EXISTS precision_up DOUBLE PRECISION,
+        ADD COLUMN IF NOT EXISTS recall_up DOUBLE PRECISION,
+        ADD COLUMN IF NOT EXISTS specificity_down DOUBLE PRECISION,
+        ADD COLUMN IF NOT EXISTS f1_up DOUBLE PRECISION,
+        ADD COLUMN IF NOT EXISTS mcc DOUBLE PRECISION,
+        ADD COLUMN IF NOT EXISTS roc_auc DOUBLE PRECISION,
+        ADD COLUMN IF NOT EXISTS brier_score DOUBLE PRECISION,
+        ADD COLUMN IF NOT EXISTS positive_class_rate DOUBLE PRECISION,
+        ADD COLUMN IF NOT EXISTS predicted_positive_rate DOUBLE PRECISION,
+        ADD COLUMN IF NOT EXISTS top_decile_return_mean DOUBLE PRECISION,
+        ADD COLUMN IF NOT EXISTS top_decile_hit_rate DOUBLE PRECISION,
+        ADD COLUMN IF NOT EXISTS information_coefficient DOUBLE PRECISION,
+        ADD COLUMN IF NOT EXISTS coverage DOUBLE PRECISION,
+        ADD COLUMN IF NOT EXISTS sampling_method TEXT,
+        ADD COLUMN IF NOT EXISTS holdout_every INTEGER,
+        ADD COLUMN IF NOT EXISTS train_rows_per_instrument INTEGER,
+        ADD COLUMN IF NOT EXISTS winsor_low DOUBLE PRECISION,
+        ADD COLUMN IF NOT EXISTS winsor_high DOUBLE PRECISION
+    ")
+
+
+    # ========================================================================
+    # 7. INDICES DE METRICAS
+    # ========================================================================
+
+    DBI::dbExecute(con, "
+      CREATE INDEX IF NOT EXISTS
+        model_evaluation_metrics_model_horizon_idx
+      ON yahoo_finance.model_evaluation_metrics (
+        model_name,
+        horizon_sessions,
+        evaluation_end DESC
+      )
+    ")
+
+    DBI::dbExecute(con, "
+      CREATE INDEX IF NOT EXISTS
+        model_evaluation_metrics_run_idx
+      ON yahoo_finance.model_evaluation_metrics (run_id)
+    ")
+
+    DBI::dbExecute(con, "
+      CREATE UNIQUE INDEX IF NOT EXISTS
+        model_evaluation_metrics_run_model_horizon_uq
+      ON yahoo_finance.model_evaluation_metrics (
+        run_id,
+        model_name,
+        horizon_sessions,
+        evaluation_name
+      )
+    ")
+
+
+    # ========================================================================
+    # 8. INDICES ESTRUCTURALES DE PREDICCIONES
+    #
+    # predict_from_stored_models.R reconstruye los indices secundarios durante
+    # cada carga. Los creamos aqui tambien para que una tabla vacia quede lista.
+    # ========================================================================
+
+    DBI::dbExecute(con, "
+      CREATE INDEX IF NOT EXISTS predicted_models_lookup
+      ON yahoo_finance.predicted_models (
+        record_type,
+        model_name,
+        horizon_sessions,
+        as_of_date
+      )
+    ")
+
+    DBI::dbExecute(con, "
+      CREATE INDEX IF NOT EXISTS predicted_models_instrument_date_idx
+      ON yahoo_finance.predicted_models (
+        instrument_id,
+        record_type,
+        as_of_date DESC
+      )
+    ")
+
+    DBI::dbExecute(con, "
+      CREATE INDEX IF NOT EXISTS predicted_models_symbol_date_idx
+      ON yahoo_finance.predicted_models (
+        symbol,
+        record_type,
+        as_of_date DESC
+      )
+    ")
+
+    DBI::dbExecute(con, "
+      CREATE INDEX IF NOT EXISTS predicted_models_run_id_idx
+      ON yahoo_finance.predicted_models (run_id)
+    ")
+
+
+    # ========================================================================
+    # 9. INDICES DE PORTFOLIOS
+    # ========================================================================
+
+    DBI::dbExecute(con, "
+      CREATE INDEX IF NOT EXISTS portfolio_simulations_run_idx
+      ON yahoo_finance.portfolio_simulations (run_id)
+    ")
+
+    DBI::dbExecute(con, "
+      CREATE INDEX IF NOT EXISTS portfolio_simulations_name_date_idx
+      ON yahoo_finance.portfolio_simulations (
+        portfolio_name,
+        rebalance_date
+      )
+    ")
+
+    DBI::dbExecute(con, "
+      CREATE INDEX IF NOT EXISTS portfolio_simulations_strategy_idx
+      ON yahoo_finance.portfolio_simulations (
+        strategy_name,
+        horizon_sessions,
+        rebalance_date
+      )
+    ")
+
+
+    # ========================================================================
+    # 10. VALIDACION INTERNA DE COLUMNAS
+    # ========================================================================
+
+    required_tables <- c(
+      "trained_models",
+      "model_evaluation_metrics",
+      "predicted_models",
+      "portfolio_simulations"
+    )
+
+    existing_tables <- DBI::dbGetQuery(con, "
+      SELECT table_name
+      FROM information_schema.tables
+      WHERE table_schema = 'yahoo_finance'
+        AND table_type = 'BASE TABLE'
+    ")$table_name
+
+    missing_tables <- setdiff(
+      required_tables,
+      existing_tables
+    )
+
+    if(length(missing_tables)){
+      stop(
+        "ensure_schema(): missing tables after migration: ",
+        paste(missing_tables,collapse=", ")
+      )
+    }
+
+
+    required_prediction_columns <- c(
+      "run_id",
+      "instrument_id",
+      "symbol",
+      "instrument_type",
+      "exchange_code",
+      "region_code",
+      "currency_code",
+      "as_of_date",
+      "horizon_sessions",
+      "model_name",
+      "record_type",
+      "training_samples",
+      "base_adj_close",
+      "predicted_log_return",
+      "predicted_return",
+      "predicted_adj_close",
+      "realized_date",
+      "actual_return",
+      "actual_adj_close",
+      "predicted_probability",
+      "step_sessions"
+    )
+
+    prediction_columns_db <- DBI::dbGetQuery(con, "
+      SELECT column_name
+      FROM information_schema.columns
+      WHERE table_schema = 'yahoo_finance'
+        AND table_name = 'predicted_models'
+      ORDER BY ordinal_position
+    ")$column_name
+
+    missing_prediction_columns <- setdiff(
+      required_prediction_columns,
+      prediction_columns_db
+    )
+
+    if(length(missing_prediction_columns)){
+      stop(
+        "ensure_schema(): predicted_models is missing columns: ",
+        paste(missing_prediction_columns,collapse=", ")
+      )
+    }
+
+
+    required_simulation_columns <- c(
+      "run_id",
+      "portfolio_name",
+      "strategy_name",
+      "risk_profile",
+      "budget",
+      "currency_code",
+      "horizon_sessions",
+      "rebalance_date",
+      "realized_date",
+      "starting_value",
+      "ending_value",
+      "gross_return",
+      "net_return",
+      "cumulative_return",
+      "drawdown",
+      "invested_weight",
+      "cash_weight",
+      "positions_count",
+      "turnover",
+      "transaction_cost_bps",
+      "positions"
+    )
+
+    simulation_columns_db <- DBI::dbGetQuery(con, "
+      SELECT column_name
+      FROM information_schema.columns
+      WHERE table_schema = 'yahoo_finance'
+        AND table_name = 'portfolio_simulations'
+      ORDER BY ordinal_position
+    ")$column_name
+
+    missing_simulation_columns <- setdiff(
+      required_simulation_columns,
+      simulation_columns_db
+    )
+
+    if(length(missing_simulation_columns)){
+      stop(
+        "ensure_schema(): portfolio_simulations is missing columns: ",
+        paste(missing_simulation_columns,collapse=", ")
+      )
+    }
+
+
+    required_metric_columns <- c(
+      "run_id",
+      "model_name",
+      "evaluation_name",
+      "horizon_sessions",
+      "observations",
+      "mae_return",
+      "rmse_return",
+      "directional_accuracy",
+      "evaluation_start",
+      "evaluation_end",
+      "median_ae_return",
+      "r2_return",
+      "explained_variance_return",
+      "pearson_return",
+      "spearman_return",
+      "mae_price",
+      "mape_price",
+      "median_ape_price",
+      "balanced_accuracy",
+      "precision_up",
+      "recall_up",
+      "specificity_down",
+      "f1_up",
+      "mcc",
+      "roc_auc",
+      "brier_score",
+      "positive_class_rate",
+      "predicted_positive_rate",
+      "top_decile_return_mean",
+      "top_decile_hit_rate",
+      "information_coefficient",
+      "coverage",
+      "sampling_method",
+      "holdout_every",
+      "train_rows_per_instrument",
+      "winsor_low",
+      "winsor_high"
+    )
+
+    metric_columns_db <- DBI::dbGetQuery(con, "
+      SELECT column_name
+      FROM information_schema.columns
+      WHERE table_schema = 'yahoo_finance'
+        AND table_name = 'model_evaluation_metrics'
+      ORDER BY ordinal_position
+    ")$column_name
+
+    missing_metric_columns <- setdiff(
+      required_metric_columns,
+      metric_columns_db
+    )
+
+    if(length(missing_metric_columns)){
+      stop(
+        "ensure_schema(): model_evaluation_metrics is missing columns: ",
+        paste(missing_metric_columns,collapse=", ")
+      )
+    }
+
+    invisible(TRUE)
+  })
+
+  msg(
+    "Schema and migrations ready",
+    " | predicted_models=OK",
+    " | model_evaluation_metrics=OK",
+    " | portfolio_simulations=OK"
+  )
+
   invisible(TRUE)
 }
 
@@ -751,7 +2113,8 @@ fit_bundle <- function(train, rf_sample=100000L, nn_sample=30000L){
     xgb_diagnostics=list(), n_train=nrow(train),
     feature_cols=feature_cols,
     feature_cols_by_horizon=feature_cols_by_horizon,
-    feature_set=feature_set, architecture_version="v3.3_hybrid", horizons=horizons
+    feature_set=feature_set, architecture_version="v3.3_hybrid", horizons=horizons,
+    market_quality_mode=market_quality_mode, market_quality_config=market_quality_config
   )
   models <- list()
 
@@ -923,11 +2286,18 @@ load_bundle <- function(con, model_set_id, purpose){
     stop("Stored horizons differ from pipeline_common.R")
   if (!is.finite(prep$n_train) || prep$n_train < 1L)
     stop("Stored preprocessing contains an invalid training sample count")
+  stored_quality_mode <- if(!is.null(prep$market_quality_mode)) as.character(prep$market_quality_mode) else "legacy"
+  if(!identical(stored_quality_mode,market_quality_mode)) stop("Stored market quality mode differs from runtime | stored=",stored_quality_mode," | runtime=",market_quality_mode)
+  if(market_quality_mode!="legacy"){
+    if(is.null(prep$market_quality_config)) stop("Stored preprocessing is missing market_quality_config")
+    if(!identical(prep$market_quality_config,market_quality_config)) stop("Stored market quality configuration differs from runtime")
+  }
 
   msg("Stored preprocessing validated | purpose=", purpose,
       " | H5_features=", length(prep$feature_cols_by_horizon[["5"]]),
       " | H60_features=", length(prep$feature_cols_by_horizon[["60"]]),
       " | feature_set=", if (!is.null(prep$feature_set)) prep$feature_set else "unknown",
+      " | market_quality_mode=", stored_quality_mode,
       " | horizons=", paste(prep$horizons, collapse=", "),
       " | training_samples=", format(prep$n_train, big.mark=","))
 
@@ -951,4 +2321,121 @@ load_bundle <- function(con, model_set_id, purpose){
       " | purpose=", purpose, " | model rows=", nrow(rows)-1L,
       " | training_samples=", format(prep$n_train, big.mark=","))
   list(prep=prep, models=models)
+}
+
+# =============================================================================
+# V4 FX FORECAST MODE: REALIZED FX IN BACKTEST + ZERO FX IN FORECAST
+# =============================================================================
+source(file.path(base_dir, "src", "r", "fx_forecast_mode_v4.R"))
+
+load_investment_simulation_summary <- function(
+    con,
+    run_id,
+    instrument_ids = NULL,
+    horizons = c(5L, 60L),
+    budgets = c(1000, 5000, 8000, 13000, 20000)
+) {
+    stopifnot(
+        DBI::dbIsValid(con),
+        length(run_id) == 1L,
+        !is.na(run_id),
+        nzchar(run_id)
+    )
+
+    horizons <- unique(as.integer(horizons))
+    budgets <- unique(as.numeric(budgets))
+
+    if (!length(horizons) || anyNA(horizons))
+        stop("horizons debe contener valores válidos.")
+
+    if (!length(budgets) || anyNA(budgets))
+        stop("budgets debe contener valores válidos.")
+
+    horizon_sql <- paste(horizons, collapse = ",")
+    budget_sql <- paste(
+        format(budgets, scientific = FALSE, trim = TRUE),
+        collapse = ","
+    )
+
+    instrument_sql <- ""
+
+    if (!is.null(instrument_ids) && length(instrument_ids)) {
+        instrument_ids <- unique(as.numeric(instrument_ids))
+
+        if (anyNA(instrument_ids))
+            stop("instrument_ids contiene valores no válidos.")
+
+        instrument_sql <- paste0(
+            "\n AND instrument_id IN (",
+            paste(
+                format(
+                    instrument_ids,
+                    scientific = FALSE,
+                    trim = TRUE
+                ),
+                collapse = ","
+            ),
+            ")"
+        )
+    }
+
+    sql <- paste0(
+        "
+        SELECT
+            run_id,
+            as_of_date,
+            instrument_id,
+            symbol,
+            instrument_type,
+            exchange_code,
+            region_code,
+            original_currency_code,
+            fx_currency_code,
+            price_unit_factor,
+            horizon_sessions,
+            return_model,
+            probability_model,
+            predicted_probability,
+            budget_eur,
+            eur_to_currency,
+            currency_to_eur,
+            entry_price_local,
+            central_target_price_local,
+            central_market_return,
+            shares,
+            invested_local,
+            invested_eur,
+            cash_local,
+            cash_eur,
+            expected_future_value_eur,
+            expected_profit_loss_eur,
+            expected_return_eur,
+            probability_profit,
+            probability_loss,
+            probability_flat,
+            expected_market_effect_eur,
+            expected_fx_effect_eur,
+            expected_interaction_effect_eur,
+            minimum_future_value_eur,
+            maximum_future_value_eur,
+            most_probable_market_scenario,
+            most_probable_fx_scenario,
+            most_probable_joint_probability,
+            calculated_at
+        FROM yahoo_finance.investment_simulation_summary
+        WHERE run_id = $1
+          AND horizon_sessions IN (", horizon_sql, ")
+          AND budget_eur IN (", budget_sql, ")",
+        instrument_sql,
+        "
+        ORDER BY horizon_sessions, symbol, budget_eur"
+    )
+
+    out <- DBI::dbGetQuery(
+        con,
+        sql,
+        params = list(as.character(run_id))
+    )
+
+    data.table::as.data.table(out)
 }

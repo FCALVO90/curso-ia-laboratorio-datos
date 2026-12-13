@@ -158,16 +158,15 @@ msg("PORTFOLIO AND MODEL VISUALIZATIONS")
 msg("============================================================")
 
 latest_run <- DBI::dbGetQuery(con,"
-  SELECT run_id,MAX(generated_at) AS generated_at
+  SELECT run_id
   FROM yahoo_finance.portfolio_simulations
   GROUP BY run_id
-  ORDER BY MAX(generated_at) DESC
+  ORDER BY run_id DESC
   LIMIT 1")
 if(!nrow(latest_run)) stop("No portfolio simulations found. Run build_portfolio_simulations.R first.")
 
 run_id <- as.character(latest_run$run_id[1])
 msg("Latest portfolio run: ",run_id)
-msg("Latest portfolio timestamp: ",latest_run$generated_at[1])
 
 simulations <- as.data.table(DBI::dbGetQuery(con,"
   SELECT *
@@ -509,7 +508,7 @@ if(nrow(holdings)&&all(c("weight","exchange_code") %in% names(holdings))){
       scale_y_continuous(labels=percent_format(accuracy=1))+
       labs(
         title="Exchange Allocation by Portfolio",
-        subtitle=paste0("Latest rebalance, H",main_horizon,"; percentage simulation without FX conversion"),
+        subtitle=paste0("Latest rebalance, H",main_horizon,"; weights by exchange, portfolio performance reported in ",unique(simulations$currency_code)[1]," with realised FX"),
         x="Portfolio",y="Invested weight"
       )+
       theme_portfolio()+

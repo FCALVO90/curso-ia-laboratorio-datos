@@ -17,10 +17,15 @@
 #   5. Sustituir portfolio_simulations mediante una transacción atómica.
 #
 # IMPORTANT:
-#   - Los portfolios pueden combinar monedas: currency_code='MIXED'.
-#   - Se comparan rentabilidades porcentuales sin conversión FX.
-#   - predicted_return se utiliza para señales y pesos.
-#   - actual_return se utiliza exclusivamente para evaluar el resultado posterior.
+#   - Los activos pueden estar denominados en EUR, USD, GBP u otras monedas cubiertas.
+#   - El backtest convierte el retorno realizado a PIPELINE_BASE_CURRENCY mediante FX as-of.
+#   - predicted_return es la señal LOCAL producida por el modelo de activos.
+#   - predicted_return_base incorpora el modo FX prospectivo configurado en V4.
+#   - En PIPELINE_FX_FORECAST_MODE=zero, predicted_fx_return=0 y por tanto
+#     predicted_return_base=predicted_return_local.
+#   - actual_return_local, fx_return y actual_return_base se conservan en el JSON auditable.
+#   - El forecast FX neutral NO significa ausencia de riesgo de divisa.
+#   - No se usa un tipo FX posterior a as_of_date ni a realized_date.
 #
 # ENVIRONMENT VARIABLES:
 #   PORTFOLIO_TOP_N=50
@@ -33,6 +38,7 @@
 #   PORTFOLIO_MIN_EXPECTED_RETURN=0
 #   PORTFOLIO_MIN_PROBABILITY=0.50
 #   PORTFOLIO_MAX_PER_EXCHANGE=3
+#   PORTFOLIO_MAX_ABS_REALIZED_LOG_RETURN=0.40
 # ============================================================================
 
 # ============================================================================
@@ -69,6 +75,19 @@ min_expected_return <- suppressWarnings(as.numeric(Sys.getenv("PORTFOLIO_MIN_EXP
 min_probability <- suppressWarnings(as.numeric(Sys.getenv("PORTFOLIO_MIN_PROBABILITY","0.50")))
 max_per_exchange <- suppressWarnings(as.integer(Sys.getenv("PORTFOLIO_MAX_PER_EXCHANGE","3")))
 
+# Umbral máximo admisible del retorno logarítmico realizado.
+#
+# No se utiliza para modificar o winsorizar retornos. Las observaciones que
+# superen el control quedan excluidas completamente del backtest de portfolios.
+max_abs_realized_log_return <- suppressWarnings(
+  as.numeric(
+    Sys.getenv(
+      "PORTFOLIO_MAX_ABS_REALIZED_LOG_RETURN",
+      "0.40"
+    )
+  )
+)
+
 # Validamos todo antes de leer predicciones o modificar tablas.
 if(is.na(top_n)||top_n<1L) stop("PORTFOLIO_TOP_N must be >= 1")
 if(is.na(min_positions)||min_positions<1L||min_positions>top_n) stop("PORTFOLIO_MIN_POSITIONS must be between 1 and PORTFOLIO_TOP_N")
@@ -81,6 +100,16 @@ if(is.na(min_expected_return)||!is.finite(min_expected_return)) stop("PORTFOLIO_
 if(is.na(min_probability)||!is.finite(min_probability)||min_probability<0||min_probability>1) stop("PORTFOLIO_MIN_PROBABILITY must be between 0 and 1")
 if(is.na(max_per_exchange)||max_per_exchange<1L) stop("PORTFOLIO_MAX_PER_EXCHANGE must be >= 1")
 
+if(
+  is.na(max_abs_realized_log_return) ||
+  !is.finite(max_abs_realized_log_return) ||
+  max_abs_realized_log_return<=0
+){
+  stop(
+    "PORTFOLIO_MAX_ABS_REALIZED_LOG_RETURN must be a finite number > 0"
+  )
+}
+
 msg("Portfolio configuration validated")
 msg("Top N / minimum positions: ",top_n," / ",min_positions)
 msg("Budget / transaction cost: ",format(budget,big.mark=",")," / ",cost_bps," bps")
@@ -88,6 +117,20 @@ msg("Minimum price / expected return: ",portfolio_min_price," / ",min_expected_r
 msg("Minimum probability: ",min_probability)
 msg("Volatility window / floor: ",vol_window," / ",vol_floor)
 msg("Maximum positions per exchange: ",max_per_exchange)
+
+msg(
+  "Maximum absolute realized log-return: ",
+  max_abs_realized_log_return,
+  " | simple-return range=",
+  round((exp(-max_abs_realized_log_return)-1)*100,2),
+  "% to +",
+  round((exp(max_abs_realized_log_return)-1)*100,2),
+  "%"
+)
+
+msg("FX backtest mode: ",if(isTRUE(fx_enabled)) "ENABLED" else "DISABLED")
+msg("Portfolio reporting currency: ",base_currency)
+if(isTRUE(fx_enabled)) validate_fx_table(con,unique(c(base_currency,currency_filters)),max_lag_days=10L)
 
 # ============================================================================
 # EXPECTED DATABASE OUTPUT COLUMNS
@@ -286,6 +329,8 @@ run_simulations <- function(){
   msg("Minimum positions: ",min_positions)
   msg("Budget: ",format(budget,big.mark=","))
   msg("Transaction cost: ",cost_bps," bps")
+  msg("Portfolio base currency: ",base_currency)
+  msg("FX enabled: ",fx_enabled)
   msg("Minimum expected return: ",min_expected_return)
   msg("Minimum probability: ",min_probability)
   msg("Volatility window / floor: ",vol_window," / ",vol_floor)
@@ -384,10 +429,13 @@ run_simulations <- function(){
   # 4. LOAD SELECTED BACKTEST PREDICTIONS
   # ==========================================================================
   backtest <- as.data.table(DBI::dbGetQuery(con,"
-    SELECT p.run_id,p.instrument_id,p.symbol,p.exchange_code,
+    SELECT p.run_id,p.instrument_id,p.symbol,p.exchange_code,p.currency_code,
            p.horizon_sessions AS horizon,p.as_of_date,
-           p.realized_date AS fwd_date,p.base_adj_close AS base,
-           p.predicted_return,p.predicted_probability,p.actual_return,p.model_name
+           p.realized_date AS fwd_date,
+           p.base_adj_close AS base,
+           p.actual_adj_close AS actual_price,
+           p.predicted_return,p.predicted_probability,
+           p.actual_return AS actual_return_local,p.model_name
     FROM yahoo_finance.predicted_models p
     JOIN tmp_selected_models m
       ON m.horizon_sessions=p.horizon_sessions AND m.model_name=p.model_name
@@ -401,15 +449,389 @@ run_simulations <- function(){
   backtest[,`:=`(
     instrument_id=bit64::as.integer64(instrument_id),
     symbol=as.character(symbol),exchange_code=as.character(exchange_code),
+    currency_code=toupper(trimws(as.character(currency_code))),
     horizon=as.integer(horizon),as_of_date=as.Date(as_of_date),
-    fwd_date=as.Date(fwd_date),base=as.numeric(base),
+    fwd_date=as.Date(fwd_date),
+    base=as.numeric(base),
+    actual_price=as.numeric(actual_price),
     predicted_return=as.numeric(predicted_return),
     predicted_probability=as.numeric(predicted_probability),
-    actual_return=as.numeric(actual_return),model_name=as.character(model_name)
+    actual_return_local=as.numeric(actual_return_local),model_name=as.character(model_name)
   )]
 
   duplicated_predictions <- backtest[,.N,by=.(instrument_id,horizon,as_of_date,model_name)][N>1L]
   if(nrow(duplicated_predictions)){print(head(duplicated_predictions,20));stop("Duplicated selected backtest predictions detected")}
+  # ========================================================================
+  # FX AS-OF PARA EL BACKTEST
+  # ========================================================================
+  # El modelo produce una señal en moneda local. Para evaluar el resultado desde
+  # la perspectiva del inversor usamos el factor moneda -> moneda base en la
+  # fecha de entrada y en la fecha realizada. En esta V4.0 NO se inventa una
+  # prediccion FX: la seleccion sigue usando predicted_return local.
+  if(any(!grepl("^[A-Z]{3}$",backtest$currency_code))) stop("Invalid currency_code in selected backtest rows")
+  # ========================================================================
+  # IDENTIFICADOR EXTERNO PARA LOS DOS JOINS FX
+  # ========================================================================
+  #
+  # attach_fx_asof() crea y elimina internamente fx_row_id__.
+  #
+  # Por eso el portfolio utiliza un nombre diferente, portfolio_fx_id, que
+  # permanece disponible después de la función y permite unir con seguridad:
+  #
+  #   - el FX en as_of_date;
+  #   - el FX en fwd_date.
+  #
+  # Este identificador solo existe durante la preparación del backtest y se
+  # elimina una vez adjuntados fx_start y fx_end.
+  # ========================================================================
+
+  backtest[,portfolio_fx_id:=seq_len(.N)]
+  if(isTRUE(fx_enabled)){
+    fx_currencies <- sort(unique(c(base_currency,backtest$currency_code)))
+    validate_fx_table(con,fx_currencies,max_lag_days=10L)
+    fx_rates <- load_fx_rates(
+      con,fx_currencies,
+      from=min(backtest$as_of_date,na.rm=TRUE),
+      to=max(backtest$fwd_date,na.rm=TRUE),
+      warmup_days=10L,use_cache=TRUE
+    )
+    fx_start <- attach_fx_asof(
+      backtest[,.(portfolio_fx_id,price_date=as_of_date,currency_code)],
+      fx_rates,date_col="price_date",currency_col="currency_code",max_gap_days=10L
+    )[,.(portfolio_fx_id,fx_start_date=fx_date,fx_start=fx_to_eur,fx_start_gap_days=fx_gap_days)]
+    fx_end <- attach_fx_asof(
+      backtest[,.(portfolio_fx_id,price_date=fwd_date,currency_code)],
+      fx_rates,date_col="price_date",currency_col="currency_code",max_gap_days=10L
+    )[,.(portfolio_fx_id,fx_end_date=fx_date,fx_end=fx_to_eur,fx_end_gap_days=fx_gap_days)]
+    backtest[fx_start,on="portfolio_fx_id",`:=`(
+      fx_start_date=i.fx_start_date,fx_start=i.fx_start,fx_start_gap_days=i.fx_start_gap_days
+    )]
+    backtest[fx_end,on="portfolio_fx_id",`:=`(
+      fx_end_date=i.fx_end_date,fx_end=i.fx_end,fx_end_gap_days=i.fx_end_gap_days
+    )]
+    if(any(backtest$fx_start_date>backtest$as_of_date,na.rm=TRUE)) stop("FX look-ahead detected at portfolio entry")
+    if(any(backtest$fx_end_date>backtest$fwd_date,na.rm=TRUE)) stop("FX look-ahead detected at portfolio realization")
+    fx_result <- calculate_fx_aware_return(backtest$actual_return_local,backtest$fx_start,backtest$fx_end)
+    backtest[,`:=`(
+      fx_return=fx_result$fx_return,
+      actual_return_base=fx_result$total_return_eur
+    )]
+  }else{
+    backtest[,`:=`(
+      fx_start_date=as_of_date,fx_end_date=fwd_date,
+      fx_start=1,fx_end=1,fx_start_gap_days=0L,fx_end_gap_days=0L,
+      fx_return=0,actual_return_base=actual_return_local
+    )]
+  }
+  # ========================================================================
+  # FX V4 - FORECAST EN MONEDA BASE
+  # ========================================================================
+  #
+  # predicted_return procede del modelo de activos y esta expresado en la
+  # moneda local del instrumento.
+  #
+  # apply_fx_forecast_mode() aplica la politica prospectiva comun definida
+  # por PIPELINE_FX_FORECAST_MODE.
+  #
+  # Despues del walk-forward FX:
+  #
+  #   mode = zero
+  #
+  # Por tanto:
+  #
+  #   predicted_fx_return   = 0
+  #   predicted_return_base = predicted_return_local
+  #
+  # Conservamos los nombres por separado para que las salidas sean auditables
+  # y para poder sustituir ZERO por un modelo FX real en el futuro sin cambiar
+  # nuevamente la arquitectura de portfolios.
+  # ========================================================================
+
+  backtest[,predicted_return_local:=as.numeric(predicted_return)]
+
+  backtest <- apply_fx_forecast_mode(
+    backtest,
+    local_return_col="predicted_return_local",
+    currency_col="currency_code"
+  )
+
+  required_fx_forecast_cols <- c(
+    "predicted_return_local",
+    "predicted_fx_return",
+    "predicted_return_base",
+    "fx_forecast_available",
+    "fx_exposure_present",
+    "base_currency",
+    "fx_forecast_mode"
+  )
+
+  missing_fx_forecast_cols <- setdiff(
+    required_fx_forecast_cols,
+    names(backtest)
+  )
+
+  if(length(missing_fx_forecast_cols)){
+    stop(
+      "FX forecast mode did not create required columns: ",
+      paste(missing_fx_forecast_cols,collapse=", ")
+    )
+  }
+
+  # En mode=zero ambas rentabilidades deben coincidir exactamente salvo
+  # tolerancia numerica.
+  if(identical(fx_forecast_mode,"zero")){
+    difference <- abs(
+      backtest$predicted_return_base -
+      backtest$predicted_return_local
+    )
+
+    if(any(is.finite(difference) & difference > 1e-12)){
+      stop(
+        "FX ZERO invariant failed: predicted_return_base differs from ",
+        "predicted_return_local"
+      )
+    }
+  }
+
+  backtest[,actual_return:=actual_return_base]
+  backtest[,portfolio_fx_id:=NULL]
+
+  # ========================================================================
+  # FILTRO DE CALIDAD DEL RETORNO REALIZADO
+  # ========================================================================
+  #
+  # Algunas fuentes pueden contener discontinuidades en adj_close por cambios
+  # de escala, ajustes corporativos defectuosos o valores históricos inválidos.
+  #
+  # No recortamos ni sustituimos esas rentabilidades: rechazamos la observación
+  # completa antes de construir las carteras.
+  #
+  # El criterio principal usa retorno logarítmico:
+  #
+  #   realized_log_return = log1p(actual_return_local)
+  #
+  # y exige:
+  #
+  #   abs(realized_log_return) <= max_abs_realized_log_return
+  #
+  # También se validan explícitamente los precios inicial y final.
+  # ========================================================================
+
+  quality_rows_before <- nrow(backtest)
+
+  backtest[,realized_log_return_quality__:=fifelse(
+    is.finite(actual_return_local) &
+    actual_return_local>-1,
+    log1p(actual_return_local),
+    NA_real_
+  )]
+
+  backtest[,realized_quality_reason__:=fcase(
+    !is.finite(base) | base<=0,
+      "invalid_base_price",
+
+    !is.finite(actual_price) | actual_price<=0,
+      "invalid_actual_price",
+
+    !is.finite(actual_return_local) | actual_return_local<=-1,
+      "invalid_local_return",
+
+    !is.finite(actual_return_base),
+      "invalid_base_return",
+
+    !is.finite(realized_log_return_quality__),
+      "invalid_log_return",
+
+    abs(realized_log_return_quality__)>max_abs_realized_log_return,
+      "extreme_realized_log_return",
+
+    default="OK"
+  )]
+
+  quality_summary <- backtest[
+    ,
+    .(
+      rows_before=.N,
+
+      rows_excluded=sum(
+        realized_quality_reason__!="OK"
+      ),
+
+      instruments_before=uniqueN(instrument_id),
+
+      instruments_affected=uniqueN(
+        instrument_id[
+          realized_quality_reason__!="OK"
+        ]
+      ),
+
+      minimum_local_return=if(
+        any(is.finite(actual_return_local))
+      ){
+        min(actual_return_local,na.rm=TRUE)
+      }else{
+        NA_real_
+      },
+
+      maximum_local_return=if(
+        any(is.finite(actual_return_local))
+      ){
+        max(actual_return_local,na.rm=TRUE)
+      }else{
+        NA_real_
+      }
+    ),
+    by=horizon
+  ][order(horizon)]
+
+  quality_summary[
+    ,
+    `:=`(
+      rows_retained=rows_before-rows_excluded,
+
+      excluded_pct=100*rows_excluded/rows_before
+    )
+  ]
+
+  msg("------------------------------------------------------------")
+  msg("REALIZED-RETURN QUALITY FILTER")
+  msg("------------------------------------------------------------")
+
+  msg(
+    "Maximum absolute realized log-return: ",
+    max_abs_realized_log_return,
+    " | accepted simple-return range=",
+    round((exp(-max_abs_realized_log_return)-1)*100,2),
+    "% to +",
+    round((exp(max_abs_realized_log_return)-1)*100,2),
+    "%"
+  )
+
+  print(quality_summary)
+
+  quality_reasons <- backtest[
+    realized_quality_reason__!="OK",
+    .(
+      rows=.N,
+      instruments=uniqueN(instrument_id)
+    ),
+    by=.(horizon,reason=realized_quality_reason__)
+  ][order(horizon,-rows)]
+
+  if(nrow(quality_reasons)){
+    msg("Excluded rows by horizon and reason:")
+    print(quality_reasons)
+  }else{
+    msg("No realized-return observations were excluded")
+  }
+
+  backtest <- backtest[
+    realized_quality_reason__=="OK"
+  ]
+
+  backtest[
+    ,
+    c(
+      "realized_log_return_quality__",
+      "realized_quality_reason__"
+    ):=NULL
+  ]
+
+  quality_rows_after <- nrow(backtest)
+
+  if(!quality_rows_after){
+    stop(
+      "Realized-return quality filter removed every backtest row"
+    )
+  }
+
+  if(quality_rows_after>=quality_rows_before){
+    msg(
+      "Realized-return quality filter retained all rows: ",
+      format(quality_rows_after,big.mark=",")
+    )
+  }else{
+    msg(
+      "Realized-return quality filter complete",
+      " | before=",format(quality_rows_before,big.mark=","),
+      " | excluded=",format(
+        quality_rows_before-quality_rows_after,
+        big.mark=","
+      ),
+      " | retained=",format(quality_rows_after,big.mark=","),
+      " | retained_pct=",
+      round(100*quality_rows_after/quality_rows_before,4),
+      "%"
+    )
+  }
+
+  remaining_horizons <- sort(
+    unique(
+      backtest$horizon
+    )
+  )
+
+  missing_quality_horizons <- setdiff(
+    as.integer(horizons),
+    remaining_horizons
+  )
+
+  if(length(missing_quality_horizons)){
+    stop(
+      "Realized-return quality filter removed every row for horizons: ",
+      paste(missing_quality_horizons,collapse=", ")
+    )
+  }
+
+  invalid_retained_quality <- backtest[
+    !is.finite(base) |
+    base<=0 |
+    !is.finite(actual_price) |
+    actual_price<=0 |
+    !is.finite(actual_return_local) |
+    actual_return_local<=-1 |
+    !is.finite(actual_return_base) |
+    abs(log1p(actual_return_local)) >
+      max_abs_realized_log_return,
+    .N
+  ]
+
+  if(invalid_retained_quality){
+    stop(
+      "Invalid realized-return observations remain after quality filter: ",
+      invalid_retained_quality
+    )
+  }
+
+  fx_coverage <- mean(is.finite(backtest$actual_return_base))
+  forecast_base_coverage <- mean(is.finite(backtest$predicted_return_base))
+
+  msg(
+    "FX-aware realized-return coverage: ",
+    round(100*fx_coverage,2),
+    "%"
+  )
+
+  msg(
+    "FX-aware forecast coverage: ",
+    round(100*forecast_base_coverage,2),
+    "%"
+  )
+
+  msg(
+    "Portfolio selection signal: predicted_return_base",
+    " | mode=",fx_forecast_mode,
+    " | base_currency=",base_currency
+  )
+
+  msg(
+    "Portfolio realized return: ",
+    if(isTRUE(fx_enabled))
+      paste0("FX-adjusted to ",base_currency)
+    else
+      "local return / legacy mode"
+  )
+  if(!is.finite(fx_coverage)||fx_coverage<=0) stop("FX-aware realized-return coverage is zero")
   msg("Selected backtest rows: ",format(nrow(backtest),big.mark=","))
   print(backtest[,.(rows=.N,instruments=uniqueN(instrument_id),model=paste(unique(model_name),collapse=", "),first_date=min(as_of_date),last_date=max(as_of_date)),by=horizon])
 
@@ -457,8 +879,13 @@ run_simulations <- function(){
 
   for(h in sort(unique(backtest$horizon))){
     horizon_data <- backtest[
-      horizon==h&is.finite(volatility)&is.finite(predicted_return)&
-      is.finite(actual_return)&is.finite(base)&base>=portfolio_min_price&
+      horizon==h&
+      is.finite(volatility)&
+      is.finite(predicted_return_local)&
+      is.finite(predicted_return_base)&
+      is.finite(actual_return)&
+      is.finite(base)&
+      base>=portfolio_min_price&
       !is.na(fwd_date)
     ]
     dates <- sort(unique(horizon_data$as_of_date))
@@ -477,10 +904,41 @@ run_simulations <- function(){
 
       for(rebalance_date in dates){
         candidates <- horizon_data[as_of_date==rebalance_date,.(
-          instrument_id,symbol,exchange_code,r=predicted_return,
-          p=predicted_probability,vol=pmax(volatility,vol_floor),
-          actual_return,fwd_date,model_name
+          instrument_id,
+          symbol,
+          exchange_code,
+          currency_code,
+
+          # Senal que utilizan las 10 estrategias.
+          r=predicted_return_base,
+
+          # Desglose prospectivo auditable.
+          predicted_return_local,
+          predicted_fx_return,
+          predicted_return_base,
+          fx_forecast_available,
+          fx_exposure_present,
+          base_currency,
+          fx_forecast_mode,
+
+          p=predicted_probability,
+          vol=pmax(volatility,vol_floor),
+
+          # Resultado realizado para backtest.
+          actual_return,
+          actual_return_local,
+          actual_return_base,
+          fx_return,
+          fx_start,
+          fx_end,
+          fx_start_date,
+          fx_end_date,
+          fwd_date,
+          model_name
         )]
+
+        # Sharpe aproximado de seleccion calculado con la rentabilidad prevista
+        # en moneda base. En mode=zero coincide numericamente con la local.
         candidates[,sh:=r/vol]
         candidates <- candidates[is.finite(r)&is.finite(vol)&vol>0&is.finite(actual_return)&!is.na(fwd_date)]
         if(!nrow(candidates)){skipped <- skipped+1L;next}
@@ -513,15 +971,67 @@ run_simulations <- function(){
         peak <- max(peak,equity)
         drawdown <- equity/peak-1
 
-        positions_json <- selected[,.(instrument_id=as.character(instrument_id),symbol,exchange_code,
-          source_model=model_name,weight=round(weight,8),expected_return=round(r,8),
-          volatility=round(vol,8),probability_up=ifelse(is.finite(p),round(p,6),NA_real_),
-          actual_return=round(actual_return,8))]
+        positions_json <- selected[,.(
+
+          instrument_id=as.character(instrument_id),
+          symbol,
+          exchange_code,
+          currency_code,
+
+          portfolio_base_currency=base_currency,
+          source_model=model_name,
+
+          weight=round(weight,8),
+
+          # ---------------------------------------------------------------
+          # FORECAST
+          # ---------------------------------------------------------------
+
+          predicted_return_local=round(predicted_return_local,8),
+
+          predicted_fx_return=round(predicted_fx_return,8),
+
+          predicted_return_base=round(predicted_return_base,8),
+
+          fx_forecast_available=as.logical(fx_forecast_available),
+
+          fx_exposure_present=as.logical(fx_exposure_present),
+
+          fx_forecast_mode=as.character(fx_forecast_mode),
+
+          # Compatibilidad conceptual: expected_return_base es exactamente
+          # la senal que ha utilizado el portfolio para seleccionar.
+          expected_return_base=round(r,8),
+
+          volatility=round(vol,8),
+
+          probability_up=ifelse(
+            is.finite(p),
+            round(p,6),
+            NA_real_
+          ),
+
+          # ---------------------------------------------------------------
+          # REALIZADO / BACKTEST
+          # ---------------------------------------------------------------
+
+          actual_return_local=round(actual_return_local,8),
+
+          actual_fx_return=round(fx_return,8),
+
+          actual_return_base=round(actual_return_base,8),
+
+          fx_start=round(fx_start,10),
+          fx_end=round(fx_end,10),
+
+          fx_start_date=as.character(fx_start_date),
+          fx_end_date=as.character(fx_end_date)
+        )]
 
         rows[[length(rows)+1L]] <- data.table(
           run_id=run_id,portfolio_name=paste0(strategy_name,"_h",h),
           strategy_name=strategy_name,risk_profile=strategy$profile,budget=budget,
-          currency_code="MIXED",horizon_sessions=as.integer(h),
+          currency_code=base_currency,horizon_sessions=as.integer(h),
           rebalance_date=as.Date(rebalance_date),realized_date=max(selected$fwd_date,na.rm=TRUE),
           starting_value=starting_value,ending_value=budget*equity,
           gross_return=gross_return,net_return=net_return,cumulative_return=equity-1,
@@ -633,21 +1143,154 @@ run_simulations <- function(){
            COUNT(DISTINCT strategy_name) AS strategies,
            COUNT(DISTINCT horizon_sessions) AS horizons,
            COUNT(DISTINCT run_id) AS run_ids,
-           COUNT(*) FILTER(WHERE currency_code<>'MIXED') AS invalid_currencies,
+           COUNT(*) FILTER(WHERE currency_code<>$2) AS invalid_currencies,
            COUNT(*) FILTER(WHERE ending_value<=0 OR positions_count<=0) AS invalid_rows,
            MIN(rebalance_date) AS first_date,MAX(rebalance_date) AS last_date
     FROM yahoo_finance.portfolio_simulations
-    WHERE run_id=$1",params=list(run_id))
+    WHERE run_id=$1",params=list(run_id,base_currency))
   print(validation)
 
   if(validation$rows[1]<=0) stop("portfolio_simulations is empty after load")
   if(validation$run_ids[1]!=1L) stop("Unexpected number of run IDs in portfolio_simulations")
-  if(validation$invalid_currencies[1]>0) stop("Portfolio rows with currency_code different from MIXED detected")
+  if(validation$invalid_currencies[1]>0) stop("Portfolio rows with currency_code different from base currency detected: ",base_currency)
   if(validation$invalid_rows[1]>0) stop("Invalid rows detected in stored portfolio simulations")
   if(validation$strategies[1]!=length(strategies)) stop("Expected ",length(strategies)," strategies but stored ",validation$strategies[1])
-  expected_portfolios <- length(strategies)*length(horizons)
-  if(validation$portfolios[1]!=expected_portfolios) stop("Expected ",expected_portfolios," portfolios but stored ",validation$portfolios[1])
-  if(validation$horizons[1]!=length(horizons)) stop("Expected ",length(horizons)," horizons but stored ",validation$horizons[1])
+  # ========================================================================
+  # VALIDACIÓN DE COBERTURA DE ESTRATEGIAS
+  # ========================================================================
+  #
+  # Una estrategia puede no generar periodos cuando ningún activo cumple sus
+  # filtros. Esto es un resultado válido y no debe provocar que la ejecución
+  # falle después de haber guardado correctamente los portfolios existentes.
+  #
+  # Exigimos:
+  #
+  #   - al menos un portfolio por horizonte;
+  #   - todos los horizontes configurados representados;
+  #   - ningún portfolio fuera del catálogo estrategia x horizonte;
+  #   - todas las filas almacenadas válidas;
+  #   - información explícita sobre portfolios ausentes.
+  # ========================================================================
+
+  expected_catalog <- data.table::CJ(
+    strategy_name=names(strategies),
+    horizon_sessions=as.integer(horizons),
+    unique=TRUE
+  )
+
+  stored_catalog <- as.data.table(
+    DBI::dbGetQuery(
+      con,
+      "
+      SELECT DISTINCT
+        strategy_name,
+        horizon_sessions,
+        portfolio_name
+      FROM yahoo_finance.portfolio_simulations
+      WHERE run_id=$1
+      ORDER BY horizon_sessions,strategy_name
+      ",
+      params=list(run_id)
+    )
+  )
+
+  stored_catalog[,`:=`(
+    strategy_name=as.character(strategy_name),
+    horizon_sessions=as.integer(horizon_sessions),
+    portfolio_name=as.character(portfolio_name)
+  )]
+
+  unexpected_catalog <- stored_catalog[
+    !expected_catalog,
+    on=.(strategy_name,horizon_sessions)
+  ]
+
+  if(nrow(unexpected_catalog)){
+    print(unexpected_catalog)
+    stop(
+      "Unexpected strategy/horizon combinations stored: ",
+      nrow(unexpected_catalog)
+    )
+  }
+
+  missing_catalog <- expected_catalog[
+    !stored_catalog,
+    on=.(strategy_name,horizon_sessions)
+  ]
+
+  coverage_by_horizon <- stored_catalog[
+    ,
+    .(
+      portfolios=uniqueN(portfolio_name),
+      strategies=uniqueN(strategy_name)
+    ),
+    by=horizon_sessions
+  ][order(horizon_sessions)]
+
+  msg("Portfolio coverage by horizon:")
+  print(coverage_by_horizon)
+
+  if(validation$horizons[1]!=length(horizons)){
+    stop(
+      "Expected ",
+      length(horizons),
+      " represented horizons but stored ",
+      validation$horizons[1]
+    )
+  }
+
+  missing_horizons <- setdiff(
+    as.integer(horizons),
+    coverage_by_horizon$horizon_sessions
+  )
+
+  if(length(missing_horizons)){
+    stop(
+      "No stored portfolios for horizons: ",
+      paste(missing_horizons,collapse=", ")
+    )
+  }
+
+  if(any(coverage_by_horizon$portfolios<1L)){
+    stop("At least one horizon has zero stored portfolios")
+  }
+
+  expected_portfolios <- nrow(expected_catalog)
+  stored_portfolios <- as.integer(validation$portfolios[1])
+
+  if(stored_portfolios>expected_portfolios){
+    stop(
+      "Stored portfolios exceed expected catalog | expected<=",
+      expected_portfolios,
+      " | stored=",
+      stored_portfolios
+    )
+  }
+
+  if(nrow(missing_catalog)){
+    msg(
+      "WARNING: strategy/horizon combinations without simulation rows: ",
+      nrow(missing_catalog)
+    )
+
+    print(
+      missing_catalog[
+        order(
+          horizon_sessions,
+          strategy_name
+        )
+      ]
+    )
+  }else{
+    msg("All strategy/horizon combinations produced simulation rows")
+  }
+
+  msg(
+    "Portfolio catalog validation OK",
+    " | expected combinations=",expected_portfolios,
+    " | stored portfolios=",stored_portfolios,
+    " | empty combinations=",nrow(missing_catalog)
+  )
 
   total_minutes <- as.numeric(difftime(Sys.time(),start_time,units="mins"))
 

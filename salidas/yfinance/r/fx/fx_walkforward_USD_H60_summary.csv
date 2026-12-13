@@ -1,0 +1,2 @@
+run_id,currency_code,horizon_sessions,folds,first_origin,last_origin,xgb_mae,zero_mae,mae_improvement,xgb_rmse,zero_rmse,rmse_improvement,xgb_directional_accuracy,xgb_pearson,xgb_spearman,xgb_win_rate_vs_zero,created_at
+fx_wf_USD_H60_20261211_142712,USD,60,12,2023-11-20,2026-06-25,0.0230135325163382,0.0185306677358481,-0.241915987291589,0.0349863224833545,0.0295440724260762,-0.184207849845198,0.5,-0.072646807517436,-0.0629370629370629,0.333333333333333,2026-12-11T13:27:15.027901Z

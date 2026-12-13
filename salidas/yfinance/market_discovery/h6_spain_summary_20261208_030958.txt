@@ -1,0 +1,13 @@
+H6.2 - RESUMEN DISCOVERY MERCADO ESPANOL
+======================================================================
+Timestamp: 20261208_030958
+Pais objetivo: Espana
+Valor region utilizado: es
+Instrumentos unicos obtenidos: 195
+Atributos descubiertos: 89
+Paginas consultadas: 1
+Ultima pagina llena: False
+
+ADVERTENCIA:
+El resultado representa lo devuelto por el screener de Yahoo/yfinance.
+No se etiqueta como censo bursatil oficial de Espana sin validacion externa.

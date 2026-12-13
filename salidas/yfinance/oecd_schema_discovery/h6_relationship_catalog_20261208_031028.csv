@@ -1,0 +1,2 @@
+parent_entity,child_entity,parent_key,child_key,relationship_type,discovery_reason
+instrument,corporate_actions,symbol,parent_symbol,one_to_many,atributo complejo observado en respuesta yfinance

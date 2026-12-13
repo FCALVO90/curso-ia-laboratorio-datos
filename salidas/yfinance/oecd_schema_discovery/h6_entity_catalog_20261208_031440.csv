@@ -1,0 +1,3 @@
+entity_name,sql_table,row_count_observed,column_count_observed,entity_role
+instrument,instrument,73312,110,parent
+corporate_actions,corporate_actions,2012,14,child

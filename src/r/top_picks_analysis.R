@@ -1,5 +1,5 @@
 # ============================================================================
-# TOP PICKS ANALYSIS: PROFITABLE, SAFER AND RISING ASSETS
+# TOP PICKS ANALYSIS V2: CALIBRATED, INVESTABLE AND AUDITABLE ASSETS
 # ============================================================================
 # Reads:
 #   yahoo_finance.predicted_models
@@ -29,7 +29,9 @@
 #
 # IMPORTANT:
 #   - Rankings are exploratory research, NOT investment recommendations.
-#   - Cross-currency expected returns do not include FX forecasts.
+#   - PIPELINE_FX_FORECAST_MODE=zero aplica un forecast FX neutral y auditable.
+#   - El retorno previsto en moneda base coincide con el local en modo zero.
+#   - La exposición FX de USD/GBP sigue existiendo aunque predicted_fx_return=0.
 #   - Only DIRECT forecast anchors are used for ranking:
 #         H5  -> step_sessions=5
 #         H60 -> step_sessions=60
@@ -49,6 +51,10 @@
 #   TOP_PICKS_MAX_VOLATILITY=0.40
 #   TOP_PICKS_MAX_DRAWDOWN=-0.35
 #   TOP_PICKS_DPI=200
+#   PIPELINE_CURRENCIES=EUR,USD,GBP       # heredado de pipeline_common.R
+#   PIPELINE_BASE_CURRENCY=EUR            # moneda contable
+#   PIPELINE_FX_ENABLED=true              # conversion actual y FX realizado
+#   PIPELINE_FX_FORECAST_MODE=zero         # forecast FX neutral validado
 # ============================================================================
 
 # ============================================================================
@@ -113,6 +119,33 @@ min_vol_ann <- suppressWarnings(as.numeric(Sys.getenv("TOP_PICKS_MIN_VOLATILITY"
 max_vol_ann <- suppressWarnings(as.numeric(Sys.getenv("TOP_PICKS_MAX_VOLATILITY","0.40")))
 max_dd_1y <- suppressWarnings(as.numeric(Sys.getenv("TOP_PICKS_MAX_DRAWDOWN","-0.35")))
 dpi_out <- suppressWarnings(as.integer(Sys.getenv("TOP_PICKS_DPI","200")))
+# V2: presupuestos usados por los rankings practicos.
+investment_budgets <- c(1000,5000,8000,13000,20000)
+practical_budget_names <- paste0("practical_score_",investment_budgets)
+investable_budget_names <- paste0("investable_",investment_budgets)
+
+# -----------------------------------------------------------------------------
+# FX / MULTICURRENCY CONFIGURATION
+# -----------------------------------------------------------------------------
+# pipeline_common.R ya ha validado currency_filters, base_currency y fx_enabled.
+# Aqui solo comprobamos que la capa FX requerida por Top Picks este disponible.
+if(!exists("currency_filters")) stop("currency_filters not available from pipeline_common.R")
+if(!exists("base_currency")) stop("base_currency not available from pipeline_common.R")
+if(!exists("fx_enabled")) stop("fx_enabled not available from pipeline_common.R")
+if(!exists("load_fx_rates")||!exists("attach_fx_asof")||!exists("validate_no_fx_lookahead"))
+  stop("FX helper functions are not available from pipeline_common.R")
+if(!exists("apply_fx_forecast_mode",mode="function")||
+   !exists("calculate_predicted_base_return",mode="function"))
+  stop("FX forecast-mode functions are not available from pipeline_common.R")
+if(!exists("fx_forecast_mode")) stop("fx_forecast_mode not available from pipeline_common.R")
+if(!fx_forecast_mode %in% c("zero","disabled"))
+  stop("Unsupported Top-Picks FX forecast mode: ",fx_forecast_mode)
+
+msg("Top-Picks currency configuration | currencies=",
+    if(length(currency_filters)) paste(currency_filters,collapse=",") else "ALL",
+    " | base_currency=",base_currency,
+    " | fx_enabled=",fx_enabled,
+    " | fx_forecast_mode=",fx_forecast_mode)
 
 # Filtro adicional por nombre. El universo común ya limita quote_type=EQUITY,
 # pero esta expresión ayuda a retirar productos complejos con nombres evidentes.
@@ -463,6 +496,15 @@ if(any(!is.finite(forecasts$base_adj_close)|forecasts$base_adj_close<=0))
 if(any(forecasts$step_sessions!=forecasts$h))
   stop("Non-direct forecast rows unexpectedly entered Top Picks")
 
+# Currency metadata is mandatory in the multicurrency pipeline.
+forecasts[,currency_code:=toupper(trimws(as.character(currency_code)))]
+if(anyNA(forecasts$currency_code)||any(!grepl("^[A-Z]{3}$",forecasts$currency_code)))
+  stop("Direct forecasts contain missing or invalid currency_code values")
+if(length(currency_filters)&&any(!forecasts$currency_code %in% currency_filters))
+  stop("Direct forecasts contain currencies outside PIPELINE_CURRENCIES")
+msg("Direct forecast currency distribution: ",
+    paste(capture.output(print(forecasts[,.N,by=currency_code][order(-N)])),collapse=" | "))
+
 # Una sola fila directa por instrumento/horizonte/modelo.
 forecast_duplicates <- forecasts[
   ,.N,
@@ -657,6 +699,111 @@ msg("Final probability coverage after ensemble fallback: ",
 msg("Median forecast coverage: ",
     round(mean(is.finite(forecast_wide$forecast_median))*100,2),"%")
 
+
+# ============================================================================
+# CURRENT FX SNAPSHOT FOR AUDITABLE CROSS-CURRENCY PRESENTATION
+# ============================================================================
+# IMPORTANT: the model forecasts above remain LOCAL-CURRENCY forecasts.
+# This block only converts the CURRENT base price at as_of_date into the
+# portfolio base currency using an FX observation from the same date or earlier.
+# It does NOT forecast future FX and therefore does NOT alter ranking.
+forecast_wide[,`:=`(
+  selected_return_local=as.numeric(selected_return),
+  forecast_median_local=as.numeric(forecast_median),
+  forecast_mean_local=as.numeric(forecast_mean),
+  current_price_local=as.numeric(base_adj_close)
+)]
+
+if(isTRUE(fx_enabled)){
+  fx_from <- min(forecast_wide$as_of_date,na.rm=TRUE)-10L
+  fx_to <- max(forecast_wide$as_of_date,na.rm=TRUE)
+  validate_fx_table(con,unique(c(base_currency,forecast_wide$currency_code)),max_lag_days=10L)
+  fx_top_picks <- load_fx_rates(con,unique(c(base_currency,forecast_wide$currency_code)),
+                               from=fx_from,to=fx_to,warmup_days=10L)
+  forecast_wide <- attach_fx_asof(forecast_wide,fx_top_picks,
+                                  date_col="as_of_date",currency_col="currency_code",
+                                  max_gap_days=10L)
+  validate_no_fx_lookahead(forecast_wide,observation_date_col="as_of_date",fx_date_col="fx_date")
+  forecast_wide[,current_price_base:=current_price_local*fx_to_eur]
+}else{
+  # FX disabled: only the base currency has an exact 1:1 representation.
+  forecast_wide[,`:=`(fx_date=as.Date(NA),fx_to_eur=NA_real_,fx_gap_days=NA_integer_,
+                      current_price_base=NA_real_)]
+  forecast_wide[currency_code==base_currency,`:=`(fx_date=as_of_date,fx_to_eur=1,
+                                                   fx_gap_days=0L,current_price_base=current_price_local)]
+}
+
+# ============================================================================
+# FX V4 PROSPECTIVO: ZERO MODE
+# ============================================================================
+# selected_return_local es la prediccion del modelo de activo en su moneda.
+# apply_fx_forecast_mode() añade el forecast FX neutral y el retorno previsto en
+# moneda base. Tras el walk-forward, el modo operativo es zero:
+#
+#   predicted_fx_return   = 0
+#   predicted_return_base = selected_return_local
+#
+# Esto NO elimina la exposicion FX de USD/GBP.
+forecast_wide <- apply_fx_forecast_mode(
+  forecast_wide,
+  local_return_col="selected_return_local",
+  currency_col="currency_code",
+  horizon_col="h",
+  output_prefix="predicted"
+)
+
+# Aplicamos la misma hipotesis neutral a las estadisticas robustas de consenso.
+median_base <- calculate_predicted_base_return(
+  predicted_return_local=forecast_wide$forecast_median_local,
+  currency_code=forecast_wide$currency_code,
+  horizon_sessions=forecast_wide$h
+)
+mean_base <- calculate_predicted_base_return(
+  predicted_return_local=forecast_wide$forecast_mean_local,
+  currency_code=forecast_wide$currency_code,
+  horizon_sessions=forecast_wide$h
+)
+
+forecast_wide[,`:=`(
+  forecast_median_base=median_base$predicted_return_base,
+  forecast_mean_base=mean_base$predicted_return_base,
+  return_scope="BASE_CURRENCY_FORECAST_FX_ZERO"
+)]
+
+# Las columnas legacy que usa el ranking pasan a representar moneda base.
+# En modo zero son numericamente identicas a las copias *_local.
+forecast_wide[,`:=`(
+  selected_return=predicted_return_base,
+  forecast_median=forecast_median_base,
+  forecast_mean=forecast_mean_base
+)]
+
+required_fx_v4_columns <- c(
+  "selected_return_local","predicted_fx_return","predicted_return_base",
+  "forecast_median_local","forecast_median_base",
+  "forecast_mean_local","forecast_mean_base","base_currency",
+  "fx_forecast_mode","fx_forecast_available","fx_exposure_present"
+)
+missing_fx_v4_columns <- setdiff(required_fx_v4_columns,names(forecast_wide))
+if(length(missing_fx_v4_columns))
+  stop("Top-Picks FX V4 columns missing: ",paste(missing_fx_v4_columns,collapse=", "))
+
+if(identical(fx_forecast_mode,"zero")){
+  if(any(abs(forecast_wide$predicted_fx_return)>1e-12,na.rm=TRUE))
+    stop("Top-Picks ZERO invariant failed: predicted_fx_return is not zero")
+  if(any(abs(forecast_wide$predicted_return_base-forecast_wide$selected_return_local)>1e-12,na.rm=TRUE))
+    stop("Top-Picks ZERO invariant failed: base return differs from local return")
+  if(any(abs(forecast_wide$forecast_median_base-forecast_wide$forecast_median_local)>1e-12,na.rm=TRUE))
+    stop("Top-Picks ZERO invariant failed for forecast median")
+}
+
+msg("FX V4 snapshot ready | base_currency=",base_currency,
+    " | fx_enabled=",fx_enabled,
+    " | fx_forecast_mode=",fx_forecast_mode,
+    " | price_base_coverage=",round(mean(is.finite(forecast_wide$current_price_base))*100,2),"%",
+    " | predicted_base_coverage=",round(mean(is.finite(forecast_wide$predicted_return_base))*100,2),"%",
+    " | FX forecast available=",any(forecast_wide$fx_forecast_available))
+
 # ============================================================================
 # END PART 1
 # ============================================================================
@@ -801,39 +948,36 @@ if(anyDuplicated(instrument_names$instrument_id)){
 msg("Instrument names loaded: ",format(nrow(instrument_names),big.mark=","))
 
 # ============================================================================
-# 12. CROSS-HORIZON AGREEMENT
+# 12. CROSS-HORIZON STRENGTH (V2)
 # ============================================================================
 msg("------------------------------------------------------------")
-msg("CALCULATING CROSS-HORIZON AGREEMENT")
+msg("CALCULATING GRADUAL CROSS-HORIZON STRENGTH")
 msg("------------------------------------------------------------")
-
 horizon_agreement <- dcast(
   forecast_wide[,.(instrument_id,h,selected_return)],
-  instrument_id~h,
-  value.var="selected_return"
+  instrument_id~h,value.var="selected_return"
 )
-
 main_column <- as.character(horizons_cfg[["main"]])
 tactical_column <- as.character(horizons_cfg[["tactical"]])
-
 if(all(c(main_column,tactical_column) %in% names(horizon_agreement))){
-  horizon_agreement[,cross_horizon_agreement:=fifelse(
-    is.finite(get(main_column))&is.finite(get(tactical_column)),
-    as.numeric(sign(get(main_column))==sign(get(tactical_column))),
-    NA_real_
+  main_return <- as.numeric(horizon_agreement[[main_column]])
+  tactical_return <- as.numeric(horizon_agreement[[tactical_column]])
+  main_scale <- max(median(abs(main_return),na.rm=TRUE),.01)
+  tactical_scale <- max(median(abs(tactical_return),na.rm=TRUE),.01)
+  main_strength <- tanh(main_return/main_scale)
+  tactical_strength <- tanh(tactical_return/tactical_scale)
+  horizon_agreement[,cross_horizon_strength:=clamp01(
+    .5+.25*main_strength+.25*tactical_strength-.25*abs(main_strength-tactical_strength)
+  )]
+  horizon_agreement[,cross_horizon_agreement:=as.numeric(
+    is.finite(main_return)&is.finite(tactical_return)&sign(main_return)==sign(tactical_return)
   )]
 }else{
-  msg("WARNING: cannot calculate cross-horizon agreement; missing horizon columns")
-  horizon_agreement[,cross_horizon_agreement:=NA_real_]
+  msg("WARNING: cannot calculate cross-horizon strength; missing horizon columns")
+  horizon_agreement[,`:=`(cross_horizon_strength=NA_real_,cross_horizon_agreement=NA_real_)]
 }
-
-horizon_agreement <- horizon_agreement[,.(instrument_id,cross_horizon_agreement)]
-
-msg("Cross-horizon agreement coverage: ",
-    round(mean(is.finite(horizon_agreement$cross_horizon_agreement))*100,2),"%")
-msg("Positive cross-horizon agreement: ",
-    round(mean(horizon_agreement$cross_horizon_agreement==1,na.rm=TRUE)*100,2),"%")
-
+horizon_agreement <- horizon_agreement[,.(instrument_id,cross_horizon_agreement,cross_horizon_strength)]
+msg("Cross-horizon strength coverage: ",round(mean(is.finite(horizon_agreement$cross_horizon_strength))*100,2),"%")
 # ============================================================================
 # 13. BACKTEST CALIBRATION OF SELECTED MODELS
 # ============================================================================
@@ -887,8 +1031,10 @@ if(nrow(backtest_sample)){
       pmax(1L,ceiling(frank(predicted_return,ties.method="average")*10/.N))
     ),by=.(h,model_name)]
 
-    calibration <- backtest_sample[,.(								  
+    calibration <- backtest_sample[,.(
       observations=.N,
+      prediction_lower=min(predicted_return,na.rm=TRUE),
+      prediction_upper=max(predicted_return,na.rm=TRUE),
       mean_prediction=safe_mean(predicted_return),
       mean_actual=safe_mean(actual_return),
       median_actual=safe_median(actual_return),
@@ -1060,71 +1206,136 @@ select_picks <- function(horizon_value){
   }
 
   # --------------------------------------------------------------------------
+  # V2: CALIBRACION HISTORICA DEL FORECAST ACTUAL
+  # --------------------------------------------------------------------------
+  selected_model_value <- unique(na.omit(survivors$selected_model))
+  calibration_h <- calibration[h==horizon_value & model_name==selected_model_value]
+  if(nrow(calibration_h)){
+    setorder(calibration_h,prediction_decile)
+    upper_bounds <- calibration_h$prediction_upper
+    survivors[,prediction_decile:=vapply(selected_return,function(value){
+      if(!is.finite(value)) return(NA_integer_)
+      as.integer(max(1L,min(10L,findInterval(value,upper_bounds)+1L)))
+    },integer(1))]
+    survivors <- merge(survivors,calibration_h[,.(
+      prediction_decile,calibration_observations=observations,
+      calibrated_actual_return=mean_actual,calibrated_median_return=median_actual,
+      calibrated_hit_rate=hit_rate,calibrated_probability=mean_probability
+    )],by="prediction_decile",all.x=TRUE,sort=FALSE)
+  }else{
+    survivors[,`:=`(prediction_decile=NA_integer_,calibration_observations=NA_integer_,
+      calibrated_actual_return=NA_real_,calibrated_median_return=NA_real_,
+      calibrated_hit_rate=NA_real_,calibrated_probability=NA_real_)]
+  }
+  survivors[,robust_calibrated_return:=fifelse(
+    is.finite(calibrated_actual_return),.65*forecast_median+.35*calibrated_actual_return,forecast_median
+  )]
+  # --------------------------------------------------------------------------
   # RISK-ADJUSTED EXPECTED RETURN
   # --------------------------------------------------------------------------
   # Convertimos la volatilidad anual a la escala aproximada del horizonte.
   survivors[,risk_adjusted_return:=
-    forecast_median/
+    robust_calibrated_return /
     pmax(volatility_annual*sqrt(horizon_value/252),.001)
   ]
 
   # --------------------------------------------------------------------------
-  # SCORE COMPONENTS [0,1]
+  # SCORE COMPONENTS [0,1] - V2
   # --------------------------------------------------------------------------
   survivors[,`:=`(
+    component_calibrated_return=percentile_score(robust_calibrated_return),
     component_return=percentile_score(risk_adjusted_return),
     component_probability=percentile_score(probability_up),
+    component_calibrated_hit=clamp01(fifelse(is.finite(calibrated_hit_rate),(calibrated_hit_rate-.40)/.25,.5)),
     component_agreement=clamp01(agreement_positive/length(base_models)),
     component_momentum=percentile_score(return_60),
     component_drawdown=percentile_score(max_drawdown_1y),
+    component_volatility=percentile_score(volatility_annual,higher_is_better=FALSE),
     component_model_quality=clamp01(model_quality),
     component_consistency=clamp01(forecast_consistency),
-    component_cross_horizon=fifelse(
-      is.finite(cross_horizon_agreement),
-      cross_horizon_agreement,
-      .5
-    ),
-    component_liquidity=percentile_score(log1p(average_daily_value))
+    component_cross_horizon=fifelse(is.finite(cross_horizon_strength),cross_horizon_strength,.5)
   )]
-
-  # --------------------------------------------------------------------------
-  # OPPORTUNITY SCORE: 0-100
-  # --------------------------------------------------------------------------
-  # 22% retorno ajustado al riesgo
-  # 13% probabilidad
-  # 10% consenso
-  # 10% momentum
-  # 10% drawdown
-  # 15% calidad histórica del modelo
-  #  8% consistencia entre forecasts
-  #  7% acuerdo H5/H60
-  #  5% liquidez
   survivors[,opportunity_score:=100*(
-    .22*component_return+
-    .13*component_probability+
-    .10*component_agreement+
-    .10*component_momentum+
-    .10*component_drawdown+
-    .15*component_model_quality+
-    .08*component_consistency+
-    .07*component_cross_horizon+
-    .05*component_liquidity
-  )]
-
-  # Confidence mide la solidez de la evidencia, no la rentabilidad potencial.
-  survivors[,confidence_score:=100*(
-    .40*component_model_quality+
-    .20*component_probability+
-    .15*component_agreement+
-    .15*component_consistency+
+    .30*component_calibrated_return+.20*component_return+.15*component_momentum+
+    .10*component_drawdown+.05*component_volatility+.10*percentile_score(forecast_median)+
     .10*component_cross_horizon
   )]
-
+  survivors[,confidence_score:=100*(
+    .25*component_model_quality+.20*component_probability+.20*component_calibrated_hit+
+    .15*component_agreement+.10*component_consistency+.10*component_cross_horizon
+  )]
+  # --------------------------------------------------------------------------
+  # V2: INVESTABILITY / CAPITAL EFFICIENCY BY EUR BUDGET
+  # --------------------------------------------------------------------------
+  # current_price_base normally comes from forecast_wide. We nevertheless build
+  # one explicit, validated EUR price so this block remains safe after merges.
+  # Priority:
+  #   1) current_price_base when already available.
+  #   2) last_price multiplied by the applicable FX rate to EUR.
+  #   3) last_price directly for EUR instruments only.
+  # We never treat a USD/GBP local price as an EUR price without conversion.
+  if("current_price_base" %in% names(survivors)){
+    survivors[,investment_price_eur:=as.numeric(current_price_base)]
+  }else if("fx_to_eur" %in% names(survivors)){
+    survivors[,investment_price_eur:=as.numeric(last_price)*as.numeric(fx_to_eur)]
+  }else{
+    survivors[,investment_price_eur:=fifelse(
+      toupper(as.character(currency_code))=="EUR",
+      as.numeric(last_price),
+      NA_real_
+    )]
+  }
+  survivors[
+    !is.finite(investment_price_eur)|investment_price_eur<=0,
+    investment_price_eur:=NA_real_
+  ]
+  finite_investment_prices <- survivors$investment_price_eur[
+    is.finite(survivors$investment_price_eur)
+  ]
+  median_investment_price <- if(length(finite_investment_prices)){
+    median(finite_investment_prices)
+  }else{
+    NA_real_
+  }
+  msg(
+    "Investability H",horizon_value,
+    " | price_EUR_coverage=",
+    round(mean(is.finite(survivors$investment_price_eur))*100,2),"%",
+    " | median_price_EUR=",
+    if(is.finite(median_investment_price)) round(median_investment_price,2) else "NA"
+  )
+  for(budget in investment_budgets){
+    investable_col <- paste0("investable_",budget)
+    efficiency_col <- paste0("capital_efficiency_",budget)
+    practical_col <- paste0("practical_score_",budget)
+    practical_rank_col <- paste0("practical_rank_",budget)
+    shares_possible <- floor(budget/survivors$investment_price_eur)
+    capital_efficiency <- clamp01(
+      shares_possible*survivors$investment_price_eur/budget
+    )
+    survivors[,(investable_col):=
+      is.finite(shares_possible)&
+      shares_possible>=1L&
+      is.finite(investment_price_eur)
+    ]
+    survivors[,(efficiency_col):=capital_efficiency]
+    survivors[,(practical_col):=fifelse(
+      get(investable_col),
+      .55*opportunity_score+
+      .30*confidence_score+
+      .15*(100*get(efficiency_col)),
+      NA_real_
+    )]
+    survivors[,(practical_rank_col):=frank(
+      -get(practical_col),
+      ties.method="first",
+      na.last="keep"
+    )]
+  }
   survivors[,`:=`(
     opportunity_score=pmin(pmax(opportunity_score,0),100),
     confidence_score=pmin(pmax(confidence_score,0),100)
   )]
-
   invalid_scores <- !is.finite(survivors$opportunity_score)|
                     survivors$opportunity_score<0|
                     survivors$opportunity_score>100|
@@ -1202,14 +1413,24 @@ msg("------------------------------------------------------------")
 
 csv_columns <- c(
   "rank","instrument_id","symbol","long_name","exchange_code","region_code",
-  "currency_code","h","as_of_date","last_price","selected_model",
-  "selection_source","selected_return","forecast_median","forecast_mean",
+  "currency_code","base_currency","return_scope","h","as_of_date","last_price",
+  "current_price_local","current_price_base","investment_price_eur",
+  "fx_date","fx_to_eur","fx_gap_days",
+  "fx_forecast_mode","fx_forecast_available","fx_exposure_present",
+  "predicted_fx_return","predicted_return_base","selected_model",
+  "selection_source","selected_return","selected_return_local",
+  "forecast_median","forecast_median_local","forecast_median_base",
+  "forecast_mean","forecast_mean_local","forecast_mean_base",
   "forecast_dispersion","probability_up","agreement_positive",
   "base_models_available","model_quality","balanced_accuracy","mcc","roc_auc",
   "brier_score","spearman_return","volatility_annual","max_drawdown_1y",
   "return_20","return_60","return_120","average_daily_value",
-  "risk_adjusted_return","forecast_consistency","cross_horizon_agreement",
-  "opportunity_score","confidence_score",base_models,"ensemble"
+  "risk_adjusted_return","robust_calibrated_return","prediction_decile",
+  "calibration_observations","calibrated_actual_return","calibrated_median_return",
+  "calibrated_hit_rate","calibrated_probability","forecast_consistency",
+  "cross_horizon_agreement","cross_horizon_strength","opportunity_score","confidence_score",
+  investable_budget_names,paste0("capital_efficiency_",investment_budgets),practical_budget_names,
+  paste0("practical_rank_",investment_budgets),base_models,"ensemble"
 )
 
 csv_files <- character()
@@ -1256,6 +1477,22 @@ for(result_name in names(results)){
   msg("Saved: ",pick_file," | rows=",nrow(picks))
 }
 
+# V2: rankings practicos por presupuesto.
+for(budget in investment_budgets){
+  practical_rows <- rbindlist(lapply(names(results),function(result_name){
+    x <- copy(results[[result_name]]$survivors)
+    practical_col <- paste0("practical_score_",budget)
+    rank_col <- paste0("practical_rank_",budget)
+    investable_col <- paste0("investable_",budget)
+    if(!nrow(x)||!all(c(practical_col,rank_col,investable_col) %in% names(x))) return(data.table())
+    x[get(investable_col)==TRUE][order(get(rank_col))][seq_len(min(top_n_picks,.N))]
+  }),use.names=TRUE,fill=TRUE)
+  practical_file <- file.path(out_dir,paste0("top_picks_practical_",budget,"eur.csv"))
+  if(nrow(practical_rows)) fwrite(practical_rows,practical_file)
+  else fwrite(data.table(status=paste0("No investable picks for EUR ",budget)),practical_file)
+  csv_files <- c(csv_files,practical_file)
+  msg("Saved practical ranking: ",practical_file," | rows=",nrow(practical_rows))
+}
 # Exportaciones transversales.
 funnel_file <- file.path(out_dir,"selection_funnel.csv")
 metrics_file <- file.path(out_dir,"model_quality_metrics.csv")
@@ -1787,15 +2024,13 @@ for(result_name in names(results)){
   score_components <- melt(
     picks[, .(
       label,
-      `Risk-adjusted return`=.22*component_return,
-      Probability=.13*component_probability,
-      `Model agreement`=.10*component_agreement,
-      Momentum=.10*component_momentum,
+      `Calibrated return`=.30*component_calibrated_return,
+      `Risk-adjusted return`=.20*component_return,
+      Momentum=.15*component_momentum,
       `Low drawdown`=.10*component_drawdown,
-      `Model quality`=.15*component_model_quality,
-      Consistency=.08*component_consistency,
-      `Cross-horizon`=.07*component_cross_horizon,
-      Liquidity=.05*component_liquidity
+      `Low volatility`=.05*component_volatility,
+      `Forecast potential`=.10*percentile_score(forecast_median),
+      `Cross-horizon`=.10*component_cross_horizon
     )],
     id.vars="label",
     variable.name="component",
@@ -2409,6 +2644,1040 @@ if(nrow(selected_models)!=length(unique(horizons_cfg)))
   stop("Final result does not contain one selected model per horizon")
 
 # ============================================================================
+# INVESTMENT SIMULATIONS FOR TOP PICKS
+# ============================================================================
+# PostgreSQL is the authoritative source for purchase/scenario simulation.
+# IMPORTANT:
+#   - Always filter by the active prediction run_id.
+#   - Each Top Pick uses its own as_of_date (latest available for that instrument).
+#   - The exact key is instrument_id + horizon_sessions + as_of_date.
+#   - Only the five configured EUR budgets are considered.
+#   - The summary must contain one row per pick/date/budget.
+#   - Detailed scenario probabilities must sum to 1 per pick/date/budget.
+# ============================================================================
+msg("------------------------------------------------------------")
+msg("LOADING INVESTMENT SIMULATIONS FOR TOP PICKS")
+msg("------------------------------------------------------------")
+
+
+budget_sql <- paste(investment_budgets,collapse=",")
+
+# Exact selected instrument/horizon/date combinations.
+pick_pairs <- rbindlist(
+  lapply(names(results),function(result_name){
+    picks <- results[[result_name]]$picks
+    if(is.null(picks)||!nrow(picks)) return(data.table())
+    if(!"as_of_date" %in% names(picks))
+      stop("Top Picks do not contain as_of_date for result: ",result_name)
+    data.table(
+      instrument_id=bit64::as.integer64(picks$instrument_id),
+      horizon_sessions=as.integer(horizons_cfg[[result_name]]),
+      as_of_date=as.Date(picks$as_of_date)
+    )
+  }),
+  use.names=TRUE,
+  fill=TRUE
+)
+pick_pairs <- unique(
+  pick_pairs,
+  by=c("instrument_id","horizon_sessions","as_of_date")
+)
+if(anyNA(pick_pairs$as_of_date))
+  stop("Top-Pick pairs contain missing as_of_date values")
+
+investment_summary <- data.table()
+investment_scenarios <- data.table()
+investment_metadata <- list(
+  budgets_eur=investment_budgets,
+  base_currency="EUR",
+  market_scenarios=5L,
+  fx_scenarios_non_eur=5L,
+  confidence_level=0.99,
+  interval_description="Empirical 99% calibration interval from filtered out-of-sample residuals"
+)
+
+if(nrow(pick_pairs)){
+  # Session-local exact-key table. Prevents cross-horizon/date expansion.
+  DBI::dbWriteTable(
+    con,
+    "tmp_top_pick_investment_pairs",
+    as.data.frame(pick_pairs),
+    temporary=TRUE,
+    overwrite=TRUE
+  )
+
+  msg(
+    "Investment Top-Pick pairs: ",format(nrow(pick_pairs),big.mark=","),
+    " | run_id=",run_id,
+    " | budgets=",paste(investment_budgets,collapse=",")
+  )
+
+  summary_sql <- sprintf("
+    SELECT s.*
+    FROM yahoo_finance.investment_simulation_summary s
+    JOIN tmp_top_pick_investment_pairs p
+      ON p.instrument_id = s.instrument_id
+     AND p.horizon_sessions = s.horizon_sessions
+     AND p.as_of_date = s.as_of_date
+    WHERE s.run_id = %s
+      AND s.budget_eur IN (%s)
+    ORDER BY
+      s.horizon_sessions,
+      s.instrument_id,
+      s.as_of_date,
+      s.budget_eur
+  ",
+    DBI::dbQuoteString(con,run_id),
+    budget_sql
+  )
+
+  investment_summary <- as.data.table(
+    DBI::dbGetQuery(con,summary_sql)
+  )
+
+  scenario_sql <- sprintf("
+    SELECT
+      s.simulation_id,
+      s.run_id,
+      s.as_of_date,
+      s.instrument_id,
+      s.symbol,
+      s.horizon_sessions,
+      s.budget_eur,
+      s.original_currency_code,
+      s.fx_currency_code,
+      s.entry_price_local,
+      s.shares,
+      s.invested_local,
+      s.cash_local,
+      s.cash_eur,
+      s.market_scenario,
+      s.market_probability,
+      s.market_residual,
+      s.market_scenario_return,
+      s.fx_scenario,
+      s.fx_probability,
+      s.fx_return,
+      s.joint_probability,
+      s.scenario_price_local,
+      s.scenario_currency_to_eur,
+      s.future_value_eur,
+      s.market_effect_eur,
+      s.fx_effect_eur,
+      s.interaction_effect_eur,
+      s.profit_loss_eur
+    FROM yahoo_finance.investment_simulations s
+    JOIN tmp_top_pick_investment_pairs p
+      ON p.instrument_id = s.instrument_id
+     AND p.horizon_sessions = s.horizon_sessions
+     AND p.as_of_date = s.as_of_date
+    WHERE s.run_id = %s
+      AND s.budget_eur IN (%s)
+    ORDER BY
+      s.horizon_sessions,
+      s.instrument_id,
+      s.as_of_date,
+      s.budget_eur,
+      s.market_scenario,
+      s.fx_scenario
+  ",
+    DBI::dbQuoteString(con,run_id),
+    budget_sql
+  )
+
+  investment_scenarios <- as.data.table(
+    DBI::dbGetQuery(con,scenario_sql)
+  )
+
+  msg("Investment summary rows: ",format(nrow(investment_summary),big.mark=","))
+  msg("Investment scenario rows: ",format(nrow(investment_scenarios),big.mark=","))
+
+  expected_rows <- nrow(pick_pairs)*length(investment_budgets)
+  msg("Expected summary rows: ",format(expected_rows,big.mark=","))
+
+  if(!nrow(investment_summary))
+    stop("No investment summary rows found for active Top Picks and run_id=",run_id)
+
+  if(nrow(investment_summary)!=expected_rows){
+    available_pairs <- unique(
+      investment_summary[,.(
+        instrument_id=bit64::as.integer64(instrument_id),
+        horizon_sessions=as.integer(horizon_sessions),
+        as_of_date=as.Date(as_of_date)
+      )]
+    )
+    missing_pairs <- pick_pairs[
+      !available_pairs,
+      on=.(instrument_id,horizon_sessions,as_of_date)
+    ]
+    msg(
+      "[DIAG] Expected pairs: ",nrow(pick_pairs),
+      " | available pairs: ",nrow(available_pairs),
+      " | missing pairs: ",nrow(missing_pairs)
+    )
+    if(nrow(missing_pairs)) print(missing_pairs)
+    stop(
+      "Investment summary row count mismatch: expected ",expected_rows,
+      ", obtained ",nrow(investment_summary)
+    )
+  }
+
+  if(any(!investment_summary$budget_eur %in% investment_budgets))
+    stop("Unexpected budget found in investment_summary")
+  if(any(as.character(investment_summary$run_id)!=run_id))
+    stop("investment_summary contains rows from a different run_id")
+
+  summary_key <- investment_summary[,.(
+    instrument_id,
+    horizon_sessions,
+    as_of_date,
+    budget_eur
+  )]
+  if(anyDuplicated(summary_key))
+    stop("Duplicated instrument/horizon/date/budget in investment_summary")
+
+  msg(
+    "Investment summary validation: OK | rows=",
+    format(nrow(investment_summary),big.mark=","),
+    " | combinations=",format(uniqueN(summary_key),big.mark=",")
+  )
+
+  if(!nrow(investment_scenarios))
+    stop("No detailed investment scenarios found for active Top Picks and run_id=",run_id)
+  if(any(as.character(investment_scenarios$run_id)!=run_id))
+    stop("investment_scenarios contains rows from a different run_id")
+
+  probability_check <- investment_scenarios[
+    ,.(probability_sum=sum(joint_probability,na.rm=TRUE)),
+    by=.(instrument_id,horizon_sessions,as_of_date,budget_eur)
+  ]
+  probability_errors <- probability_check[abs(probability_sum-1)>1e-6]
+  if(nrow(probability_errors))
+    stop(
+      "Investment scenario probabilities do not sum to one: ",
+      nrow(probability_errors),
+      " instrument/horizon/date/budget combinations"
+    )
+
+  msg(
+    "Investment probability validation: OK | combinations=",
+    format(nrow(probability_check),big.mark=","),
+    " | min_sum=",format(min(probability_check$probability_sum),digits=16),
+    " | max_sum=",format(max(probability_check$probability_sum),digits=16)
+  )
+  msg("Investment simulation data loaded successfully")
+}
+
+# ============================================================================
+# INVESTMENT SIMULATION PLOTS T20-T30
+# ============================================================================
+
+# ============================================================================
+# INVESTMENT SIMULATION PLOTS T20-T30
+# ============================================================================
+msg("------------------------------------------------------------")
+msg("GENERATING INVESTMENT SIMULATION PLOTS T20-T30")
+msg("------------------------------------------------------------")
+
+# --------------------------------------------------------------------------
+# Helpers locales para los gráficos de inversión
+# --------------------------------------------------------------------------
+
+investment_plot_dir <- out_dir
+
+register_investment_plot <- function(id,title,p,width=13,height=8){
+
+  filename <- file.path(
+    investment_plot_dir,
+    paste0(id,".png")
+  )
+
+  ggplot2::ggsave(
+    filename=filename,
+    plot=p,
+    width=width,
+    height=height,
+    units="in",
+    dpi=dpi_out
+  )
+
+  if(!file.exists(filename))
+    stop("Investment plot was not created: ",filename)
+
+  file_size <- file.info(filename)$size
+
+  if(is.na(file_size) || file_size<=0)
+    stop("Investment plot is empty: ",filename)
+
+  plot_files[[id]] <<- list(
+    file=filename,
+    title=title
+  )
+
+  msg(
+    "[OK] ",id,
+    " | ",title,
+    " | ",
+    format(file_size,big.mark=","),
+    " bytes"
+  )
+
+  invisible(filename)
+}
+
+budget_label <- function(x){
+  paste0(
+    format(
+      as.numeric(x),
+      big.mark=".",
+      decimal.mark=",",
+      scientific=FALSE,
+      trim=TRUE
+    ),
+    " EUR"
+  )
+}
+
+scenario_order <- c(
+  "BAJA_SIGNIFICATIVA",
+  "BAJA_MODERADA",
+  "ESTABLE",
+  "SUBIDA_MODERADA",
+  "SUBIDA_SIGNIFICATIVA"
+)
+
+if(!nrow(investment_summary)){
+
+  msg("[WARNING] T20-T29 skipped: investment_summary is empty")
+
+}else{
+
+  # Nos quedamos únicamente con picks presentes en la ejecución.
+  # investment_summary ya fue filtrada por pick_ids, presupuestos y horizontes.
+
+  inv <- data.table::copy(investment_summary)
+
+  inv[, horizon_label := paste0("H",horizon_sessions)]
+  inv[, budget_label := factor(
+    budget_label(budget_eur),
+    levels=budget_label(investment_budgets)
+  )]
+
+  inv[, symbol := as.character(symbol)]
+
+  # ========================================================================
+  # T20 - CAPITAL INICIAL VS VALOR FUTURO ESPERADO
+  # ========================================================================
+
+  p20 <- ggplot2::ggplot(
+    inv,
+    ggplot2::aes(
+      x=budget_eur,
+      y=expected_future_value_eur,
+      colour=horizon_label,
+      group=interaction(symbol,horizon_label)
+    )
+  ) +
+    ggplot2::geom_abline(
+      slope=1,
+      intercept=0,
+      linetype="dashed",
+      colour="grey50"
+    ) +
+    ggplot2::geom_line(alpha=.35) +
+    ggplot2::geom_point(alpha=.65,size=1.5) +
+    ggplot2::facet_wrap(
+      ~horizon_label,
+      scales="free_y"
+    ) +
+    ggplot2::labs(
+      title="Capital inicial frente a valor futuro esperado",
+      subtitle="Cada punto representa un Top Pick y un presupuesto simulado",
+      x="Capital inicial (EUR)",
+      y="Valor futuro esperado (EUR)",
+      colour="Horizonte"
+    ) +
+    ggplot2::theme_minimal(base_size=11)
+
+  register_investment_plot(
+    "T20_investment_expected_value",
+    "Capital inicial frente a valor futuro esperado",
+    p20
+  )
+
+  # ========================================================================
+  # T21 - P/L ESPERADO POR PICK Y CAPITAL
+  # Para mantener legibilidad mostramos Top Picks según P/L esperado
+  # del presupuesto máximo.
+  # ========================================================================
+
+  top_symbols_pl <- inv[
+    budget_eur==max(investment_budgets),
+    .(
+      score=max(expected_profit_loss_eur,na.rm=TRUE)
+    ),
+    by=symbol
+  ][
+    order(-score)
+  ][
+    seq_len(min(20,.N)),
+    symbol
+  ]
+
+  d21 <- inv[
+    symbol %in% top_symbols_pl
+  ]
+
+  p21 <- ggplot2::ggplot(
+    d21,
+    ggplot2::aes(
+      x=budget_label,
+      y=expected_profit_loss_eur,
+      fill=horizon_label
+    )
+  ) +
+    ggplot2::geom_col(
+      position="dodge"
+    ) +
+    ggplot2::facet_wrap(
+      ~symbol,
+      scales="free_y"
+    ) +
+    ggplot2::geom_hline(
+      yintercept=0,
+      colour="grey40"
+    ) +
+    ggplot2::labs(
+      title="P/L esperado por capital y Top Pick",
+      subtitle="Hasta 20 instrumentos con mayor P/L esperado",
+      x="Capital simulado",
+      y="P/L esperado (EUR)",
+      fill="Horizonte"
+    ) +
+    ggplot2::theme_minimal(base_size=10) +
+    ggplot2::theme(
+      axis.text.x=ggplot2::element_text(
+        angle=45,
+        hjust=1
+      )
+    )
+
+  register_investment_plot(
+    "T21_expected_profit_loss",
+    "P/L esperado por capital y Top Pick",
+    p21
+  )
+
+    # ========================================================================
+    # T22 - PROBABILIDAD DE BENEFICIO / ESTABILIDAD / PERDIDA
+    # La probabilidad no cambia materialmente con el capital.
+    # Utilizamos el presupuesto minimo como representacion por activo/horizonte.
+    # ========================================================================
+
+    d22 <- inv[
+      budget_eur == min(investment_budgets),
+      .(
+        symbol,
+        horizon_label,
+        probability_profit,
+        probability_loss,
+        probability_flat
+      )
+    ]
+
+    d22_long <- data.table::melt(
+      d22,
+      id.vars=c("symbol","horizon_label"),
+      measure.vars=c(
+        "probability_profit",
+        "probability_flat",
+        "probability_loss"
+      ),
+      variable.name="outcome",
+      value.name="probability"
+    )
+
+    d22_long[
+      ,
+      outcome:=factor(
+        outcome,
+        levels=c(
+          "probability_profit",
+          "probability_flat",
+          "probability_loss"
+        ),
+        labels=c(
+          "Beneficio",
+          "Estabilidad",
+          "Perdida"
+        )
+      )
+    ]
+
+    p22 <- ggplot2::ggplot(
+      d22_long,
+      ggplot2::aes(
+        x=reorder(symbol,probability),
+        y=probability,
+        fill=outcome
+      )
+    ) +
+      ggplot2::geom_col() +
+      ggplot2::facet_wrap(
+        ~horizon_label,
+        scales="free_x"
+      ) +
+      ggplot2::coord_flip() +
+      ggplot2::scale_y_continuous(
+        labels=function(x) paste0(round(100*x,0),"%")
+      ) +
+      ggplot2::labs(
+        title="Probabilidad de beneficio, estabilidad y perdida",
+        subtitle="Probabilidades derivadas de los escenarios simulados",
+        x=NULL,
+        y="Probabilidad",
+        fill="Resultado"
+      ) +
+      ggplot2::theme_minimal(base_size=11)
+
+    register_investment_plot(
+      "T22_profit_loss_probability",
+      "Probabilidad de beneficio, estabilidad y perdida",
+      p22
+    )
+
+    # ========================================================================
+    # T23 - ATRIBUCION MARKET / FX / INTERACCION
+    # Se utiliza el presupuesto maximo para facilitar la comparacion monetaria.
+    # ========================================================================
+
+    d23 <- inv[
+      budget_eur == max(investment_budgets),
+      .(
+        symbol,
+        horizon_label,
+        market=expected_market_effect_eur,
+        fx=expected_fx_effect_eur,
+        interaction=expected_interaction_effect_eur
+      )
+    ]
+
+    d23 <- data.table::melt(
+      d23,
+      id.vars=c("symbol","horizon_label"),
+      measure.vars=c(
+        "market",
+        "fx",
+        "interaction"
+      ),
+      variable.name="effect",
+      value.name="eur"
+    )
+
+    d23[
+      ,
+      effect:=factor(
+        effect,
+        levels=c("market","fx","interaction"),
+        labels=c("MARKET","FX","MARKET x FX")
+      )
+    ]
+
+    p23 <- ggplot2::ggplot(
+      d23,
+      ggplot2::aes(
+        x=reorder(symbol,eur),
+        y=eur,
+        fill=effect
+      )
+    ) +
+      ggplot2::geom_col() +
+      ggplot2::facet_wrap(
+        ~horizon_label,
+        scales="free_y"
+      ) +
+      ggplot2::coord_flip() +
+      ggplot2::geom_hline(
+        yintercept=0,
+        colour="grey40"
+      ) +
+      ggplot2::labs(
+        title="Atribucion esperada del P/L",
+        subtitle=paste0(
+          "MARKET, FX e interaccion para ",
+          budget_label(max(investment_budgets))
+        ),
+        x=NULL,
+        y="Contribucion esperada (EUR)",
+        fill="Componente"
+      ) +
+      ggplot2::theme_minimal(base_size=10)
+
+    register_investment_plot(
+      "T23_market_fx_attribution",
+      "Atribucion MARKET, FX e interaccion",
+      p23
+    )
+
+    # ========================================================================
+    # T24 - VALOR ESPERADO Y RANGO DE ESCENARIOS
+    # Se representa el presupuesto maximo.
+    # ========================================================================
+
+    d24 <- inv[
+      budget_eur == max(investment_budgets)
+    ]
+
+    p24 <- ggplot2::ggplot(
+      d24,
+      ggplot2::aes(
+        x=reorder(symbol,expected_future_value_eur),
+        y=expected_future_value_eur,
+        ymin=minimum_future_value_eur,
+        ymax=maximum_future_value_eur,
+        colour=horizon_label
+      )
+    ) +
+      ggplot2::geom_errorbar(
+        width=.25,
+        alpha=.6
+      ) +
+      ggplot2::geom_point(size=2) +
+      ggplot2::coord_flip() +
+      ggplot2::facet_wrap(
+        ~horizon_label,
+        scales="free_y"
+      ) +
+      ggplot2::labs(
+        title="Valor esperado y rango de escenarios",
+        subtitle=paste0(
+          "Capital simulado: ",
+          budget_label(max(investment_budgets))
+        ),
+        x=NULL,
+        y="Valor futuro (EUR)",
+        colour="Horizonte"
+      ) +
+      ggplot2::theme_minimal(base_size=10)
+
+    register_investment_plot(
+      "T24_future_value_range",
+      "Valor esperado y rango de escenarios",
+      p24
+    )
+
+    # ========================================================================
+    # T25 - ESCENARIO MARKET MAS PROBABLE
+    # ========================================================================
+
+    d25 <- unique(
+      inv[
+        budget_eur == min(investment_budgets),
+        .(
+          symbol,
+          horizon_label,
+          most_probable_market_scenario,
+          most_probable_joint_probability
+        )
+      ]
+    )
+
+    d25[
+      ,
+      most_probable_market_scenario:=factor(
+        most_probable_market_scenario,
+        levels=scenario_order
+      )
+    ]
+
+    p25 <- ggplot2::ggplot(
+      d25,
+      ggplot2::aes(
+        x=most_probable_market_scenario,
+        fill=horizon_label
+      )
+    ) +
+      ggplot2::geom_bar(
+        position="dodge"
+      ) +
+      ggplot2::labs(
+        title="Escenario MARKET mas probable",
+        x="Escenario",
+        y="Numero de Top Picks",
+        fill="Horizonte"
+      ) +
+      ggplot2::theme_minimal(base_size=11) +
+      ggplot2::theme(
+        axis.text.x=ggplot2::element_text(
+          angle=30,
+          hjust=1
+        )
+      )
+
+    register_investment_plot(
+      "T25_market_scenarios",
+      "Escenario MARKET mas probable",
+      p25
+    )
+
+    # ========================================================================
+    # T26 - ESCENARIO FX MAS PROBABLE
+    # Los activos EUR se mantienen como SIN_EFECTO_FX.
+    # ========================================================================
+
+    d26 <- unique(
+      inv[
+        budget_eur == min(investment_budgets),
+        .(
+          symbol,
+          horizon_label,
+          fx_currency_code,
+          most_probable_fx_scenario,
+          most_probable_joint_probability
+        )
+      ]
+    )
+
+    p26 <- ggplot2::ggplot(
+      d26,
+      ggplot2::aes(
+        x=most_probable_fx_scenario,
+        fill=horizon_label
+      )
+    ) +
+      ggplot2::geom_bar(
+        position="dodge"
+      ) +
+      ggplot2::labs(
+        title="Escenario FX mas probable",
+        subtitle="Los instrumentos EUR aparecen como SIN_EFECTO_FX",
+        x="Escenario FX",
+        y="Numero de Top Picks",
+        fill="Horizonte"
+      ) +
+      ggplot2::theme_minimal(base_size=11) +
+      ggplot2::theme(
+        axis.text.x=ggplot2::element_text(
+          angle=30,
+          hjust=1
+        )
+      )
+
+    register_investment_plot(
+      "T26_fx_scenarios",
+      "Escenario FX mas probable",
+      p26
+    )
+
+    # ========================================================================
+    # T27 - PRECIO DE ENTRADA VS TARGET CENTRAL
+    # Los precios estan expresados en la moneda local normalizada.
+    # ========================================================================
+
+    d27 <- unique(
+      inv[
+        budget_eur == min(investment_budgets),
+        .(
+          symbol,
+          horizon_label,
+          entry_price_local,
+          central_target_price_local,
+          original_currency_code
+        )
+      ]
+    )
+
+    p27 <- ggplot2::ggplot(
+      d27,
+      ggplot2::aes(
+        x=entry_price_local,
+        y=central_target_price_local,
+        colour=horizon_label
+      )
+    ) +
+      ggplot2::geom_abline(
+        slope=1,
+        intercept=0,
+        linetype="dashed",
+        colour="grey40"
+      ) +
+      ggplot2::geom_point(
+        size=2,
+        alpha=.75
+      ) +
+      ggplot2::facet_wrap(
+        ~original_currency_code,
+        scales="free"
+      ) +
+      ggplot2::labs(
+        title="Precio de entrada frente a target central",
+        subtitle="Precios expresados en la moneda local normalizada",
+        x="Precio de entrada",
+        y="Target central",
+        colour="Horizonte"
+      ) +
+      ggplot2::theme_minimal(base_size=10)
+
+    register_investment_plot(
+      "T27_entry_vs_target_price",
+      "Precio de entrada frente a target central",
+      p27
+    )
+
+  # ========================================================================
+  # T28 - NÚMERO DE TÍTULOS COMPRABLES
+  # ========================================================================
+
+  d28 <- inv[
+    ,
+    .(
+      symbol,
+      horizon_label,
+      budget_label,
+      shares
+    )
+  ]
+
+  p28 <- ggplot2::ggplot(
+    d28,
+    ggplot2::aes(
+      x=budget_label,
+      y=as.numeric(shares),
+      group=symbol,
+      colour=horizon_label
+    )
+  ) +
+    ggplot2::geom_line(alpha=.35) +
+    ggplot2::geom_point(alpha=.65) +
+    ggplot2::facet_wrap(
+      ~horizon_label,
+      scales="free_y"
+    ) +
+    ggplot2::labs(
+      title="Títulos comprables por capital",
+      subtitle="Compra de títulos enteros; el efectivo no invertido permanece como cash",
+      x="Capital disponible",
+      y="Número de títulos",
+      colour="Horizonte"
+    ) +
+    ggplot2::theme_minimal(base_size=10) +
+    ggplot2::theme(
+      axis.text.x=ggplot2::element_text(
+        angle=40,
+        hjust=1
+      )
+    )
+
+  register_investment_plot(
+    "T28_shares_by_budget",
+    "Títulos comprables por capital",
+    p28
+  )
+
+  # ========================================================================
+  # T29 - H5 VS H60
+  # Comparamos el retorno esperado usando 20.000 EUR.
+  # ========================================================================
+
+  d29 <- inv[
+    budget_eur==max(investment_budgets),
+    .(
+      symbol,
+      horizon_sessions,
+      expected_return_eur
+    )
+  ]
+
+  d29_wide <- data.table::dcast(
+    d29,
+    symbol ~ horizon_sessions,
+    value.var="expected_return_eur"
+  )
+
+  if(all(c("5","60") %in% names(d29_wide))){
+
+    p29 <- ggplot2::ggplot(
+      d29_wide,
+      ggplot2::aes(
+        x=`5`,
+        y=`60`
+      )
+    ) +
+      ggplot2::geom_hline(
+        yintercept=0,
+        colour="grey70"
+      ) +
+      ggplot2::geom_vline(
+        xintercept=0,
+        colour="grey70"
+      ) +
+      ggplot2::geom_point(
+        alpha=.7,
+        size=2
+      ) +
+      ggplot2::labs(
+        title="Retorno esperado H5 frente a H60",
+        subtitle="Cada punto representa un Top Pick disponible en ambos horizontes",
+        x="Retorno esperado H5",
+        y="Retorno esperado H60"
+      ) +
+      ggplot2::scale_x_continuous(
+        labels=function(x) paste0(round(100*x,1),"%")
+      ) +
+      ggplot2::scale_y_continuous(
+        labels=function(x) paste0(round(100*x,1),"%")
+      ) +
+      ggplot2::theme_minimal(base_size=11)
+
+    register_investment_plot(
+      "T29_h5_vs_h60",
+      "Retorno esperado H5 frente a H60",
+      p29
+    )
+    }else{
+
+      msg(
+        "[WARNING] T29 skipped: ",
+        "both H5 and H60 are not available for common symbols"
+      )
+    }
+}
+# ============================================================================
+# T30 - MATRIZ MARKET x FX
+# ============================================================================
+
+
+# ===============================================================================
+# T30 - MATRIZ MARKET x FX
+# Utilizamos la tabla detallada de 25 escenarios.
+# ============================================================================
+
+if(!nrow(investment_scenarios)){
+
+  msg("[WARNING] T30 skipped: investment_scenarios is empty")
+
+}else{
+
+  d30 <- data.table::copy(investment_scenarios)
+
+  # Para evitar duplicar la misma distribución cinco veces utilizamos
+  # exclusivamente el presupuesto máximo.
+  d30 <- d30[
+    budget_eur==max(investment_budgets)
+  ]
+
+  # Nos centramos en instrumentos con exposición FX real.
+  d30 <- d30[
+    fx_currency_code!="EUR" &
+    fx_scenario!="SIN_EFECTO_FX"
+  ]
+
+  if(nrow(d30)){
+
+    # Agregación probabilística por combinación MARKET x FX.
+    heat <- d30[
+      ,
+      .(
+        joint_probability=sum(
+          joint_probability,
+          na.rm=TRUE
+        ),
+        expected_profit_loss=sum(
+          profit_loss_eur*joint_probability,
+          na.rm=TRUE
+        ) /
+        sum(
+          joint_probability,
+          na.rm=TRUE
+        )
+      ),
+      by=.(
+        horizon_sessions,
+        market_scenario,
+        fx_scenario
+      )
+    ]
+
+    heat[
+      ,
+      horizon_label:=paste0(
+        "H",
+        horizon_sessions
+      )
+    ]
+
+    heat[
+      ,
+      market_scenario:=factor(
+        market_scenario,
+        levels=scenario_order
+      )
+    ]
+
+    p30 <- ggplot2::ggplot(
+      heat,
+      ggplot2::aes(
+        x=fx_scenario,
+        y=market_scenario,
+        fill=expected_profit_loss
+      )
+    ) +
+      ggplot2::geom_tile(
+        colour="white",
+        linewidth=.5
+      ) +
+      ggplot2::geom_text(
+        ggplot2::aes(
+          label=paste0(
+            round(
+              100*joint_probability/
+              sum(joint_probability),
+              1
+            ),
+            "%"
+          )
+        ),
+        size=3
+      ) +
+      ggplot2::facet_wrap(
+        ~horizon_label
+      ) +
+      ggplot2::labs(
+        title="Matriz conjunta MARKET x FX",
+        subtitle=paste0(
+          "Color: P/L esperado condicionado; texto: peso relativo agregado. Capital ",
+          budget_label(max(investment_budgets))
+        ),
+        x="Escenario FX",
+        y="Escenario MARKET",
+        fill="P/L EUR"
+      ) +
+      ggplot2::theme_minimal(base_size=10) +
+      ggplot2::theme(
+        axis.text.x=ggplot2::element_text(
+          angle=35,
+          hjust=1
+        )
+      )
+
+    register_investment_plot(
+      "T30_market_fx_matrix",
+      "Matriz conjunta MARKET x FX",
+      p30
+    )
+
+  }else{
+
+    msg(
+      "[INFO] T30 skipped: ",
+      "no non-EUR FX scenarios among selected Top Picks"
+    )
+  }
+}
+
+msg("Investment plots T20-T30 completed")
+
+# ============================================================================
 # 26. SAVE RDS FOR HTML / WORD / PDF REPORTING
 # ============================================================================
 msg("------------------------------------------------------------")
@@ -2434,17 +3703,15 @@ result_object <- list(
     dpi=dpi_out
   ),
 
+  score_version="V2_CALIBRATED_INVESTABLE",
   score_weights=list(
-    risk_adjusted_return=.22,
-    probability=.13,
-    model_agreement=.10,
-    momentum=.10,
-    low_drawdown=.10,
-    model_quality=.15,
-    forecast_consistency=.08,
-    cross_horizon_agreement=.07,
-    liquidity=.05
+    opportunity=list(calibrated_return=.30,risk_adjusted_return=.20,momentum=.15,
+      low_drawdown=.10,low_volatility=.05,forecast_potential=.10,cross_horizon_strength=.10),
+    confidence=list(model_quality=.25,probability=.20,calibrated_hit_rate=.20,
+      model_agreement=.15,forecast_consistency=.10,cross_horizon_strength=.10),
+    practical=list(opportunity=.55,confidence=.30,capital_efficiency=.15)
   ),
+  practical_budgets_eur=investment_budgets,
 
   horizons=horizons_cfg,
   selected_models=selected_models,
@@ -2461,7 +3728,10 @@ result_object <- list(
   plots=plot_files,
   csv_files=basename(csv_files),
   csv_columns=csv_columns,
-  model_columns=c(base_models,"ensemble")
+  model_columns=c(base_models,"ensemble"),
+  investment_summary=investment_summary,
+  investment_scenarios=investment_scenarios,
+  investment_metadata=investment_metadata
 )
 
 rds_path <- file.path(

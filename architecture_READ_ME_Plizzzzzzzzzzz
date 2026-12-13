@@ -1,0 +1,39 @@
+                 POSTGRESQL yahoo_finance
+                           │
+        ┌──────────────────┼────────────────────┐
+        │                  │                    │
+        ▼                  ▼                    ▼
+ HISTÓRICO MARKET        BCE FX            FUNDAMENTALES
+ Python incremental      Python BCE         Python fundamentals
+        │                  │                    │
+        ▼                  ▼                    ▼
+ instrument_master       fx_rates         fundamental_*
+ price_bar_daily                          financial_statement_fact
+        │                  │              corporate_actions
+        │                  │              attribute_catalog
+        │                  │                    │
+        │                  │                    │
+        └─────────┬────────┘                    │
+                  ▼                             │
+             PIPELINE R                         │
+                  │                             │
+          ┌───────┴────────┐                    │
+          ▼                ▼                    │
+       MARKET              FX                   │
+          │                │                    │
+ trained_models      fx_trained_models          │
+ metrics             fx_metrics                 │
+          │                │                    │
+          ▼                ▼                    │
+ predicted_models    FX walk-forward            │
+          │                │                    │
+          ├────────────────┘                    │
+          ▼                                     │
+ portfolio_simulations                          │
+          │                                     │
+          ▼                                     │
+ investment_simulations                         │
+          │                                     │
+          ▼                                     │
+      TOP PICKS V2 ◄────────────────────────────┘
+                         ❌ AÚN NO CONECTADO

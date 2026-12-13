@@ -1,0 +1,125 @@
+entity_name,ordinal_position,source_column,sql_column,pandas_dtype,postgresql_type,inference_reason,row_count,non_null_count,null_count,null_percentage,unique_count,examples
+instrument,1,language,language,str,VARCHAR(16),texto; longitud maxima observada=5,73312,73312,0,0.0,1,en-US | en-US | en-US
+instrument,2,region,region,str,VARCHAR(16),texto; longitud maxima observada=2,73312,73312,0,0.0,1,US | US | US
+instrument,3,quoteType,quote_type,str,VARCHAR(16),texto; longitud maxima observada=10,73312,73312,0,0.0,3,EQUITY | EQUITY | EQUITY
+instrument,4,typeDisp,type_disp,str,VARCHAR(16),texto; longitud maxima observada=6,73312,73312,0,0.0,3,Equity | Equity | Equity
+instrument,5,quoteSourceName,quote_source_name,str,VARCHAR(22),texto; longitud maxima observada=22,73312,68970,4342,5.922632,3,Delayed Quote | Delayed Quote | Delayed Quote
+instrument,6,triggerable,triggerable,bool,BOOLEAN,dtype booleano,73312,73312,0,0.0,2,False | False | False
+instrument,7,customPriceAlertConfidence,custom_price_alert_confidence,str,VARCHAR(16),texto; longitud maxima observada=4,73312,73312,0,0.0,3,LOW | LOW | LOW
+instrument,8,currency,currency,str,VARCHAR(16),texto; longitud maxima observada=3,73312,71404,1908,2.602575,21,EUR | EUR | EUR
+instrument,9,shortName,short_name,str,VARCHAR(73),texto; longitud maxima observada=73,73312,57622,15690,21.40168,41421,JD.COM INC-CLASS A | ASTA ENERGY SOLUTIONS AG | WUXI BIOLOGICS CAYMAN INC
+instrument,10,fulldayPrice,fullday_price,float64,DOUBLE PRECISION,dtype real,73312,73312,0,0.0,23692,11.936 | 44.3 | 5.44
+instrument,11,fulldayChange,fullday_change,float64,DOUBLE PRECISION,dtype real,73312,73312,0,0.0,15611,0.32800007 | -1.5 | 0.0
+instrument,12,fulldayChangePercent,fullday_change_percent,float64,DOUBLE PRECISION,dtype real,73312,70202,3110,4.242143,46028,2.825638 | -3.275109 | 0.0
+instrument,13,ask,ask,float64,DOUBLE PRECISION,dtype real,73312,60590,12722,17.35323,16167,0.0 | 0.0 | 0.0
+instrument,14,bid,bid,float64,DOUBLE PRECISION,dtype real,73312,60699,12613,17.20455,15833,0.0 | 0.0 | 0.0
+instrument,15,exchange,exchange,str,VARCHAR(16),texto; longitud maxima observada=3,73312,73312,0,0.0,59,VIE | VIE | VIE
+instrument,16,fiftyTwoWeekHigh,fifty_two_week_high,float64,DOUBLE PRECISION,dtype real,73312,73149,163,0.222337,24048,12.476 | 80.0 | 5.47
+instrument,17,fiftyTwoWeekLow,fifty_two_week_low,float64,DOUBLE PRECISION,dtype real,73312,73146,166,0.22643,21564,11.578 | 37.7 | 5.3
+instrument,18,dividendYield,dividend_yield,float64,DOUBLE PRECISION,dtype real,73312,32610,40702,55.518878,1582,0.0 | 0.0 | 0.0
+instrument,19,financialCurrency,financial_currency,str,VARCHAR(16),texto; longitud maxima observada=3,73312,36198,37114,50.624727,46,CNY | EUR | CNY
+instrument,20,regularMarketChangePercent,regular_market_change_percent,float64,DOUBLE PRECISION,dtype real,73312,70202,3110,4.242143,46227,2.825638 | -3.275109 | 0.0
+instrument,21,hasPrePostMarketData,has_pre_post_market_data,bool,BOOLEAN,dtype booleano,73312,73312,0,0.0,2,False | False | False
+instrument,22,firstTradeDateMilliseconds,first_trade_date_milliseconds,float64,TIMESTAMPTZ,epoch detectado en milliseconds,73312,46755,26557,36.224629,17289,1795766100000.0 | 1770018900000.0 | 1796025300000.0
+instrument,23,priceHint,price_hint,int64,BIGINT,dtype entero,73312,73312,0,0.0,2,2 | 2 | 2
+instrument,24,regularMarketChange,regular_market_change,float64,DOUBLE PRECISION,dtype real,73312,73312,0,0.0,15868,0.32800007 | -1.5 | 0.0
+instrument,25,regularMarketTime,regular_market_time,int64,TIMESTAMPTZ,epoch detectado en seconds,73312,73312,0,0.0,18853,1796661144 | 1796661154 | 1796205618
+instrument,26,regularMarketPrice,regular_market_price,float64,DOUBLE PRECISION,dtype real,73312,73312,0,0.0,23692,11.936 | 44.3 | 5.44
+instrument,27,regularMarketDayHigh,regular_market_day_high,float64,DOUBLE PRECISION,dtype real,73312,72904,408,0.556526,22416,11.936 | 45.5 | 5.47
+instrument,28,regularMarketDayRange,regular_market_day_range,str,VARCHAR(23),texto; longitud maxima observada=23,73312,72893,419,0.57153,51507,11.924 - 11.936 | 44.3 - 45.5 | 5.44 - 5.47
+instrument,29,regularMarketDayLow,regular_market_day_low,float64,DOUBLE PRECISION,dtype real,73312,72901,411,0.560618,22233,11.924 | 44.3 | 5.44
+instrument,30,regularMarketVolume,regular_market_volume,float64,DOUBLE PRECISION,dtype real,73312,64467,8845,12.064873,24115,0.0 | 177.0 | 0.0
+instrument,31,regularMarketPreviousClose,regular_market_previous_close,float64,DOUBLE PRECISION,dtype real,73312,64948,8364,11.408773,21599,11.608 | 45.8 | 5.44
+instrument,32,market,market,str,VARCHAR(16),texto; longitud maxima observada=9,73312,73312,0,0.0,32,at_market | at_market | at_market
+instrument,33,messageBoardId,message_board_id,str,VARCHAR(28),texto; longitud maxima observada=28,73312,39268,34044,46.437145,24721,finmb_36273923 | finmb_324996550 | finmb_431763406
+instrument,34,fullExchangeName,full_exchange_name,str,VARCHAR(17),texto; longitud maxima observada=17,73312,73312,0,0.0,59,Vienna | Vienna | Vienna
+instrument,35,longName,long_name,str,VARCHAR(158),texto; longitud maxima observada=158,73312,46675,26637,36.333752,28820,"JD.com, Inc. | ASTA Energy Solutions AG | WuXi Biologics (Cayman) Inc."
+instrument,36,regularMarketOpen,regular_market_open,float64,DOUBLE PRECISION,dtype real,73312,72777,535,0.729758,21730,11.924 | 45.3 | 5.47
+instrument,37,averageDailyVolume3Month,average_daily_volume3_month,float64,DOUBLE PRECISION,dtype real,73312,46488,26824,36.588826,26708,0.0 | 629.0 | 0.0
+instrument,38,averageDailyVolume10Day,average_daily_volume10_day,float64,DOUBLE PRECISION,dtype real,73312,46488,26824,36.588826,24516,0.0 | 838.0 | 0.0
+instrument,39,fiftyTwoWeekLowChange,fifty_two_week_low_change,float64,DOUBLE PRECISION,dtype real,73312,73146,166,0.22643,20427,0.3579998 | 6.5999985 | 0.13999987
+instrument,40,fiftyTwoWeekLowChangePercent,fifty_two_week_low_change_percent,float64,DOUBLE PRECISION,dtype real,73312,66736,6576,8.969882,45278,0.030920694 | 0.17506626 | 0.026415069
+instrument,41,fiftyTwoWeekRange,fifty_two_week_range,str,VARCHAR(23),texto; longitud maxima observada=23,73312,73138,174,0.237342,63736,11.578 - 12.476 | 37.7 - 80.0 | 5.3 - 5.47
+instrument,42,fiftyTwoWeekHighChange,fifty_two_week_high_change,float64,DOUBLE PRECISION,dtype real,73312,73149,163,0.222337,23077,-0.53999996 | -35.7 | -0.029999733
+instrument,43,fiftyTwoWeekHighChangePercent,fifty_two_week_high_change_percent,float64,DOUBLE PRECISION,dtype real,73312,72721,591,0.806144,52066,-0.0432831 | -0.44625002 | -0.005484412
+instrument,44,fiftyTwoWeekChangePercent,fifty_two_week_change_percent,float64,DOUBLE PRECISION,dtype real,73312,46632,26680,36.392405,36507,-6.9573584 | 17.135548 | 2.641511
+instrument,45,earningsTimestampStart,earnings_timestamp_start,float64,TIMESTAMPTZ,epoch detectado en seconds,73312,36211,37101,50.606995,3328,1804154400.0 | 1806400800.0 | 1802340000.0
+instrument,46,earningsTimestampEnd,earnings_timestamp_end,float64,TIMESTAMPTZ,epoch detectado en seconds,73312,36211,37101,50.606995,3386,1804154400.0 | 1806400800.0 | 1802340000.0
+instrument,47,isEarningsDateEstimate,is_earnings_date_estimate,object,VARCHAR(16),texto; longitud maxima observada=5,73312,35543,37769,51.518169,2,True | True | True
+instrument,48,trailingAnnualDividendRate,trailing_annual_dividend_rate,float64,DOUBLE PRECISION,dtype real,73312,36938,36374,49.615343,2254,6.994 | 0.0 | 0.0
+instrument,49,trailingPE,trailing_pe,float64,DOUBLE PRECISION,dtype real,73312,20201,53111,72.445166,18769,17.051428 | 36.266666 | 181.0
+instrument,50,trailingAnnualDividendYield,trailing_annual_dividend_yield,float64,DOUBLE PRECISION,dtype real,73312,36932,36380,49.623527,13786,0.6025155 | 0.0 | 0.0
+instrument,51,marketState,market_state,str,VARCHAR(16),texto; longitud maxima observada=8,73312,73312,0,0.0,3,PREPRE | PREPRE | PREPRE
+instrument,52,epsTrailingTwelveMonths,eps_trailing_twelve_months,float64,DOUBLE PRECISION,dtype real,73312,33262,40050,54.629529,9012,0.7 | 0.15 | 0.05
+instrument,53,bookValue,book_value,float64,DOUBLE PRECISION,dtype real,73312,33672,39640,54.070275,20546,10.939936 | 17.097 | 1.5604297
+instrument,54,fiftyDayAverage,fifty_day_average,float64,DOUBLE PRECISION,dtype real,73312,46630,26682,36.395133,42920,11.967667 | 51.218 | 5.388
+instrument,55,fiftyDayAverageChange,fifty_day_average_change,float64,DOUBLE PRECISION,dtype real,73312,46630,26682,36.395133,40012,-0.031666756 | -6.9179993 | 0.052000046
+instrument,56,fiftyDayAverageChangePercent,fifty_day_average_change_percent,float64,DOUBLE PRECISION,dtype real,73312,46630,26682,36.395133,43839,-0.002646026 | -0.1350697 | 0.009651085
+instrument,57,twoHundredDayAverage,two_hundred_day_average,float64,DOUBLE PRECISION,dtype real,73312,46632,26680,36.392405,45354,11.967667 | 56.1 | 5.388
+instrument,58,twoHundredDayAverageChange,two_hundred_day_average_change,float64,DOUBLE PRECISION,dtype real,73312,46632,26680,36.392405,44770,-0.031666756 | -11.799999 | 0.052000046
+instrument,59,twoHundredDayAverageChangePercent,two_hundred_day_average_change_percent,float64,DOUBLE PRECISION,dtype real,73312,46632,26680,36.392405,45222,-0.002646026 | -0.21033867 | 0.009651085
+instrument,60,priceToBook,price_to_book,float64,DOUBLE PRECISION,dtype real,73312,33432,39880,54.397643,31135,1.0910485 | 2.5910978 | 3.4862192
+instrument,61,sourceInterval,source_interval,int64,BIGINT,dtype entero,73312,73312,0,0.0,3,15 | 15 | 15
+instrument,62,exchangeDataDelayedBy,exchange_data_delayed_by,int64,BIGINT,dtype entero,73312,73312,0,0.0,3,15 | 15 | 15
+instrument,63,exchangeTimezoneName,exchange_timezone_name,str,VARCHAR(17),texto; longitud maxima observada=17,73312,73312,0,0.0,29,Europe/Amsterdam | Europe/Amsterdam | Europe/Amsterdam
+instrument,64,exchangeTimezoneShortName,exchange_timezone_short_name,str,VARCHAR(16),texto; longitud maxima observada=4,73312,73312,0,0.0,12,CET | CET | CET
+instrument,65,gmtOffSetMilliseconds,gmt_off_set_milliseconds,int64,BIGINT,dtype entero,73312,73312,0,0.0,9,3600000 | 3600000 | 3600000
+instrument,66,esgPopulated,esg_populated,bool,BOOLEAN,dtype booleano,73312,73312,0,0.0,1,False | False | False
+instrument,67,tradeable,tradeable,bool,BOOLEAN,dtype booleano,73312,73312,0,0.0,1,False | False | False
+instrument,68,cryptoTradeable,crypto_tradeable,bool,BOOLEAN,dtype booleano,73312,73312,0,0.0,1,False | False | False
+instrument,69,isCMEFuture,is_cmefuture,bool,BOOLEAN,dtype booleano,73312,73312,0,0.0,1,False | False | False
+instrument,70,symbol,symbol,str,VARCHAR(21),texto; longitud maxima observada=21,73312,73312,0,0.0,73312,013C.VI | 1AST.VI | 1FW2.VI
+instrument,71,h6_query_region,h6_query_region,str,VARCHAR(16),texto; longitud maxima observada=2,73312,73312,0,0.0,31,at | at | at
+instrument,72,h6_extraction_timestamp,h6_extraction_timestamp,str,VARCHAR(16),texto; longitud maxima observada=15,73312,73312,0,0.0,1,20261208_025903 | 20261208_025903 | 20261208_025903
+instrument,73,marketCap,market_cap,float64,DOUBLE PRECISION,dtype real,73312,32050,41262,56.282737,31900,630711872.0 | 17452877824.0 | 3185499136.0
+instrument,74,sharesOutstanding,shares_outstanding,float64,DOUBLE PRECISION,dtype real,73312,33803,39509,53.891587,26858,14237288.0 | 1329976402.0 | 150614616.0
+instrument,75,impliedSharesOutstanding,implied_shares_outstanding,float64,DOUBLE PRECISION,dtype real,73312,32050,41262,56.282737,25649,14237288.0 | 1928494794.0 | 150614616.0
+instrument,76,prevName,prev_name,str,VARCHAR(100),texto; longitud maxima observada=100,73312,8558,64754,88.326604,5723,ASTA Energy Transmission Components GmbH | Hua Hong Semiconductor Limited | Beijing Kuaishou Technology Ltd.
+instrument,77,nameChangeDate,name_change_date,str,VARCHAR(16),texto; longitud maxima observada=10,73312,8558,64754,88.326604,2,2026-12-07 | 2026-12-07 | 2026-12-07
+instrument,78,dividendDate,dividend_date,float64,TIMESTAMPTZ,epoch detectado en seconds,73312,6022,67290,91.785792,1671,20217600.0 | 20217600.0 | 20217600.0
+instrument,79,earningsTimestamp,earnings_timestamp,float64,TIMESTAMPTZ,epoch detectado en seconds,73312,17793,55519,75.729758,728,1796896800.0 | 1793291700.0 | 1794207300.0
+instrument,80,earningsCallTimestampStart,earnings_call_timestamp_start,float64,TIMESTAMPTZ,epoch detectado en seconds,73312,20980,52332,71.382584,3284,1796896800.0 | 1794227400.0 | 1795519800.0
+instrument,81,earningsCallTimestampEnd,earnings_call_timestamp_end,float64,TIMESTAMPTZ,epoch detectado en seconds,73312,20980,52332,71.382584,3284,1796896800.0 | 1794227400.0 | 1795519800.0
+instrument,82,dividendRate,dividend_rate,float64,DOUBLE PRECISION,dtype real,73312,15267,58045,79.175306,1545,0.18 | 0.25 | 0.15
+instrument,83,bidSize,bid_size,float64,DOUBLE PRECISION,dtype real,73312,24759,48553,66.227903,1515,0.0 | 0.0 | 0.0
+instrument,84,askSize,ask_size,float64,DOUBLE PRECISION,dtype real,73312,24738,48574,66.256547,1497,0.0 | 0.0 | 0.0
+instrument,85,epsForward,eps_forward,float64,DOUBLE PRECISION,dtype real,73312,9940,63372,86.44151,7148,1.33 | 2.7 | 1.08
+instrument,86,forwardPE,forward_pe,float64,DOUBLE PRECISION,dtype real,73312,9818,63494,86.607922,9609,8.1203 | 9.333333 | 10.509259
+instrument,87,epsCurrentYear,eps_current_year,float64,DOUBLE PRECISION,dtype real,73312,6742,66570,90.803688,5545,0.78 | 2.5471 | 5.28764
+instrument,88,priceEpsCurrentYear,price_eps_current_year,float64,DOUBLE PRECISION,dtype real,73312,6688,66624,90.877346,6633,14.551283 | 13.662596 | 15.942841
+instrument,89,averageAnalystRating,average_analyst_rating,str,VARCHAR(18),texto; longitud maxima observada=18,73312,4368,68944,94.041903,40,1.4 - Strong Buy | 1.3 - Strong Buy | 1.6 - Buy
+instrument,90,openInterest,open_interest,float64,DOUBLE PRECISION,dtype real,73312,8,73304,99.989088,1,0.0 | 0.0 | 0.0
+instrument,91,prevTicker,prev_ticker,str,VARCHAR(16),texto; longitud maxima observada=11,73312,22,73290,99.969991,22,IPT.AX | HTM.AX | KNB.AX
+instrument,92,tickerChangeDate,ticker_change_date,str,VARCHAR(16),texto; longitud maxima observada=10,73312,22,73290,99.969991,4,2026-12-03 | 2026-12-03 | 2026-12-03
+instrument,93,ipoExpectedDate,ipo_expected_date,str,VARCHAR(16),texto; longitud maxima observada=10,73312,1056,72256,98.559581,592,2025-11-21 | 2021-06-24 | 2022-06-24
+instrument,94,netAssets,net_assets,float64,DOUBLE PRECISION,dtype real,73312,1329,71983,98.1872,1224,2572779.0 | 4784810.0 | 24148876.0
+instrument,95,ytdReturn,ytd_return,float64,DOUBLE PRECISION,dtype real,73312,1371,71941,98.129911,1371,41.48122 | -14.1126 | -41.96768
+instrument,96,trailingThreeMonthReturns,trailing_three_month_returns,float64,DOUBLE PRECISION,dtype real,73312,1532,71780,97.910301,1529,19.38744 | -1.72958 | -6.21572
+instrument,97,trailingThreeMonthNavReturns,trailing_three_month_nav_returns,float64,DOUBLE PRECISION,dtype real,73312,1524,71788,97.921213,1521,19.38744 | -1.72958 | -6.21572
+instrument,98,netExpenseRatio,net_expense_ratio,float64,DOUBLE PRECISION,dtype real,73312,1390,71922,98.103994,222,2.69 | 0.99 | 2.46
+instrument,99,underlyingSymbol,underlying_symbol,str,VARCHAR(16),texto; longitud maxima observada=9,73312,10,73302,99.98636,10,ABX-U.TO | CNQ-U.TO | ICG-H.V
+instrument,100,newListingDate,new_listing_date,str,VARCHAR(16),texto; longitud maxima observada=10,73312,37,73275,99.949531,4,2026-12-03 | 2026-12-03 | 2026-12-02
+instrument,101,delistingDate,delisting_date,str,VARCHAR(16),texto; longitud maxima observada=10,73312,3,73309,99.995908,2,2026-12-04 | 2026-12-02 | 2026-12-02
+instrument,102,prevExchange,prev_exchange,str,VARCHAR(16),texto; longitud maxima observada=3,73312,8,73304,99.989088,5,VAN | NYQ | NYQ
+instrument,103,exchangeTransferDate,exchange_transfer_date,str,VARCHAR(16),texto; longitud maxima observada=10,73312,8,73304,99.989088,4,2026-12-03 | 2026-12-07 | 2026-12-07
+instrument,104,expireIsoDate,expire_iso_date,str,VARCHAR(20),texto; longitud maxima observada=20,73312,6,73306,99.991816,6,2028-05-05T00:00:00Z | 2027-01-18T00:00:00Z | 2030-04-30T00:00:00Z
+instrument,105,expireDate,expire_date,float64,TIMESTAMPTZ,epoch detectado en seconds,73312,6,73306,99.991816,6,1841097600.0 | 1800230400.0 | 1903737600.0
+instrument,106,postMarketChangePercent,post_market_change_percent,float64,DOUBLE PRECISION,dtype real,73312,2178,71134,97.029136,1191,0.0 | 0.9463298 | -4.203618
+instrument,107,postMarketTime,post_market_time,float64,TIMESTAMPTZ,epoch detectado en seconds,73312,2178,71134,97.029136,1253,1796682320.0 | 1796690514.0 | 1796691328.0
+instrument,108,postMarketPrice,post_market_price,float64,DOUBLE PRECISION,dtype real,73312,2178,71134,97.029136,1996,184.95 | 36.4921 | 0.5401
+instrument,109,postMarketChange,post_market_change,float64,DOUBLE PRECISION,dtype real,73312,2178,71134,97.029136,831,0.0 | 0.34209824 | -0.023699999
+instrument,110,displayName,display_name,str,VARCHAR(31),texto; longitud maxima observada=31,73312,9486,63826,87.060781,8127,Agilent | Alcoa | Asia Broadband
+corporate_actions,1,parent_symbol,parent_symbol,str,VARCHAR(16),texto; longitud maxima observada=14,2084,2084,0,0.0,2060,ADI.VI | ADP.VI | AIG.VI
+corporate_actions,2,parent_query_region,parent_query_region,str,VARCHAR(16),texto; longitud maxima observada=2,2084,2084,0,0.0,28,at | at | at
+corporate_actions,3,item_index,item_index,int64,BIGINT,dtype entero,2084,2084,0,0.0,2,0 | 0 | 0
+corporate_actions,4,h6_extraction_timestamp,h6_extraction_timestamp,str,VARCHAR(16),texto; longitud maxima observada=15,2084,2084,0,0.0,1,20261208_025903 | 20261208_025903 | 20261208_025903
+corporate_actions,5,header,header,str,VARCHAR(19),texto; longitud maxima observada=19,2084,2084,0,0.0,7,Dividend | Dividend | Dividend
+corporate_actions,6,message,message,str,VARCHAR(100),texto; longitud maxima observada=100,2084,2084,0,0.0,2084,"ADI.VI announced a cash dividend of EUR 1.10 with an ex-date of Dec. 7, 2026 | ADP.VI announced a cash dividend of EUR 1.90 with an ex-date of Dec. 11, 2026 | AIG.VI announced a cash dividend of EUR 0.50 with an ex-date of Dec. 16, 2026"
+corporate_actions,7,meta.eventType,meta_event_type,str,VARCHAR(16),texto; longitud maxima observada=14,2084,2084,0,0.0,6,DIVIDEND | DIVIDEND | DIVIDEND
+corporate_actions,8,meta.dateEpochMs,meta_date_epoch_ms,int64,TIMESTAMPTZ,epoch detectado en milliseconds,2084,2084,0,0.0,139,1796598000000 | 1796943600000 | 1797375600000
+corporate_actions,9,meta.amount,meta_amount,str,VARCHAR(16),texto; longitud maxima observada=8,2084,1949,135,6.477927,551,1.10 | 1.90 | 0.50
+corporate_actions,10,meta.newTicker,meta_new_ticker,str,VARCHAR(16),texto; longitud maxima observada=7,2084,25,2059,98.800384,25,MCHE.AX | MCHE.XA | MGWN.AX
+corporate_actions,11,meta.splitRatio,meta_split_ratio,str,VARCHAR(16),texto; longitud maxima observada=10,2084,71,2013,96.59309,23,1:50 | 1:20 | 1:15
+corporate_actions,12,meta.percent,meta_percent,str,VARCHAR(16),texto; longitud maxima observada=6,2084,8,2076,99.616123,7,5.72% | 11.12% | 30%
+corporate_actions,13,meta.oldExchange,meta_old_exchange,str,VARCHAR(22),texto; longitud maxima observada=22,2084,6,2078,99.712092,4,OTC Pink | NYSE | NYSE
+corporate_actions,14,meta.newExchange,meta_new_exchange,str,VARCHAR(22),texto; longitud maxima observada=22,2084,6,2078,99.712092,3,NYSE | OTC Pink | OTC Pink

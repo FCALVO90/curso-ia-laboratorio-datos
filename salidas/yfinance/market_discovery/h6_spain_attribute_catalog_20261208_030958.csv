@@ -1,0 +1,90 @@
+atributo,dtype_pandas,filas,no_nulos,nulos,porcentaje_nulos,valores_unicos,ejemplos
+ask,float64,195,195,0,0.0,169,16.4 | 6.4 | 84.25
+bid,float64,195,195,0,0.0,174,16.2 | 6.39 | 83.9
+corporateActions,object,195,195,0,0.0,16,"[] | [{'header': 'Dividend', 'message': 'A3M.MC announced a cash dividend of EUR 0.83 with an ex-date of Dec. 14, 2026', 'meta': {'eventType': 'DIVIDEND', 'dateEpochMs': 1797202800000, 'amount': '0.83'}}] | []"
+cryptoTradeable,bool,195,195,0,0.0,1,False | False | False
+currency,str,195,195,0,0.0,1,EUR | EUR | EUR
+customPriceAlertConfidence,str,195,195,0,0.0,1,LOW | LOW | LOW
+esgPopulated,bool,195,195,0,0.0,1,False | False | False
+exchange,str,195,195,0,0.0,1,MCE | MCE | MCE
+exchangeDataDelayedBy,int64,195,195,0,0.0,1,15 | 15 | 15
+exchangeTimezoneName,str,195,195,0,0.0,1,Europe/Madrid | Europe/Madrid | Europe/Madrid
+exchangeTimezoneShortName,str,195,195,0,0.0,1,CET | CET | CET
+fiftyTwoWeekHigh,float64,195,195,0,0.0,193,18.8 | 6.42 | 141.2
+fiftyTwoWeekHighChange,float64,195,195,0,0.0,184,-2.0 | -0.010000229 | -57.299995
+fiftyTwoWeekHighChangePercent,float64,195,195,0,0.0,192,-0.10638298 | -0.0015576681 | -0.40580735
+fiftyTwoWeekLow,float64,195,195,0,0.0,186,13.6 | 4.565 | 79.55
+fiftyTwoWeekLowChange,float64,195,195,0,0.0,175,3.1999989 | 1.8449998 | 4.3499985
+fiftyTwoWeekLowChangePercent,float64,195,195,0,0.0,188,0.23529403 | 0.40416205 | 0.054682568
+fiftyTwoWeekRange,str,195,195,0,0.0,195,13.6 - 18.8 | 4.565 - 6.42 | 79.55 - 141.2
+fullExchangeName,str,195,195,0,0.0,1,MCE | MCE | MCE
+fulldayChange,float64,195,195,0,0.0,112,0.0 | 0.21000004 | -1.4000015
+fulldayChangePercent,float64,195,195,0,0.0,142,0.0 | 3.3870976 | -1.6412679
+fulldayPrice,float64,195,195,0,0.0,189,16.8 | 6.41 | 83.9
+gmtOffSetMilliseconds,int64,195,195,0,0.0,1,3600000 | 3600000 | 3600000
+h6_country_target,str,195,195,0,0.0,1,Espana | Espana | Espana
+h6_extraction_timestamp,str,195,195,0,0.0,1,20261208_030958 | 20261208_030958 | 20261208_030958
+hasPrePostMarketData,bool,195,195,0,0.0,1,False | False | False
+isCMEFuture,bool,195,195,0,0.0,1,False | False | False
+language,str,195,195,0,0.0,1,en-US | en-US | en-US
+market,str,195,195,0,0.0,1,es_market | es_market | es_market
+marketState,str,195,195,0,0.0,1,PREPRE | PREPRE | PREPRE
+priceHint,int64,195,195,0,0.0,2,2 | 2 | 2
+quoteSourceName,str,195,195,0,0.0,1,Delayed Quote | Delayed Quote | Delayed Quote
+quoteType,str,195,195,0,0.0,1,EQUITY | EQUITY | EQUITY
+region,str,195,195,0,0.0,1,US | US | US
+regularMarketChange,float64,195,195,0,0.0,112,0.0 | 0.21000004 | -1.4000015
+regularMarketChangePercent,float64,195,195,0,0.0,142,0.0 | 3.3870976 | -1.6412679
+regularMarketDayHigh,float64,195,195,0,0.0,184,16.4 | 6.42 | 85.5
+regularMarketDayLow,float64,195,195,0,0.0,188,16.2 | 6.22 | 83.9
+regularMarketDayRange,str,195,195,0,0.0,195,16.2 - 16.4 | 6.22 - 6.42 | 83.9 - 85.5
+regularMarketOpen,float64,195,195,0,0.0,169,16.4 | 6.25 | 85.3
+regularMarketPreviousClose,float64,195,195,0,0.0,184,16.8 | 6.2 | 85.3
+regularMarketPrice,float64,195,195,0,0.0,189,16.8 | 6.41 | 83.9
+regularMarketTime,int64,195,195,0,0.0,76,1796661318 | 1796661822 | 1796661615
+regularMarketVolume,int64,195,195,0,0.0,194,399 | 1670118 | 617668
+shortName,str,195,195,0,0.0,193,"SOLUCIONES CUATROOCHENTA, S.A. | ATRESMEDIA CORPORACION DE MEDIO | ACS,ACTIVIDADES DE CONSTRUCCION"
+sourceInterval,int64,195,195,0,0.0,1,15 | 15 | 15
+symbol,str,195,195,0,0.0,195,480S.MC | A3M.MC | ACS.MC
+tradeable,bool,195,195,0,0.0,1,False | False | False
+triggerable,bool,195,195,0,0.0,1,False | False | False
+typeDisp,str,195,195,0,0.0,1,Equity | Equity | Equity
+averageDailyVolume10Day,float64,195,193,2,1.0256,187,168.0 | 765404.0 | 445823.0
+averageDailyVolume3Month,float64,195,193,2,1.0256,191,1337.0 | 507048.0 | 456294.0
+fiftyDayAverage,float64,195,193,2,1.0256,193,17.308 | 5.9442 | 89.23
+fiftyDayAverageChange,float64,195,193,2,1.0256,191,-0.5080013 | 0.4657998 | -5.330002
+fiftyDayAverageChangePercent,float64,195,193,2,1.0256,192,-0.029350664 | 0.07836207 | -0.05973329
+fiftyTwoWeekChangePercent,float64,195,193,2,1.0256,191,4.999995 | 21.807468 | 2.2168994
+firstTradeDateMilliseconds,float64,195,193,2,1.0256,145,1603699200000.0 | 1067414400000.0 | 1009958400000.0
+longName,str,195,193,2,1.0256,190,"Soluciones Cuatroochenta S.A. | Atresmedia Corporación de Medios de Comunicación, S.A. | ACS, Actividades de Construcción y Servicios, S.A."
+twoHundredDayAverage,float64,195,193,2,1.0256,193,16.9295 | 5.275875 | 108.43925
+twoHundredDayAverageChange,float64,195,193,2,1.0256,193,-0.12950134 | 1.1341248 | -24.539246
+twoHundredDayAverageChangePercent,float64,195,193,2,1.0256,193,-0.0076494487 | 0.21496429 | -0.22629488
+messageBoardId,str,195,192,3,1.5385,189,finmb_435301995 | finmb_5502715 | finmb_780678
+trailingAnnualDividendRate,float64,195,192,3,1.5385,66,0.0 | 0.36 | 1.866
+trailingAnnualDividendYield,float64,195,192,3,1.5385,70,0.0 | 0.05806452 | 0.021875734
+impliedSharesOutstanding,float64,195,189,6,3.0769,188,2701795.0 | 225178424.0 | 259824858.0
+marketCap,float64,195,189,6,3.0769,189,45390152.0 | 1443393664.0 | 21799307264.0
+sharesOutstanding,float64,195,189,6,3.0769,189,2701795.0 | 225178424.0 | 259824858.0
+dividendYield,float64,195,188,7,3.5897,89,0.0 | 2.9 | 2.72
+epsTrailingTwelveMonths,float64,195,187,8,4.1026,135,0.83 | 0.24 | 4.87
+bookValue,float64,195,175,20,10.2564,172,3.6 | 21.702 | 8.94
+financialCurrency,str,195,175,20,10.2564,6,EUR | EUR | EUR
+priceToBook,float64,195,175,20,10.2564,175,1.7805556 | 3.8660033 | 1.637584
+trailingPE,float64,195,141,54,27.6923,141,20.240963 | 26.708334 | 17.227926
+earningsTimestampEnd,float64,195,136,59,30.2564,69,1753959540.0 | 1803549600.0 | 1803636000.0
+earningsTimestampStart,float64,195,136,59,30.2564,70,1753959540.0 | 1803549600.0 | 1803636000.0
+isEarningsDateEstimate,object,195,135,60,30.7692,2,False | True | True
+epsForward,float64,195,131,64,32.8205,126,0.63 | 0.46704 | 5.02365
+forwardPE,float64,195,130,65,33.3333,130,26.666666 | 13.724734 | 16.701004
+epsCurrentYear,float64,195,124,71,36.4103,115,0.68 | 0.43464 | 4.14829
+priceEpsCurrentYear,float64,195,122,73,37.4359,122,24.705881 | 14.747837 | 20.2252
+askSize,float64,195,120,75,38.4615,7,0.0 | 0.0 | 0.0
+bidSize,float64,195,120,75,38.4615,7,0.0 | 0.0 | 0.0
+dividendRate,float64,195,113,82,42.0513,75,0.18 | 2.32 | 0.62
+earningsCallTimestampEnd,float64,195,88,107,54.8718,82,1753959540.0 | 1794472200.0 | 1793354400.0
+earningsCallTimestampStart,float64,195,88,107,54.8718,82,1753959540.0 | 1794472200.0 | 1793354400.0
+averageAnalystRating,str,195,61,134,68.7179,21,1.0 - Strong Buy | 3.1 - Hold | 1.7 - Buy
+earningsTimestamp,float64,195,57,138,70.7692,27,1794501000.0 | 1793377800.0 | 1793205000.0
+nameChangeDate,str,195,39,156,80.0,1,2026-12-07 | 2026-12-07 | 2026-12-07
+prevName,str,195,39,156,80.0,39,"Soluciones Cuatroochenta S.L. | Axon Partners Group Investment, SGEIC, S.A. | JSS Real Estate SOCIMI"

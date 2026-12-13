@@ -1,0 +1,206 @@
+---
+title: "Top Picks V2: oportunidades calibradas y rankings invertibles"
+subtitle: "Ranking analítico, Confidence/Opportunity, presupuestos prácticos y escenarios MARKET × FX"
+author: "AI Investment Intelligence"
+date: "`r format(Sys.time(), '%d/%m/%Y %H:%M')`"
+output:
+  html_document:
+    theme: flatly
+    toc: true
+    toc_depth: 3
+    toc_float: true
+    number_sections: true
+    self_contained: true
+    code_folding: hide
+    fig_width: 13
+    fig_height: 8
+  word_document:
+    toc: true
+    toc_depth: 3
+  pdf_document:
+    toc: true
+    toc_depth: 3
+    number_sections: true
+    latex_engine: xelatex
+geometry: margin=2cm
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo=FALSE,warning=FALSE,message=FALSE,error=FALSE,fig.align="center",out.width="100%",cache=FALSE)
+suppressPackageStartupMessages({library(data.table);library(knitr)})
+home_dir <- Sys.getenv("HOME"); if(!nzchar(home_dir)) stop("HOME is empty")
+base_dir <- normalizePath(file.path(home_dir,"curso_ia"),mustWork=TRUE)
+out_dir <- file.path(base_dir,"salidas","yfinance","r","top_picks")
+portfolio_plot_dir <- file.path(base_dir,"salidas","yfinance","r","graficos")
+results_file <- file.path(out_dir,"top_picks_results.rds")
+R <- readRDS(results_file)
+run_id <- as.character(R$run_id)[1]; as_of_date <- as.Date(R$as_of)
+hm <- as.integer(R$horizons[["main"]]); ht <- as.integer(R$horizons[["tactical"]])
+pm <- as.data.table(R$picks[["main"]]); pt <- as.data.table(R$picks[["tactical"]])
+sm <- as.data.table(R$survivors[["main"]]); st <- as.data.table(R$survivors[["tactical"]])
+selected_models <- as.data.table(R$selected_models); funnel <- as.data.table(R$funnel); calibration <- as.data.table(R$calibration)
+if(!"instruments" %in% names(funnel) && "n" %in% names(funnel)) setnames(funnel,"n","instruments")
+budgets <- c(1000,5000,8000,13000,20000)
+source(file.path(base_dir,"src","r","pipeline_common.R"))
+con <- db_connect()
+investment_sql <- sprintf(paste("SELECT * FROM yahoo_finance.investment_simulation_summary","WHERE run_id=%s","AND horizon_sessions IN (%d,%d)","AND budget_eur IN (1000,5000,8000,13000,20000)"),DBI::dbQuoteString(con,run_id),hm,ht)
+investment_simulations <- tryCatch(as.data.table(DBI::dbGetQuery(con,investment_sql)),finally={if(DBI::dbIsValid(con)) DBI::dbDisconnect(con)})
+# Spanish-safe formatting: one numeric pass only. Avoids 841.420.00.
+fmt_num <- function(x,d=2){x<-suppressWarnings(as.numeric(x));z<-rep("N/D",length(x));ok<-is.finite(x);z[ok]<-formatC(x[ok],format="f",digits=d,big.mark=".",decimal.mark=",");z}
+fmt_eur <- function(x,d=2){z<-fmt_num(x,d);ifelse(z=="N/D",z,paste0(z," €"))}
+fmt_pct <- function(x,d=1){x<-suppressWarnings(as.numeric(x));z<-rep("N/D",length(x));ok<-is.finite(x);z[ok]<-paste0(formatC(100*x[ok],format="f",digits=d,decimal.mark=",")," %");z}
+fmt_int <- function(x){x<-suppressWarnings(as.numeric(x));z<-rep("N/D",length(x));ok<-is.finite(x);z[ok]<-formatC(round(x[ok]),format="d",big.mark=".");z}
+safe_scalar <- function(x,default="N/D") if(is.null(x)||!length(x)||is.na(x[1])) default else x[1]
+show_plot <- function(id){info<-R$plots[[id]];if(is.null(info)||is.null(info$file)) return(invisible(FALSE));f<-file.path(out_dir,basename(as.character(info$file[1])));if(!file.exists(f)) return(invisible(FALSE));ttl<-if(!is.null(info$title)) as.character(info$title[1]) else id;cat("\n\n### ",ttl,"\n\n",sep="");cat(sprintf("![%s](%s){width=100%%}\n\n",ttl,normalizePath(f,winslash="/",mustWork=TRUE)));invisible(TRUE)}
+show_plots <- function(ids) invisible(vapply(ids,show_plot,logical(1)))
+show_portfolio_plot <- function(file,title){
+  f <- file.path(portfolio_plot_dir,file)
+  if(!file.exists(f)){
+    cat("\n\n> Gráfico no disponible: `",file,"`.\n\n",sep="")
+    return(invisible(FALSE))
+  }
+  cat("\n\n### ",title,"\n\n",sep="")
+  cat(sprintf("![%s](%s){width=100%%}\n\n",title,normalizePath(f,winslash="/",mustWork=TRUE)))
+  invisible(TRUE)
+}
+main_model <- as.character(safe_scalar(selected_models[h==hm,selected_model])); tactical_model <- as.character(safe_scalar(selected_models[h==ht,selected_model]))
+rich_picks <- function(p){
+ if(!nrow(p)) return(knitr::asis_output("_Sin activos seleccionados._"))
+ d<-p[,.(Rank=rank,Símbolo=symbol,Nombre=substr(long_name,1,30),Mercado=exchange_code,Moneda=currency_code,
+   `Precio EUR`=fmt_eur(investment_price_eur),Modelo=selected_model,`Forecast EUR`=fmt_pct(predicted_return_base),
+   `P(subida)`=fmt_pct(probability_up),Consenso=paste0(agreement_positive,"/",base_models_available),
+   `Decil histórico`=prediction_decile,`Hit calibrado`=fmt_pct(calibrated_hit_rate),
+   Opportunity=fmt_num(opportunity_score,1),Confidence=fmt_num(confidence_score,1))]
+ knitr::kable(d,caption="Top Picks V2: ranking analítico calibrado")
+}
+practical_table <- function(s,budget,label){
+ pcol<-paste0("practical_score_",budget);rcol<-paste0("practical_rank_",budget);icol<-paste0("investable_",budget);ecol<-paste0("capital_efficiency_",budget)
+ if(!all(c(pcol,rcol,icol,ecol) %in% names(s))) return(knitr::asis_output("_Ranking práctico no disponible._"))
+ d<-copy(s[get(icol)==TRUE]);setorderv(d,c(rcol),1L);d<-head(d,10)
+ if(!nrow(d)) return(knitr::asis_output("_No hay activos comprables con este presupuesto._"))
+ d[,Participaciones:=floor(budget/investment_price_eur)]
+ out<-d[,.(Ranking=get(rcol),Símbolo=symbol,Nombre=substr(long_name,1,28),Horizonte=label,
+   `Precio EUR`=fmt_eur(investment_price_eur),Participaciones=fmt_int(Participaciones),
+   `Capital usado`=fmt_eur(Participaciones*investment_price_eur),`Cash residual`=fmt_eur(budget-Participaciones*investment_price_eur),
+   `Eficiencia capital`=fmt_pct(get(ecol)),Opportunity=fmt_num(opportunity_score,1),Confidence=fmt_num(confidence_score,1),`Practical Score`=fmt_num(get(pcol),1))]
+ knitr::kable(out,caption=paste0("Top 10 comprable con ",fmt_eur(budget,0)," - ",label))
+}
+scenario_table <- function(p){
+ if(!nrow(p)||!nrow(investment_simulations)) return(knitr::asis_output("_Sin simulaciones disponibles._"))
+ ids<-unique(as.numeric(p$instrument_id));hh<-unique(as.integer(p$h));d<-investment_simulations[instrument_id%in%ids & horizon_sessions%in%hh & budget_eur%in%budgets]
+ if(!nrow(d)) return(knitr::asis_output("_Sin simulaciones para estos picks._"))
+ ranks<-unique(p[,.(instrument_id,rank)]);d<-merge(d,ranks,by="instrument_id",all.x=TRUE);setorder(d,rank,budget_eur)
+ out<-d[,.(Rank=rank,Símbolo=symbol,Capital=fmt_eur(budget_eur,0),Moneda=original_currency_code,
+   `Precio entrada`=fmt_num(entry_price_local,2),Títulos=fmt_int(shares),`Invertido`=fmt_eur(invested_eur),`Cash`=fmt_eur(cash_eur),
+   `Valor esperado`=fmt_eur(expected_future_value_eur),`P/L esperado`=fmt_eur(expected_profit_loss_eur),
+   `Retorno esperado`=fmt_pct(expected_return_eur),`P(beneficio)`=fmt_pct(probability_profit),`P(pérdida)`=fmt_pct(probability_loss))]
+ knitr::kable(out,caption="Simulación de compra: títulos enteros, efectivo y escenarios")
+}
+```
+
+# Resumen ejecutivo V2
+Este informe usa el run **`r run_id`**, con datos disponibles a **`r format(as_of_date,'%d/%m/%Y')`**. No reentrena modelos ni recalcula rankings.
+
+```{r executive}
+summary<-data.table(Horizonte=c(paste0("H",hm," principal"),paste0("H",ht," táctico")),Modelo=c(main_model,tactical_model),Supervivientes=c(nrow(sm),nrow(st)),`Top Picks`=c(nrow(pm),nrow(pt)),`Opportunity medio`=c(fmt_num(mean(pm$opportunity_score),1),fmt_num(mean(pt$opportunity_score),1)),`Confidence medio`=c(fmt_num(mean(pm$confidence_score),1),fmt_num(mean(pt$confidence_score),1)))
+knitr::kable(summary,caption="Resumen Top Picks V2")
+```
+
+> **P(subida) y P(beneficio) no son la misma magnitud.** P(subida) procede de la señal probabilística del modelo seleccionado. P(beneficio) procede de la distribución de escenarios MARKET × FX de la simulación de inversión. Pueden diferir y deben interpretarse por separado.
+>
+> **Comprabilidad.** El ranking analítico puede contener un activo excelente que no sea comprable con títulos enteros para un presupuesto concreto. Los rankings prácticos V2 solo muestran activos con al menos una participación y utilizan el precio convertido a EUR.
+
+# Embudo y calibración
+```{r funnel}
+fw<-dcast(funnel,stage~paste0("H",h),value.var="instruments",fill=0);knitr::kable(fw,caption="Embudo de selección")
+```
+
+```{r calibration}
+if(nrow(calibration)) knitr::kable(calibration,caption="Calibración histórica por decil")
+```
+
+# Top Picks analíticos H`r hm`
+Modelo probabilístico seleccionado: **`r main_model`**.
+
+```{r main}
+rich_picks(pm)
+```
+
+# Top Picks tácticos H`r ht`
+Modelo probabilístico seleccionado: **`r tactical_model`**.
+
+```{r tactical}
+rich_picks(pt)
+```
+
+# Rankings prácticos por presupuesto
+Cada bloque prioriza activos comprables con títulos enteros. **Practical Score** combina Opportunity, Confidence y eficiencia del capital ya calculados por Top Picks V2.
+
+```{r practical, results='asis'}
+for(b in budgets){
+ cat("\n\n## Presupuesto ",fmt_eur(b,0),"\n\n",sep="")
+ cat("\n### Horizonte principal\n\n")
+ print(practical_table(sm,b,paste0("H",hm)))
+ cat("\n\n### Horizonte táctico\n\n")
+ print(practical_table(st,b,paste0("H",ht)))
+}
+```
+
+# Simulaciones de inversión de los Top Picks
+Las siguientes tablas proceden de `investment_simulation_summary`. Un activo con cero títulos no se presenta como una compra ejecutable en los rankings prácticos.
+
+```{r scenarios-main}
+scenario_table(pm)
+```
+
+```{r scenarios-tactical}
+scenario_table(pt)
+```
+
+# Backtest de cartera y estrategias
+Esta sección resume **resultados históricos fuera de muestra** de las estrategias de cartera. No representa una promesa de rentabilidad futura y debe interpretarse separadamente del forecast actual de Top Picks.
+
+```{r portfolio-backtest, results='asis'}
+show_portfolio_plot("P01_portfolio_returns_by_strategy.png","Rentabilidad histórica por estrategia")
+show_portfolio_plot("P02_risk_return_profile.png","Perfil histórico de riesgo y retorno")
+show_portfolio_plot("P09_portfolio_drawdown.png","Drawdown histórico por estrategia")
+```
+
+# Predicción de la cartera seleccionada frente a resultados reales
+Estas visualizaciones permiten revisar cómo se comportaron las señales seleccionadas frente a los valores posteriormente observados. Son evidencia de backtest y no equivalen al forecast futuro vigente.
+
+```{r selected-portfolio-prediction, results='asis'}
+show_portfolio_plot("P16_predicted_vs_real_top_holdings.png","Predicción frente a realidad en las principales posiciones")
+show_portfolio_plot("P17_market_predicted_vs_real.png","Predicción de mercado frente a resultado realizado")
+show_portfolio_plot("P18_predicted_vs_real_scatter.png","Dispersión de predicción frente a resultado realizado")
+```
+
+# Calidad histórica de la señal
+Este bloque complementa las métricas de calibración y ayuda a distinguir la fuerza estadística histórica de la señal de la expectativa futura actual.
+
+```{r signal-quality, results='asis'}
+show_portfolio_plot("P15_top_decile_signal_quality.png","Calidad histórica del decil superior de señales")
+show_portfolio_plot("P05_hit_rate_by_strategy.png","Hit rate histórico por estrategia")
+show_portfolio_plot("P05_probability_up_by_strategy.png","Probabilidad de subida por estrategia")
+```
+
+# Gráficos de análisis Top Picks V2
+```{r plots, results='asis'}
+show_plots(c("T01_selection_funnel","T02_model_accuracy","T03_model_quality","T04_backtest_calibration","T05_backtest_hit_rate","T06_expected_return_distribution"))
+show_plots(paste0("T",sprintf("%02d",20:30),c("_investment_expected_value","_investment_profit_loss","_investment_return","_investment_probability_profit","_market_effect","_fx_effect","_interaction_effect","_scenario_range","_shares_by_budget","_h5_vs_h60","_market_fx_matrix")))
+```
+
+# Limitaciones
+1. Las predicciones y probabilidades son estimaciones, no garantías.
+2. Opportunity, Confidence y Practical Score son rankings relativos del sistema, no rentabilidades garantizadas.
+3. El modo FX prospectivo central es `zero`; los escenarios FX expresan incertidumbre, no alpha cambiario validado.
+4. P(subida) y P(beneficio) responden a cálculos diferentes.
+5. Los rankings prácticos suponen títulos enteros y no incluyen fiscalidad ni todos los costes reales de ejecución.
+6. El rendimiento histórico fuera de muestra no garantiza resultados futuros.
+7. Las secciones de cartera y predicción frente a realidad son backtests históricos; no deben interpretarse como previsiones futuras.
+
+---
+**Run ID:** `r run_id`  
+**Analysis as-of:** `r format(as_of_date,'%d/%m/%Y')`  
+**System version:** Top Picks V2  
+**Notice:** research output only; not investment advice.

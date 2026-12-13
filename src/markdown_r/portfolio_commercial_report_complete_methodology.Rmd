@@ -70,7 +70,7 @@ knitr::kable(executive,caption="Current pipeline execution")
 
 - `trained_models` is replaced by the latest operational model bundle.
 - `predicted_models` is rebuilt atomically with `TRUNCATE + COPY + indexes`.
-- `portfolio_simulations` is rebuilt atomically after predictions.
+- `portfolio_simulations` is rebuilt atomically after predictions, using realised FX to EUR and excluding realised-return observations that fail the configured log-return quality threshold.
 - `model_evaluation_metrics` keeps historical experiments by `run_id`.
 
 # 1. Data Layer
@@ -188,7 +188,7 @@ show_png("P18_predicted_vs_real_scatter.png","Predicted versus realised return s
 | Concentration | Diversified strategies, concentration charts and exchange controls |
 | Weak opportunities | Active portfolios may hold cash |
 | Transaction costs | Turnover-based cost deduction |
-| Currency risk | Results are percentage returns in local currencies; FX is not modelled |
+| Currency risk | Portfolio backtests use realised FX conversion to EUR. Prospective asset returns use FX mode `zero`, so no unvalidated FX alpha is added; USD/GBP exposure remains explicit. |
 | Calendar approximation | Forecast dates exclude weekends, not every market holiday |
 
 The system is a research pipeline, not investment advice. It does not guarantee future returns. Portfolio weights are heuristic, not a full covariance-based optimiser. The holdout should be complemented with longer walk-forward evaluations.

@@ -156,6 +156,7 @@ run_prediction <- function(){
   msg("PostgreSQL COPY batch size: ",format(append_batch_size,big.mark=","))
   msg("Index maintenance memory: ",maintenance_work_mem)
   msg("Features expected by model: ",length(feature_cols))
+  msg("Market quality mode: ",market_quality_mode)
   msg("Model names: ",paste(model_names,collapse=", "))
   msg("Horizons: ",paste(horizons,collapse=", "))
 
@@ -478,10 +479,14 @@ run_prediction <- function(){
 
       # Una fila solo puede puntuarse si todas las features están disponibles y
       # existe un precio base finito que supera el filtro mínimo configurado.
-      set(prices,j="ok",value=complete.cases(prices[,..feature_cols]) &
-            is.finite(prices$adj_close) & prices$adj_close>=min_price)
+      base_scoring_ok <- complete.cases(prices[,..feature_cols]) &
+                         is.finite(prices$adj_close) & prices$adj_close>=min_price
+      if(market_quality_mode!="legacy") summarize_market_quality(prices,paste0("prediction chunk ",i))
+      set(prices,j="ok",value=base_scoring_ok & quality_gate(prices))
       msg("  Loaded price rows : ",format(nrow(prices),big.mark=","))
+      msg("  Base scoring rows : ",format(sum(base_scoring_ok),big.mark=","))
       msg("  Valid scoring rows: ",format(sum(prices$ok),big.mark=","))
+      if(market_quality_mode=="clean_v1") msg("  CLEAN V1 removed : ",format(sum(base_scoring_ok & !quality_gate(prices)),big.mark=","))
 
       # Generación ancha, conversión al esquema largo y posterior COPY.
       backtest_wide <- backtest_chunk(prices)
