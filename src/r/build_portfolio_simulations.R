@@ -1075,6 +1075,30 @@ run_simulations <- function(){
     !is.finite(simulations$turnover)|simulations$turnover<0
   if(any(invalid_simulations)){print(head(simulations[invalid_simulations],20));stop("Invalid portfolio simulation rows detected: ",sum(invalid_simulations))}
 
+  # PostgreSQL CHECK constraints use exact numeric comparisons. R floating-point
+  # sums can produce 1.0000000000000002. Normalize only within a tiny tolerance.
+  # This correction is applied BEFORE the database transaction and COPY.
+  weight_epsilon <- 1e-10
+  near_boundary <- is.finite(simulations$invested_weight) &
+    simulations$invested_weight > 1 & simulations$invested_weight <= 1+weight_epsilon
+  near_zero <- is.finite(simulations$invested_weight) &
+    simulations$invested_weight < 0 & simulations$invested_weight >= -weight_epsilon
+  message(sprintf("[FIX][%s] Portfolio invested_weight rounding: above_one=%d below_zero=%d",
+                  format(Sys.time(),"%Y-%m-%d %H:%M:%S"),sum(near_boundary),sum(near_zero)))
+  simulations$invested_weight[near_boundary] <- 1
+  simulations$invested_weight[near_zero] <- 0
+  # Keep the accounting identity invested + cash = 1, without changing returns.
+  simulations$cash_weight <- 1-simulations$invested_weight
+  if(any(!is.finite(simulations$invested_weight) |
+         simulations$invested_weight < 0 | simulations$invested_weight > 1 |
+         !is.finite(simulations$cash_weight) |
+         simulations$cash_weight < 0 | simulations$cash_weight > 1)) {
+    stop("[FIX] Invalid weights remain after floating-point normalization")
+  }
+  message(sprintf("[FIX][%s] Weights normalized before COPY | rows=%d | invested_range=[%.16f,%.16f]",
+                  format(Sys.time(),"%Y-%m-%d %H:%M:%S"),nrow(simulations),
+                  min(simulations$invested_weight),max(simulations$invested_weight)))
+
   weight_difference <- abs(simulations$invested_weight+simulations$cash_weight-1)
   if(any(!is.finite(weight_difference)|weight_difference>1e-8)) stop("Invested weight plus cash weight does not equal one")
   msg("Simulation integrity validated | rows=",format(nrow(simulations),big.mark=",")," | portfolios=",uniqueN(simulations$portfolio_name))

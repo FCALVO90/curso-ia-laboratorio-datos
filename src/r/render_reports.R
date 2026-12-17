@@ -18,7 +18,15 @@ message("╚══════════════════════�
 # ============================================================================
 
 # Configuration
-base_dir <- "/home/fcqdevadmin/curso_ia"
+# Portable project discovery: no hard-coded username or machine path.
+# Priority: explicit PROJECT_BASE_DIR, current working directory, then ~/curso_ia.
+# Never print credentials in diagnostic output.
+base_candidates <- unique(c(Sys.getenv("PROJECT_BASE_DIR", ""), getwd(), file.path(Sys.getenv("HOME"), "curso_ia")))
+base_candidates <- base_candidates[nzchar(base_candidates)]
+valid_base <- vapply(base_candidates, function(x) file.exists(file.path(x, ".env.credentials")), logical(1))
+if (!any(valid_base)) stop("[SETUP] .env.credentials not found in: ", paste(base_candidates, collapse=" | "))
+base_dir <- normalizePath(base_candidates[which(valid_base)[1L]], mustWork=TRUE)
+message(sprintf("[SETUP][%s] Project root: %s",format(Sys.time(),"%Y-%m-%d %H:%M:%S"),base_dir))
 env_file <- file.path(base_dir, ".env.credentials")
 
 if (!file.exists(env_file)) {

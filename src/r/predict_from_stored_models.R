@@ -1,3 +1,21 @@
+
+# ============================================================================
+# AUDIT TRACE LAYER (2026-12): diagnostic-only, no model/hyperparameter changes.
+# To disable informational prints: export PIPELINE_TRACE=0
+# This logger deliberately does not alter random seeds, SQL, model fits or data.
+# ============================================================================
+.audit_trace_enabled <- !identical(Sys.getenv("PIPELINE_TRACE", "1"), "0")
+.audit_trace_start <- Sys.time()
+.audit_trace <- function(stage, detail="") {
+  if (!isTRUE(.audit_trace_enabled)) return(invisible(NULL))
+  message(sprintf("[AUDIT][%s][%s][%s] %s",format(Sys.time(),"%Y-%m-%d %H:%M:%S"),
+                  basename(sys.frame(1)$ofile %||% .audit_trace_file),stage,detail))
+  invisible(NULL)
+}
+# Do not require any extra packages just for tracing.
+`%||%` <- function(x,y) if(is.null(x) || length(x)==0L || is.na(x[1L])) y else x
+.audit_trace_file <- "predict_from_stored_models.R"
+.audit_trace("START",paste("pid",Sys.getpid(),"cwd",getwd()))
 # ============================================================================
 # PHASE 2: LOAD STORED MODELS AND GENERATE BACKTEST + FORECAST PREDICTIONS
 # ============================================================================
@@ -43,7 +61,9 @@ common_script <- file.path(base_dir,"src","r","pipeline_common.R")
 cat("[SETUP] Project directory :",base_dir,"\n")
 cat("[SETUP] Common R script   :",common_script,"\n")
 if(!file.exists(common_script)) stop("pipeline_common.R not found: ",common_script)
+.audit_trace("SOURCE",paste("loading",common_script))
 source(common_script)
+.audit_trace("SOURCE","common library loaded")
 msg("Common pipeline functions loaded successfully")
 msg("Opening PostgreSQL connection...")
 con <- db_connect()

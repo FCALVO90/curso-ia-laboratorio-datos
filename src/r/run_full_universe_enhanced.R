@@ -1,3 +1,21 @@
+
+# ============================================================================
+# AUDIT TRACE LAYER (2026-12): diagnostic-only, no model/hyperparameter changes.
+# To disable informational prints: export PIPELINE_TRACE=0
+# This logger deliberately does not alter random seeds, SQL, model fits or data.
+# ============================================================================
+.audit_trace_enabled <- !identical(Sys.getenv("PIPELINE_TRACE", "1"), "0")
+.audit_trace_start <- Sys.time()
+.audit_trace <- function(stage, detail="") {
+  if (!isTRUE(.audit_trace_enabled)) return(invisible(NULL))
+  message(sprintf("[AUDIT][%s][%s][%s] %s",format(Sys.time(),"%Y-%m-%d %H:%M:%S"),
+                  basename(sys.frame(1)$ofile %||% .audit_trace_file),stage,detail))
+  invisible(NULL)
+}
+# Do not require any extra packages just for tracing.
+`%||%` <- function(x,y) if(is.null(x) || length(x)==0L || is.na(x[1L])) y else x
+.audit_trace_file <- "run_full_universe_enhanced.R"
+.audit_trace("START",paste("pid",Sys.getpid(),"cwd",getwd()))
 # ─────────────────────────────────────────────────────────────────────────────
 # run_full_universe_enhanced.R
 # MASTER ORCHESTRATOR - YAHOO FINANCE
@@ -113,6 +131,37 @@ if(nzchar(Sys.getenv("PIPELINE_MAX_INSTRUMENTS",""))){
 }
 
 log_msg("✓ V4 environment validated | full universe | FX ZERO | base EUR | realized-quality 0.40","CHECK")
+
+# PRE-FLIGHT: verify that all known R children can be parsed before any DB writes.
+# This is a syntax/dependency gate, not a guarantee of runtime compatibility.
+required_r_children <- c(
+  "pipeline_common.R", "train_and_store_models.R",
+  "predict_from_stored_models.R", "build_portfolio_simulations.R",
+  "portfolio_strategy_visualizations_10strategies.R",
+  "pred_vs_actual_plots.R", "top_picks_analysis.R", "render_top_picks.R",
+  "render_reports.R", "train_and_store_fx_models.R"
+)
+preflight_started <- Sys.time()
+log_msg(sprintf("[PREFLIGHT] Starting syntax inspection of %d R children",length(required_r_children)),"CHECK")
+for (child_index in seq_along(required_r_children)) {
+  child <- required_r_children[[child_index]]
+  log_msg(sprintf("[PREFLIGHT] %02d/%02d | checking %s",child_index,length(required_r_children),child),"CHECK")
+  child_path <- file.path(config$script_dir, child)
+  if (!file.exists(child_path)) stop("[PREFLIGHT] Missing R child: ", child_path)
+  child_size <- file.info(child_path)$size
+  log_msg(sprintf("[PREFLIGHT] File exists | bytes=%s | path=%s",child_size,child_path),"CHECK")
+  child_started <- Sys.time()
+  tryCatch(parse(file=child_path, keep.source=FALSE),
+           error=function(e) stop("[PREFLIGHT] R syntax error in ",child,": ",conditionMessage(e)))
+  log_msg(sprintf("[PREFLIGHT] OK | %s | %.3fs",child,as.numeric(difftime(Sys.time(),child_started,units="secs"))),"CHECK")
+}
+log_msg(sprintf("[PREFLIGHT] All %d children parsed in %.2fs",length(required_r_children),as.numeric(difftime(Sys.time(),preflight_started,units="secs"))),"CHECK")
+# Opt-in dry-run for first restoration; stops before connecting or changing PostgreSQL.
+if (identical(Sys.getenv("PIPELINE_PREFLIGHT_ONLY","0"),"1")) {
+  log_msg("[PREFLIGHT] Completed. No database changes made.","CHECK")
+  quit(save="no",status=0L)
+}
+
 
 # ═════════════════════════════════════════════════════════════════════════════
 # 2. CREDENCIALES POSTGRESQL

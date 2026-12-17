@@ -326,20 +326,22 @@ CREATE TABLE IF NOT EXISTS {SCHEMA}.history_error (
 );
 """
 
+# ============================================================================
+# INSERT HISTORICAL BARS - NON DESTRUCTIVE
+# ============================================================================
+# Inserta nuevas cotizaciones.
+# Si instrument_id + price_date ya existen, conserva los datos originales.
+# No ejecuta UPDATE ni DELETE.
+# Compatible con cargas FULL e INCREMENTAL.
+# ============================================================================
+
 UPSERT_BAR = f"""
 INSERT INTO {SCHEMA}.price_bar_daily (
  instrument_id, price_date, open, high, low, close, adj_close, volume,
  dividends, stock_splits, capital_gains, currency_code, source,
  first_history_run_id, last_history_run_id
 ) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
-ON CONFLICT (instrument_id, price_date) DO UPDATE SET
- open=EXCLUDED.open, high=EXCLUDED.high, low=EXCLUDED.low,
- close=EXCLUDED.close, adj_close=EXCLUDED.adj_close,
- volume=EXCLUDED.volume, dividends=EXCLUDED.dividends,
- stock_splits=EXCLUDED.stock_splits, capital_gains=EXCLUDED.capital_gains,
- currency_code=COALESCE(EXCLUDED.currency_code, {SCHEMA}.price_bar_daily.currency_code),
- last_history_run_id=EXCLUDED.last_history_run_id,
- updated_at=CURRENT_TIMESTAMP
+ON CONFLICT (instrument_id, price_date) DO NOTHING
 """
 
 

@@ -25,6 +25,14 @@ output:
 geometry: margin=2cm
 ---
 
+
+<!-- Diagnostic trace: runs during knitting, does not change predictions. -->
+```{r audit_trace_start_2026, include=FALSE}
+if (!identical(Sys.getenv("PIPELINE_TRACE","1"),"0")) {
+  cat(sprintf("[AUDIT][%s][top_picks_report.Rmd][START] render started\n",format(Sys.time(),"%Y-%m-%d %H:%M:%S")),file=stderr())
+}
+```
+
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo=FALSE,warning=FALSE,message=FALSE,error=FALSE,fig.align="center",out.width="100%",cache=FALSE)
 suppressPackageStartupMessages({library(data.table);library(knitr)})

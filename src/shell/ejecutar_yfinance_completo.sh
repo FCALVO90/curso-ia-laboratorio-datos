@@ -60,7 +60,11 @@ unset PIPELINE_MAX_INSTRUMENTS
   echo "=============================================================================="
 } | tee -a "$LOG"
 
+# For first deployment use PIPELINE_PREFLIGHT_ONLY=1 bash src/shell/ejecutar_yfinance_completo.sh
+# R master will parse all required children and exit before connecting to PostgreSQL.
+echo "[TRACE] $(date --iso-8601=seconds) | R master start | preflight_only=${PIPELINE_PREFLIGHT_ONLY:-0}" | tee -a "$LOG"
 Rscript src/r/run_full_universe_enhanced.R 2>&1 | tee -a "$LOG"
+echo "[TRACE] $(date --iso-8601=seconds) | R master finished successfully" | tee -a "$LOG"
 
 {
   echo "=============================================================================="
